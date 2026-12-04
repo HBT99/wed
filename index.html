@@ -95,6 +95,39 @@ nav a:hover{background:#ffffff33}
 .ctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 footer{text-align:center;padding:30px 12px;color:#5b6e63;font-size:.9rem}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== 海洋危機區塊 ===== */
+.sea-h{margin-top:30px;background:linear-gradient(#e3f4ff,#f4fbff);border-radius:var(--r);padding:18px;border:3px solid #9fd3f0}
+.sea-h h3{color:#1a6fa8}
+.stat{background:#fff;border-radius:var(--r);padding:16px;text-align:center;box-shadow:0 3px 10px #0001}
+.stat .big{font-size:2.8rem;font-weight:900;color:#1a78b8;line-height:1.2;display:block}
+.hm{background:#fff;border-radius:var(--r);padding:16px;border-top:6px solid #e5603b;box-shadow:0 3px 10px #0001}
+.hm em{font-size:2.6rem;font-style:normal;display:block;text-align:center}
+.hm b{color:#c0462a}
+/* ===== 海底撈垃圾遊戲 ===== */
+#sea{position:relative;height:460px;overflow:hidden;border-radius:16px;background:linear-gradient(#bfeaff 0,#5cbcec 10%,#2b82c6 50%,#144f8f 100%);touch-action:none;cursor:none;user-select:none;-webkit-user-select:none}
+.waves{position:absolute;left:0;right:0;top:0;height:22px;background:radial-gradient(circle at 15px 0,transparent 13px,#eafaff 14px) 0 0/30px 22px repeat-x;animation:wv 4s linear infinite;z-index:3;pointer-events:none}
+@keyframes wv{to{background-position:60px 0}}
+.rays{position:absolute;inset:0;background:repeating-linear-gradient(105deg,#fff0 0 60px,#ffffff22 60px 95px);opacity:.5;pointer-events:none}
+.sand{position:absolute;left:0;right:0;bottom:0;height:70px;background:#e6c985;border-top:6px solid #d6b36a;z-index:1}
+.sand span{position:absolute;top:-38px;font-size:2rem}
+.bk{position:absolute;bottom:6px;width:34%;height:96px;border-radius:14px 14px 34px 34px;color:#fff;font-weight:700;text-align:center;display:flex;flex-direction:column;justify-content:center;z-index:2;box-shadow:0 5px 0 #0004;transition:transform .15s;line-height:1.3}
+.bk em{font-size:2rem;font-style:normal}
+#bkR{left:2%;background:var(--g)}#bkG{right:2%;background:#7b7568}
+.bk.hot{transform:scale(1.08);box-shadow:0 0 28px 8px #ffe680}
+.gi,.fi{position:absolute;left:0;top:0;pointer-events:none;z-index:2;line-height:1.1}
+.gi{width:80px;text-align:center;font-size:2.6rem}
+.gi small{display:block;font-size:.75rem;background:#fffd;color:#243b2f;border-radius:999px;font-weight:700}
+.gi.held{filter:drop-shadow(0 0 8px #ffe680);z-index:6}
+.fi{font-size:2.6rem}
+#net{position:absolute;left:0;top:0;font-size:2.6rem;pointer-events:none;z-index:8;display:none}
+#sea #combo{z-index:9}
+.bub{position:absolute;border-radius:50%;border:2px solid #fffa;background:#fff3;pointer-events:none;z-index:4;animation:rise 1.4s forwards}
+@keyframes rise{to{transform:translateY(-90px);opacity:0}}
+@media(max-width:640px){#sea{height:380px}}
+#game{overflow-anchor:none}
+#startBox{position:absolute;inset:0;background:#0a3a5cd9;display:flex;align-items:center;justify-content:center;padding:18px;border-radius:24px;z-index:12}
+#startBox>div{background:#fff;border-radius:20px;padding:24px;max-width:440px;text-align:center}
 </style>
 </head>
 <body>
@@ -111,7 +144,7 @@ footer{text-align:center;padding:30px 12px;color:#5b6e63;font-size:.9rem}
  </div>
 </header>
 <nav aria-label="區塊導覽"><div class="wrap">
- <a href="#p1">1️⃣ 為什麼要分類</a><a href="#p2">2️⃣ 怎麼分類</a><a href="#p3">3️⃣ 神射手遊戲</a>
+ <a href="#p1">1️⃣ 為什麼要分類</a><a href="#p2">2️⃣ 怎麼分類</a><a href="#p3">3️⃣ 海底撈垃圾遊戲</a>
 </div></nav>
 
 <main class="wrap">
@@ -125,6 +158,20 @@ footer{text-align:center;padding:30px 12px;color:#5b6e63;font-size:.9rem}
   <button class="flip" aria-label="減輕焚化爐負擔，點擊翻面"><i><span class="f"><em>🔥</em>減輕焚化爐負擔<small>點我翻面</small></span><span class="k">需要燃燒的垃圾變少，焚化爐就不會太累，也能用得更久。</span></i></button>
   <button class="flip" aria-label="減少環境與空氣污染，點擊翻面"><i><span class="f"><em>💨</em>減少環境與空氣污染<small>點我翻面</small></span><span class="k">塑膠亂燒會產生戴奧辛等有毒氣體；有毒物質也會滲進土壤和水源，傷害大家。</span></i></button>
   <button class="flip" aria-label="保護動物與海洋生態，點擊翻面"><i><span class="f"><em>🐢</em>保護動物與海洋生態<small>點我翻面</small></span><span class="k">塑膠垃圾流進海裡，海龜和魚會誤吃，生病甚至死掉。分好類，就是保護牠們！</span></i></button>
+ </div>
+ <div class="sea-h">
+  <h3>🌊 海洋大危機：垃圾對大海與海洋生物的嚴重危害</h3>
+  <h3 style="font-size:1.05rem;margin-top:10px">📊 海洋垃圾的驚人數字</h3>
+  <div class="grid">
+   <div class="stat"><span class="big">約 80%</span><b>來自陸地</b><br>海洋裡有高達 <b>80%</b> 的垃圾，其實是我們在生活中丟的，從陸地和河川一路流進大海的！</div>
+   <div class="stat"><span class="big">80%～85%</span><b>是塑膠垃圾</b><br>海洋垃圾中有 <b>80% 到 85%</b> 是很難分解的塑膠。每年有超過 <b>800 萬公噸</b>塑膠流入海洋，就像每分鐘把一台垃圾車的塑膠倒進海裡！</div>
+  </div>
+  <h3 style="font-size:1.05rem;margin-top:18px">😢 海洋生物遇到的三大危險</h3>
+  <div class="grid">
+   <div class="hm"><em>🐢</em><b>誤食塑膠而餓死</b><br>海龜會把漂浮的透明塑膠袋當成最愛吃的水母吞下肚；魚也會吃進塑膠微粒，塞住腸胃、無法消化，最後活活餓死。</div>
+   <div class="hm"><em>🐟</em><b>被垃圾纏住，不能游泳和呼吸</b><br>廢棄漁網、塑膠繩、飲料提環會緊緊纏住海龜、海豚和魚兒的身體或魚鰭，讓牠們不能游泳、無法呼吸，最後一起沉入海底。</div>
+   <div class="hm"><em>🪸</em><b>破壞海底家園、污染水源</b><br>沉到海底的垃圾會蓋住珊瑚礁，讓海底生物失去家園；電池等有毒垃圾還會釋放毒素，污染整片海洋。</div>
+  </div>
  </div>
 </section>
 
@@ -140,7 +187,7 @@ footer{text-align:center;padding:30px 12px;color:#5b6e63;font-size:.9rem}
  <h3 style="margin-top:26px">⚠️ 不分類 vs. 好好分類</h3>
  <div class="harm">
   <div class="bad"><b>😱 不分類的危害</b><ul><li>資源被浪費掉</li><li>垃圾山、掩埋場爆滿</li><li>電池等有毒廢棄物污染地下水</li><li>環境又髒又亂，滋生病媒蚊</li></ul></div>
-  <div class="good"><b>😄 好好分類的好處</b><ul><li>資源變成新東西</li><li>垃圾量變少</li><li>水和土壤更乾淨</li><li>街道乾淨，大家更健康</li></ul></div>
+  <div class="good"><b>😄 好好分類的好處</b><ul><li>資源變成新東西</li><li>垃圾量變少</li><li>水和土壤更乾淨</li></ul></div>
  </div>
  <h3 style="margin-top:26px">🔍 生活實例對照表（點物品看說明）</h3>
  <div class="tabs" role="group" aria-label="篩選">
@@ -152,37 +199,37 @@ footer{text-align:center;padding:30px 12px;color:#5b6e63;font-size:.9rem}
 
 <!-- ========== 第三部分 ========== -->
 <section id="p3">
- <h2>3️⃣ 複習攻略：垃圾分類神射手 🏀</h2>
+ <h2>3️⃣ 複習攻略：海底撈垃圾大作戰 🌊</h2>
  <ol class="rules">
-  <li>畫面中央會出現日常垃圾，<b>一輪共 10 題</b>。</li>
-  <li>下方有兩個籃子：<b>左邊 ♻️ 資源回收籃</b>、<b>右邊 🗑️ 一般垃圾桶</b>。</li>
-  <li>想一想它是什麼材質，點對應的籃子（或按鍵盤 <b>← →</b>），把垃圾投進去！</li>
-  <li>投中有<b>進籃動畫、得分和連擊 Combo</b>；投錯會有「小博士提醒」告訴你原因。</li>
-  <li>想重來？按「🔄 重新挑戰整籃」，分數歸零、題目重新洗牌，練到全對為止！</li>
+  <li>垃圾會從海面<b>慢慢往海底沉</b>，一輪共 <b>12 件</b>。</li>
+  <li><b>滑鼠滑過垃圾</b>就能撈起來（平板、手機：<b>手指按住垃圾拖曳</b>）。</li>
+  <li>把垃圾拖到下方籃子：<b>左邊 ♻️ 資源回收籃</b>、<b>右邊 🗑️ 一般垃圾桶</b>。滑鼠想放開垃圾，就<b>點一下</b>。</li>
+  <li>⚠️ <b>不能讓垃圾碰到游動的魚！</b>碰到會纏住小魚，一起沉到海底，扣 1 顆 ❤️。</li>
+  <li>⚠️ 垃圾沒撈起來、沉到海底，海底會被污染，也扣 1 顆 ❤️（一共 3 顆）。</li>
+  <li>放錯籃子，「👷‍♂️ 清潔隊員」會告訴你原因。想重來就按「🔄 重新挑戰」。</li>
  </ol>
-
  <div id="game">
-  <div class="stats">
-   <div>📍 第 <span id="sN">1</span> / 10 題</div><div>🎯 準確率 <span id="sA">0</span>%</div><div>🔥 連擊 <span id="sC">0</span></div><div>⭐ 得分 <span id="sS">0</span></div>
+  <div class="stats" id="hud">
+   <div>⭐ 得分 <span id="sS">0</span></div><div>🔥 連擊 <span id="sC">0</span></div><div>海洋守護 <span id="sH">❤️❤️❤️</span></div><div>🗂️ 已分類 <span id="sD">0</span> / 12</div>
   </div>
-  <div id="stage">
-   <div id="combo"></div>
-   <div id="launch"><span id="item" aria-live="polite"></span><span id="iname"></span></div>
-   <button class="basket" id="bR" aria-label="資源回收籃"><em>♻️</em>資源回收籃<br>（可回收）</button>
-   <button class="basket" id="bG" aria-label="一般垃圾桶"><em>🗑️</em>一般垃圾桶<br>（不可回收）</button>
+  <div id="sea">
+   <div class="waves"></div><div class="rays"></div><div id="combo"></div>
+   <div class="sand"><span style="left:6%">🪸</span><span style="left:45.5%;transform:translateX(-50%);white-space:nowrap">🧸🍂🥄🪥🦀🍂🦞🥄🦐🥄</span><span style="left:94%">🪸</span></div>
+   <div class="bk" id="bkR"><em>♻️</em>資源回收籃<br>（可回收）</div>
+   <div class="bk" id="bkG"><em>🗑️</em>一般垃圾桶<br>（不可回收）</div>
+   <span id="net">🕸️</span>
   </div>
-  <div class="ctl">
-   <button class="btn" id="bL">⬅️ 投資源回收</button>
-   <button class="btn y" id="bRe">🔄 重新挑戰整籃（全部重投）</button>
-   <button class="btn" id="bRt" style="background:#7b7568;box-shadow:0 4px 0 #4e4a41">投一般垃圾 ➡️</button>
+  <div class="ctl" id="ctlbar">
+   <button class="btn y" id="bRe">🔄 重新挑戰（再玩一次）</button>
    <button class="btn" id="bM" style="background:var(--b);box-shadow:0 4px 0 #2d7aa5">🔊 音效開</button>
   </div>
+  <div id="startBox"><div><div style="font-size:3rem">🌊</div><b>海底撈垃圾大作戰</b><p>先看一下上面的遊戲規則，準備好了就按下按鈕開始撈垃圾！</p><button class="btn" id="bStart">▶️ 開始遊戲</button></div></div>
   <div id="tip"><div><div style="font-size:3rem">👷‍♂️</div>
-  <b>清潔隊員提醒</b><p id="tipT"></p><button class="btn" id="tipB">我知道了，下一題！</button></div></div>
+  <b>清潔隊員提醒</b><p id="tipT"></p><button class="btn" id="tipB">我知道了，繼續守護海洋！</button></div></div>
   <div id="result">
    <div class="t" id="rTitle"></div><p id="rInfo"></p>
    <div id="rList"></div>
-   <div class="ctl"><button class="btn y" id="bAgain">🔄 重新投擲整籃（再玩一次）</button></div>
+   <div class="ctl"><button class="btn y" id="bAgain">🔄 重新挑戰（再玩一次）</button></div>
   </div>
  </div>
 </section>
@@ -238,77 +285,131 @@ function tone(freqs,dur,type){
 }
 $('bM').onclick=()=>{mute=!mute;$('bM').textContent=mute?'🔇 音效關':'🔊 音效開';};
 
-/* ===== 投籃遊戲 ===== */
-let Q=[],idx=0,ok=0,done=0,combo=0,score=0,wrong=[],busy=true;
-const stage=$('stage'),itemEl=$('item');
-
+/* ===== 海底撈垃圾大作戰 ===== */
+const sea=$('sea'),net=$('net'),TOTAL=12;
+const FS=['🐠','🐟','🐡','🐢','🐟'],FD=[.2,.3,.4,.5,.6]; // 魚的種類與游動深度
+let G=null,raf=0,last=0;
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
-function start(){ // 重新洗牌、分數歸零
-  Q=shuffle(DB).slice(0,10);idx=ok=done=combo=score=0;wrong=[];
-  $('result').style.display='none';$('stage').style.display='';document.querySelector('.stats').style.display='';document.querySelector('#game .ctl').style.display='';
-  $('tip').classList.remove('show');next(true);
+function dims(){return{W:sea.clientWidth,H:sea.clientHeight};}
+function say(t){const c=$('combo');c.textContent=t;c.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>c.classList.remove('show'),1000);}
+function bubbles(x,y,n){for(let i=0;i<n;i++){const b=document.createElement('span'),z=8+Math.random()*12;b.className='bub';
+  b.style.cssText='width:'+z+'px;height:'+z+'px;left:'+(x+Math.random()*60-30)+'px;top:'+(y+Math.random()*20)+'px;animation-delay:'+Math.random()*.3+'s';
+  sea.appendChild(b);setTimeout(()=>b.remove(),1900);}}
+function hud(){$('sS').textContent=G.score;$('sC').textContent=G.combo;$('sD').textContent=G.done;
+  $('sH').textContent='❤️'.repeat(G.hearts)+'🖤'.repeat(3-G.hearts);}
+function mkFish(i){const {W,H}=dims(),el=document.createElement('span');el.className='fi';el.textContent=FS[i];sea.appendChild(el);
+  return{el,i,x:60+Math.random()*(W-120),y:H*FD[i],dir:Math.random()<.5?1:-1,sp:40+Math.random()*40,tg:null,dead:0};}
+function start(){
+  $('startBox').style.display='none';
+  cancelAnimationFrame(raf);
+  sea.querySelectorAll('.gi,.fi,.bub').forEach(e=>e.remove());
+  $('result').style.display='none';$('tip').classList.remove('show');
+  sea.style.display='';$('hud').style.display='';$('ctlbar').style.display='';
+  G={q:shuffle(DB).slice(0,TOTAL),items:[],fish:[0,1,2,3,4].map(mkFish),spawned:0,ok:0,done:0,combo:0,score:0,hearts:3,
+     wrong:[],paused:false,over:false,held:null,spawnT:.6,px:-99,py:-99,pressed:false,nog:0};
+  hud();last=performance.now();raf=requestAnimationFrame(loop);
 }
-function stats(){
-  $('sN').textContent=Math.min(idx+1,10);$('sA').textContent=done?Math.round(ok/done*100):0;
-  $('sC').textContent=combo;$('sS').textContent=score;
+function spawn(){ // 垃圾從海面出現
+  const {W}=dims(),d=G.q[G.spawned++],el=document.createElement('span');
+  el.className='gi';el.innerHTML=d.e+'<small>'+d.n.replace(/（.*/,'')+'</small>';sea.appendChild(el);
+  G.items.push({d,el,x:70+Math.random()*(W-140),y:34,vy:34+Math.random()*10,ph:Math.random()*6,tg:null});
 }
-function next(first){
-  if(!first)idx++;
-  if(idx>=10)return finish();
-  const q=Q[idx];itemEl.className='';itemEl.style.cssText='';itemEl.textContent=q.e;$('iname').textContent=q.n;
-  $('launch').style.visibility='visible';busy=false;stats();
+function loop(now){
+  const dt=Math.min((now-last)/1000,.05);last=now;
+  if(!G.over&&!G.paused)step(dt);
+  draw();
+  if(!G.over)raf=requestAnimationFrame(loop);
 }
-function center(el){const r=el.getBoundingClientRect(),s=stage.getBoundingClientRect();return{x:r.left-s.left+r.width/2,y:r.top-s.top+r.height/2};}
-
-function throwTo(cat){ // 拋物線投擲
-  if(busy)return;busy=true;
-  const q=Q[idx],basket=$(cat==='R'?'bR':'bG'),from=center(itemEl),to=center(basket);
-  to.y-=30;
-  const fly=document.createElement('span');fly.id='fly';fly.className='fly';fly.textContent=q.e;
-  fly.style.cssText='position:absolute;font-size:5rem;line-height:1;z-index:5;pointer-events:none;left:0;top:0';
-  stage.appendChild(fly);itemEl.style.visibility='hidden';
-  const peak=Math.min(from.y,to.y)-110,T=800,t0=performance.now();
-  (function step(now){
-    const p=Math.min((now-t0)/T,1),x=from.x+(to.x-from.x)*p;
-    const y=from.y+(to.y-from.y)*p-4*(from.y-peak)*p*(1-p)*0.9;
-    fly.style.transform='translate('+(x-40)+'px,'+(y-40)+'px) rotate('+p*540+'deg) scale('+(1-p*.45)+')';
-    if(p<1)requestAnimationFrame(step);else{fly.remove();land(cat===q.c,basket,q);}
-  })(t0);
-}
-function land(good,basket,q){
-  done++;basket.classList.add('bounce');setTimeout(()=>basket.classList.remove('bounce'),520);
-  if(good){
-    ok++;combo++;score+=10+Math.min(combo-1,5)*2;
-    basket.classList.add('flash');setTimeout(()=>basket.classList.remove('flash'),450);
-    tone([660,880,1100],.1,'triangle');
-    const c=$('combo');c.textContent=combo>=2?'🔥 '+combo+' 連擊！':'✨ 投中！';c.classList.add('show');
-    setTimeout(()=>c.classList.remove('show'),900);
-    stats();setTimeout(()=>next(),700);
-  }else{
-    combo=0;wrong.push(q);tone([300,200],.18,'sawtooth');stats();
-    $('tipT').innerHTML='<b>'+q.e+' '+q.n+'</b> 應該是 '+(q.c==='R'?'♻️ 資源回收':'🗑️ 一般垃圾')+'。<br>'+q.w;
-    $('tip').classList.add('show');$('tipB').focus();
+function step(dt){
+  const {W,H}=dims(),floor=H-84;
+  G.spawnT-=dt;
+  if(G.spawned<TOTAL&&G.spawnT<=0&&G.items.length<4){spawn();G.spawnT=2.3;}
+  // 魚群左右來回游動
+  G.fish.forEach(f=>{
+    if(f.dead){f.dead-=dt;if(f.dead<=0){f.dead=0;f.tg=null;f.y=H*FD[f.i];f.x=f.dir>0?30:W-30;f.el.style.display='';}return;}
+    if(f.tg)return;
+    f.x+=f.dir*f.sp*dt;
+    if(f.x<30){f.x=30;f.dir=1;}if(f.x>W-30){f.x=W-30;f.dir=-1;}
+  });
+  for(const it of G.items.slice()){
+    if(it.tg){ // 纏住魚，一起快速沉底
+      it.y+=250*dt;it.tg.y=it.y+26;it.tg.x=it.x;
+      if(it.y>=floor){it.tg.el.style.display='none';it.tg.dead=4;it.tg.tg=null;rm(it);}
+      continue;
+    }
+    if(G.held===it){ // 被撈起，跟著游標；進入籃子範圍就分類
+      it.x=Math.max(30,Math.min(W-30,G.px));it.y=Math.max(20,Math.min(H-20,G.py));
+      if(it.y>H-120){if(it.x<W*.37)return drop(it,'R');if(it.x>W*.63)return drop(it,'G');}
+      continue;
+    }
+    it.y+=it.vy*dt;it.x+=Math.sin(it.y/28+it.ph)*14*dt;
+    if(it.y>=floor){sunk(it);continue;}
+    for(const f of G.fish){ // 碰撞偵測：垃圾碰到魚
+      if(!f.dead&&!f.tg&&Math.abs(f.x-it.x)<42&&Math.abs(f.y-it.y)<38){tangle(it,f);return;}
+    }
   }
 }
-$('tipB').onclick=()=>{$('tip').classList.remove('show');next();};
+function rm(it){it.el.remove();const i=G.items.indexOf(it);if(i>=0)G.items.splice(i,1);if(G.held===it)G.held=null;chk();}
+function chk(){if(G.hearts<=0||(G.spawned>=TOTAL&&!G.items.length))setTimeout(()=>{if(!G.paused)finish();},500);}
+function showTip(h){G.paused=true;G.held=null;$('tipT').innerHTML=h;$('tip').classList.add('show');$('tipB').focus();}
+function sunk(it){ // 沉到海底
+  G.hearts--;G.combo=0;G.wrong.push({d:it.d,why:'沒有撈起來，沉到海底污染了海洋'});
+  tone([300,200],.18,'sawtooth');say('海底被污染了 💔');hud();rm(it);
+}
+function tangle(it,f){ // 垃圾纏住魚
+  it.tg=f;f.tg=it;G.hearts=Math.max(0,G.hearts-1);G.combo=0;G.wrong.push({d:it.d,why:'碰到小魚，纏住了牠'});
+  hud();tone([420,320,220],.14,'square');
+  showTip('哎呀！垃圾纏住小魚了，牠沒辦法游泳，一起沉到海底囉！要趕快在碰到魚之前把垃圾撈起來！');
+}
+function drop(it,cat){ // 放進籃子
+  const good=cat===it.d.c,{W,H}=dims(),bx=cat==='R'?W*.2:W*.8;
+  G.done++;
+  if(good){
+    G.ok++;G.combo++;G.score+=10+Math.min(G.combo-1,5)*2;
+    bubbles(bx,H-90,10);tone([660,880,1100],.1,'triangle');say(G.combo>=2?'🔥 '+G.combo+' 連擊！':'✨ 分類正確！');
+    rm(it);hud();
+  }else{
+    G.combo=0;G.score=Math.max(0,G.score-5);G.wrong.push({d:it.d,why:'放錯籃子'});tone([300,200],.18,'sawtooth');
+    rm(it);hud();
+    showTip('<b>'+it.d.e+' '+it.d.n+'</b> 應該放進 '+(it.d.c==='R'?'♻️ 資源回收籃':'🗑️ 一般垃圾桶')+'。<br>'+it.d.w);
+  }
+}
+function draw(){
+  const {W,H}=dims();
+  for(const it of G.items){it.el.style.transform='translate('+(it.x-40)+'px,'+(it.y-34)+'px)';it.el.classList.toggle('held',G.held===it);}
+  for(const f of G.fish){if(f.dead)continue;
+    f.el.style.transform='translate('+(f.x-24)+'px,'+(f.y-24)+'px) scaleX('+(f.dir>0?-1:1)+')'+(f.tg?' rotate(35deg)':'');}
+  const nr=G.held&&G.held.y>H-120;
+  $('bkR').classList.toggle('hot',!!nr&&G.held.x<W*.37);$('bkG').classList.toggle('hot',!!nr&&G.held.x>W*.63);
+}
+/* 滑鼠滑過 / 手指拖曳：撈起垃圾 */
+function pos(e){const r=sea.getBoundingClientRect();G.px=e.clientX-r.left;G.py=e.clientY-r.top;
+  net.style.display='block';net.style.transform='translate('+(G.px-22)+'px,'+(G.py-22)+'px)';}
+function grab(){
+  if(G.held||G.paused||G.over||performance.now()<G.nog)return;
+  let b=null,bd=52;
+  for(const it of G.items){if(it.tg)continue;const d=Math.hypot(it.x-G.px,it.y-G.py);if(d<bd){bd=d;b=it;}}
+  if(b){G.held=b;tone([520],.06,'sine');}
+}
+function release(){if(G.held){G.held=null;G.nog=performance.now()+800;}}
+sea.addEventListener('pointermove',e=>{if(!G)return;pos(e);if(e.pointerType==='mouse'||G.pressed)grab();});
+sea.addEventListener('pointerdown',e=>{if(!G)return;pos(e);G.pressed=true;if(e.pointerType==='mouse'&&G.held){release();return;}grab();});
+['pointerup','pointercancel'].forEach(t=>sea.addEventListener(t,e=>{if(!G)return;G.pressed=false;if(e.pointerType!=='mouse')release();}));
+sea.addEventListener('pointerleave',()=>{net.style.display='none';});
 
 function finish(){
-  const acc=Math.round(ok/10*100);
+  if(G.over)return;G.over=true;
+  const acc=Math.round(G.ok/TOTAL*100);
   const t=acc>=90?'🏆 環保小博士':acc>=70?'🥈 分類小達人':'🌱 加油小尖兵';
-  $('stage').style.display='none';document.querySelector('.stats').style.display='none';document.querySelector('#game .ctl').style.display='none';
-  $('rTitle').textContent=t;$('rInfo').textContent='答對 '+ok+' / 10 題，準確率 '+acc+'%，得分 '+score+' 分';
-  $('rList').innerHTML=wrong.length?'<b>📝 這輪需要再複習的物品：</b><ul>'+wrong.map(q=>'<li>'+q.e+' '+q.n+' → '+(q.c==='R'?'♻️ 資源回收':'🗑️ 一般垃圾')+'：'+q.w+'</li>').join('')+'</ul>':'<b>🎉 全部投準，太厲害了！</b>';
+  sea.style.display='none';$('hud').style.display='none';$('ctlbar').style.display='none';net.style.display='none';
+  $('rTitle').textContent=t;
+  $('rInfo').textContent='🌊 海洋守護結算單｜分類正確 '+G.ok+' / '+TOTAL+'（'+acc+'%）｜剩下愛心 '+G.hearts+' 顆｜得分 '+G.score+(G.hearts<=0?'｜海洋受傷了，再挑戰一次吧！':'');
+  $('rList').innerHTML=G.wrong.length?'<b>📝 這輪需要再複習的物品：</b><ul>'+G.wrong.map(w=>'<li>'+w.d.e+' '+w.d.n+'（'+w.why+'）→ '+(w.d.c==='R'?'♻️ 資源回收':'🗑️ 一般垃圾')+'：'+w.d.w+'</li>').join('')+'</ul>':'<b>🎉 全部分對，海洋因為你變乾淨了！</b>';
   $('result').style.display='block';tone([523,659,784,1047],.15,'triangle');
 }
-
-$('bR').onclick=$('bL').onclick=()=>throwTo('R');
-$('bG').onclick=$('bRt').onclick=()=>throwTo('G');
+$('tipB').onclick=()=>{$('tip').classList.remove('show');G.paused=false;last=performance.now();chk();};
 $('bRe').onclick=$('bAgain').onclick=start;
-document.addEventListener('keydown',e=>{
-  if($('tip').classList.contains('show')||$('result').style.display==='block')return;
-  if(e.key==='ArrowLeft')throwTo('R');else if(e.key==='ArrowRight')throwTo('G');
-});
-start();
+$('bStart').onclick=start; // 按下「開始遊戲」才開始，網頁載入時不會自動執行
 </script>
 </body>
 </html>
