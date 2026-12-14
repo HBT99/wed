@@ -1,415 +1,2115 @@
-<!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<!doctype html>
+<html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>環保小尖兵大作戰｜垃圾分類與資源回收</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>守護鰭島大作戰－海洋垃圾分類與統計</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-/* ===== 基本色彩與版面 ===== */
-:root{--g:#2e8b57;--gd:#1f6b42;--b:#4aa8d8;--y:#ffc83d;--bg:#fbf7ec;--ink:#243b2f;--card:#fff;--r:18px}
+:root{
+  --navy:#0a2e5c;--navy2:#123f74;--deep:#073b5c;--sea:#1293b8;--cyan:#35c4e8;--sky:#bfeaf7;
+  --sand:#f6d9a8;--parch:#f7e8c8;--parch2:#efdcb2;--wood:#b96a32;--wood2:#8a4d20;--brown:#a5763f;
+  --red:#7d1f24;--red2:#a52a30;--orange:#f08a2e;--sun:#ffc94d;--teal:#12a594;--teal-d:#0b7c6e;
+  --ink:#2c2418;--muted:#6d5b43;--bad:#d63c34;--good:#159a6c;
+  --shadow:0 14px 34px rgba(2,26,48,.35);
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:18px;line-height:1.7}
-.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
-h1,h2,h3{line-height:1.3;margin:0 0 .5em}
-h2{font-size:1.7rem;color:var(--gd)}
-section{padding:44px 0 20px}
-button{font:inherit;cursor:pointer}
-.btn{display:inline-block;border:0;border-radius:999px;padding:.6em 1.4em;font-weight:700;color:#fff;background:var(--g);text-decoration:none;box-shadow:0 4px 0 var(--gd);transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--gd)}
-.btn.y{background:var(--y);color:#4a3600;box-shadow:0 4px 0 #c99a14}
-:focus-visible{outline:3px solid var(--b);outline-offset:2px}
-
-/* ===== 頁首與導覽 ===== */
-header{background:linear-gradient(160deg,#d8f0e0,#d6ecf8);padding:34px 0 26px;border-bottom:6px solid var(--g)}
-header h1{font-size:clamp(1.9rem,5.5vw,2.6rem);font-weight:700;color:var(--gd);margin-bottom:.4em}
-.info{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
-.info div{background:#fff;border-radius:14px;padding:10px 16px;flex:1 1 230px;box-shadow:0 2px 8px #0001}
-.info b{display:block;color:var(--g);font-size:.9rem}
-nav{position:sticky;top:0;z-index:20;background:var(--gd);box-shadow:0 2px 8px #0003}
-nav .wrap{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:8px 12px}
-nav a{color:#fff;text-decoration:none;padding:6px 14px;border-radius:999px;font-weight:700;font-size:.95rem}
-nav a:hover{background:#ffffff33}
-
-/* ===== 卡片 ===== */
-.def{background:#fff;border-left:8px solid var(--y);border-radius:var(--r);padding:16px 20px;margin-bottom:22px;box-shadow:0 2px 10px #0001}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
-.flip{perspective:900px;height:220px;border:0;background:none;padding:0;text-align:left}
-.flip i{position:absolute;inset:0;transition:transform .6s;transform-style:preserve-3d;display:block}
-.flip.on i{transform:rotateY(180deg)}
-.flip span{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);padding:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-style:normal;box-shadow:0 3px 10px #0002}
-.flip .f{background:#fff;font-weight:700;font-size:1.15rem}
-.flip .f em{font-size:3rem;font-style:normal}
-.flip .f small{color:#7a8a80;font-weight:400}
-.flip .k{background:var(--g);color:#fff;transform:rotateY(180deg);font-size:.98rem}
-.flip:nth-child(2) .k{background:#e57d3b}.flip:nth-child(3) .k{background:#6b7fd0}.flip:nth-child(4) .k{background:var(--b)}
-.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.step{background:#fff;border-radius:var(--r);padding:18px;text-align:center;box-shadow:0 3px 10px #0001;transition:transform .2s}
-.step:hover{transform:translateY(-3px)}
-.step em{font-size:2.6rem;font-style:normal;display:block}
-.step b{color:var(--g);font-size:1.3rem}
-.harm{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.harm>div{border-radius:var(--r);padding:16px 20px}
-.harm .bad{background:#fde8e1}.harm .good{background:#e2f5e8}
-.harm ul{margin:0;padding-left:1.2em}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-.tabs button{border:2px solid var(--g);background:#fff;color:var(--gd);border-radius:999px;padding:.3em 1.1em;font-weight:700}
-.tabs button.on{background:var(--g);color:#fff}
-.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
-.it{background:#fff;border:3px solid transparent;border-radius:var(--r);padding:12px 6px;text-align:center;box-shadow:0 2px 8px #0001;transition:transform .15s}
-.it:hover{transform:translateY(-2px)}
-.it.R{border-color:#8fd2a6}.it.G{border-color:#c9c3b6}
-.it em{font-size:2.6rem;display:block;font-style:normal}
-.it.sel{background:#fff6d6}
-#detail{background:#fff6d6;border-radius:var(--r);padding:14px 18px;margin-top:14px;min-height:3.4em}
-@media(max-width:640px){.harm{grid-template-columns:1fr}}
-
-/* ===== 遊戲 ===== */
-.rules{background:#fff;border-radius:var(--r);padding:16px 22px 16px 38px;margin-bottom:20px;box-shadow:0 2px 10px #0001}
-.rules li{margin:.3em 0}
-#game{background:linear-gradient(#cfeaf9,#eaf7e8 70%);border-radius:24px;padding:16px;box-shadow:0 4px 16px #0002;position:relative}
-.stats{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
-.stats div{background:#fff;border-radius:12px;padding:4px 14px;font-weight:700}
-.stats span{color:var(--g)}
-#stage{position:relative;height:380px;overflow:hidden;border-radius:16px}
-#launch{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);text-align:center}
-#item{font-size:5rem;line-height:1;display:block}
-#item.fly{position:absolute;pointer-events:none;z-index:5}
-#iname{background:#fff;border-radius:999px;padding:2px 16px;font-weight:700;display:inline-block}
-.basket{position:absolute;bottom:6px;width:42%;height:130px;border:0;border-radius:14px 14px 40px 40px;color:#fff;font-weight:700;font-size:1.1rem;box-shadow:0 5px 0 #0003;transition:transform .15s}
-.basket em{font-size:2.2rem;display:block;font-style:normal}
-#bR{left:3%;background:var(--g)}#bG{right:3%;background:#7b7568}
-.basket:hover{transform:translateY(-3px)}
-.basket.bounce{animation:bn .5s}
-.basket.flash{box-shadow:0 0 30px 12px #ffe680,0 5px 0 #0003}
-@keyframes bn{30%{transform:scale(1.12,.88)}60%{transform:scale(.94,1.08)}}
-#combo{position:absolute;top:8px;right:14px;font-size:1.6rem;font-weight:900;color:#e57d3b;opacity:0;transition:opacity .3s}
-#combo.show{opacity:1;animation:bn .5s}
-#tip{position:absolute;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:18px;border-radius:24px;z-index:10}
-#tip.show{display:flex}
-#tip div{background:#fff;border-radius:20px;padding:22px;max-width:440px;text-align:center}
-#result{display:none;background:#fff;border-radius:20px;padding:22px;text-align:center}
-#result .t{font-size:2rem;font-weight:900;color:var(--g)}
-#result ul{text-align:left;max-width:520px;margin:10px auto}
-.ctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-footer{text-align:center;padding:30px 12px;color:#5b6e63;font-size:.9rem}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* ===== 海洋危機區塊 ===== */
-.sea-h{margin-top:30px;background:linear-gradient(#e3f4ff,#f4fbff);border-radius:var(--r);padding:18px;border:3px solid #9fd3f0}
-.sea-h h3{color:#1a6fa8}
-.stat{background:#fff;border-radius:var(--r);padding:16px;text-align:center;box-shadow:0 3px 10px #0001}
-.stat .big{font-size:2.8rem;font-weight:900;color:#1a78b8;line-height:1.2;display:block}
-.hm{background:#fff;border-radius:var(--r);padding:16px;border-top:6px solid #e5603b;box-shadow:0 3px 10px #0001}
-.hm em{font-size:2.6rem;font-style:normal;display:block;text-align:center}
-.hm b{color:#c0462a}
-/* ===== 海底撈垃圾遊戲 ===== */
-#sea{position:relative;height:460px;overflow:hidden;border-radius:16px;background:linear-gradient(#bfeaff 0,#5cbcec 10%,#2b82c6 50%,#144f8f 100%);touch-action:none;cursor:none;user-select:none;-webkit-user-select:none}
-.waves{position:absolute;left:0;right:0;top:0;height:22px;background:radial-gradient(circle at 15px 0,transparent 13px,#eafaff 14px) 0 0/30px 22px repeat-x;animation:wv 4s linear infinite;z-index:3;pointer-events:none}
-@keyframes wv{to{background-position:60px 0}}
-.rays{position:absolute;inset:0;background:repeating-linear-gradient(105deg,#fff0 0 60px,#ffffff22 60px 95px);opacity:.5;pointer-events:none}
-.sand{position:absolute;left:0;right:0;bottom:0;height:70px;background:#e6c985;border-top:6px solid #d6b36a;z-index:1}
-.sand span{position:absolute;top:-38px;font-size:2rem}
-.bk{position:absolute;bottom:6px;width:34%;height:96px;border-radius:14px 14px 34px 34px;color:#fff;font-weight:700;text-align:center;display:flex;flex-direction:column;justify-content:center;z-index:2;box-shadow:0 5px 0 #0004;transition:transform .15s;line-height:1.3}
-.bk em{font-size:2rem;font-style:normal}
-#bkR{left:2%;background:var(--g)}#bkG{right:2%;background:#7b7568}
-.bk.hot{transform:scale(1.08);box-shadow:0 0 28px 8px #ffe680}
-.gi,.fi{position:absolute;left:0;top:0;pointer-events:none;z-index:2;line-height:1.1}
-.gi{width:80px;text-align:center;font-size:2.6rem}
-.gi small{display:block;font-size:.75rem;background:#fffd;color:#243b2f;border-radius:999px;font-weight:700}
-.gi.held{filter:drop-shadow(0 0 8px #ffe680);z-index:6}
-.fi{font-size:2.6rem}
-#net{position:absolute;left:0;top:0;font-size:2.6rem;pointer-events:none;z-index:8;display:none}
-#sea #combo{z-index:9}
-.bub{position:absolute;border-radius:50%;border:2px solid #fffa;background:#fff3;pointer-events:none;z-index:4;animation:rise 1.4s forwards}
-@keyframes rise{to{transform:translateY(-90px);opacity:0}}
-@media(max-width:640px){#sea{height:380px}}
-#game{overflow-anchor:none}
-#startBox{position:absolute;inset:0;background:#0a3a5cd9;display:flex;align-items:center;justify-content:center;padding:18px;border-radius:24px;z-index:12}
-#startBox>div{background:#fff;border-radius:20px;padding:24px;max-width:440px;text-align:center}
+html,body{height:100%}
+body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);overflow:hidden;
+  background:radial-gradient(120% 120% at 50% 0%,#14507e 0%,#082f52 55%,#041e38 100%);
+  display:grid;place-items:center}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.num{font-family:"M PLUS Rounded 1c","Noto Sans TC",sans-serif}
+/* ============ game frame 16:9 ============ */
+.frame{position:relative;width:min(100vw,177.78dvh);height:min(100dvh,56.25vw);
+  overflow:hidden;background:#0a4d76;box-shadow:0 0 60px rgba(0,0,0,.55)}
+@media(orientation:portrait){.frame{width:100vw;height:100dvh}}
+.scene{position:absolute;inset:0;display:none}
+.scene.active{display:flex;flex-direction:column}
+.bg-svg{position:absolute;inset:0;width:100%;height:100%}
+.btn{border:0;border-radius:999px;padding:12px 30px;font-weight:900;font-size:1.05rem;transition:transform .15s,box-shadow .15s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn:active{transform:scale(.96)}
+.btn-go{background:linear-gradient(180deg,#3ed6a5,#0d9db8);color:#fff;box-shadow:0 6px 0 #08708a,0 12px 22px rgba(0,0,0,.3);font-size:1.3rem;padding:15px 46px}
+.btn-go:hover{transform:translateY(-2px)}
+.btn-sea{background:linear-gradient(180deg,#1db3cf,#0d84a8);color:#fff;box-shadow:0 5px 0 #0a6482}
+.btn-wood{background:linear-gradient(180deg,#c98a4b,#a5672f);color:#fff;box-shadow:0 5px 0 #7c4c1e}
+.btn-ghost{background:rgba(255,255,255,.9);color:var(--navy2);box-shadow:0 4px 0 rgba(10,46,92,.35)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+/* ============ sound toggles (top-right) ============ */
+.sound-cluster{position:absolute;top:10px;right:12px;z-index:70;display:flex;gap:8px}
+.sound-btn{border:3px solid rgba(255,255,255,.85);background:rgba(10,46,92,.82);color:#fff;border-radius:999px;
+  padding:7px 15px;font-weight:900;font-size:.92rem;display:inline-flex;align-items:center;gap:6px;
+  box-shadow:0 5px 14px rgba(2,26,48,.4);transition:transform .13s,background .13s,opacity .13s}
+.sound-btn:hover{transform:translateY(-2px);background:rgba(18,63,116,.95)}
+.sound-btn svg{width:20px;height:20px;flex:0 0 auto}
+.sound-btn.off{opacity:.5;filter:grayscale(.7)}
+/* ============ top-right free part selector ============ */
+.part-menu{position:absolute;top:10px;right:212px;z-index:70;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 280px)}
+.part-btn{border:3px solid rgba(255,255,255,.85);background:rgba(10,46,92,.82);color:#fff;border-radius:999px;
+  padding:8px 16px;font-weight:900;font-size:.95rem;display:inline-flex;align-items:center;gap:7px;
+  box-shadow:0 5px 14px rgba(2,26,48,.4);transition:transform .13s,background .13s}
+.part-btn:hover{transform:translateY(-2px);background:rgba(18,63,116,.95)}
+.part-btn .part-num{width:24px;height:24px;border-radius:50%;background:var(--sun);color:#8a5a00;display:grid;place-items:center;font-family:"M PLUS Rounded 1c";font-weight:800;flex:0 0 auto}
+/* ============ home button (top-left, above overlays) ============ */
+.home-btn{position:absolute;top:10px;left:12px;z-index:90;border:3px solid rgba(255,255,255,.85);background:rgba(10,46,92,.82);color:#fff;border-radius:50%;
+  width:44px;height:44px;padding:0;display:inline-flex;align-items:center;justify-content:center;
+  box-shadow:0 5px 14px rgba(2,26,48,.4);transition:transform .13s,background .13s}
+.home-btn:hover{transform:translateY(-2px);background:rgba(18,63,116,.95)}
+.home-btn:active{transform:scale(.96)}
+.home-btn svg{width:21px;height:21px;flex:0 0 auto}
+.part-btn.active{background:linear-gradient(180deg,#3ed6a5,#0d9db8);border-color:#fff;box-shadow:0 0 0 3px rgba(255,201,77,.9),0 8px 18px rgba(2,26,48,.45)}
+.part-btn.flash{animation:partFlash .45s ease-in-out 3}
+@keyframes partFlash{50%{box-shadow:0 0 0 5px var(--sun),0 0 24px rgba(255,201,77,1)}}
+#scene-title{padding-top:56px}
+.toast{position:absolute;left:50%;top:66px;transform:translateX(-50%) translateY(-8px);z-index:95;
+  background:rgba(6,38,66,.94);color:#fff;font-weight:900;border-radius:999px;padding:10px 24px;opacity:0;
+  pointer-events:none;transition:.25s;max-width:88%;text-align:center;box-shadow:var(--shadow)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ============ title scene ============ */
+#scene-title{align-items:center;justify-content:flex-start;text-align:center}
+/* No frosted frame around the title — only the twinkling sparks remain. */
+.title-box{position:relative;z-index:3;margin-top:2.2%;width:min(94%,880px);
+  padding:clamp(16px,3dvh,28px) clamp(14px,4vw,44px) clamp(18px,3.2dvh,30px);
+  animation:titleFloat 5.5s ease-in-out infinite}
+@keyframes titleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.title-spark{position:absolute;color:var(--sun);font-size:1.35rem;line-height:1;pointer-events:none;
+  text-shadow:0 0 12px rgba(255,201,77,.95);animation:sparkTwinkle 2.2s ease-in-out infinite}
+.title-spark.s1{top:14px;left:26px}.title-spark.s2{top:44px;right:30px;animation-delay:.7s;font-size:1.05rem}
+.title-spark.s3{bottom:20px;left:52px;animation-delay:1.25s;font-size:.95rem}
+.title-spark.s4{bottom:34px;right:58px;animation-delay:1.7s}
+@keyframes sparkTwinkle{0%,100%{opacity:.25;transform:scale(.7) rotate(0deg)}50%{opacity:1;transform:scale(1.2) rotate(24deg)}}
+.title-tag{position:relative;display:inline-block;background:linear-gradient(180deg,#ffb35c,#f08a2e);color:#fff;font-weight:900;
+  padding:7px 26px;border-radius:999px;font-size:clamp(.78rem,1.8vw,1rem);letter-spacing:.08em;
+  box-shadow:0 4px 0 #c96a17,0 8px 16px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.65)}
+.title-tag::before,.title-tag::after{content:"";position:absolute;top:50%;width:22px;height:16px;background:#c96a17;z-index:-1}
+.title-tag::before{left:-16px;transform:translateY(-50%);clip-path:polygon(0 0,100% 18%,100% 82%,0 100%,38% 50%)}
+.title-tag::after{right:-16px;transform:translateY(-50%);clip-path:polygon(100% 0,0 18%,0 82%,100% 100%,62% 50%)}
+/* Title glyphs are SVG text: paint-order puts the navy outline BEHIND the
+   gradient fill, so strokes stay whole (background-clip:text + text-stroke
+   painted the outline over the fill and broke the glyphs). */
+.game-title{margin:4px 0 0;line-height:0}
+.game-title-svg{display:block;width:min(660px,94%,105dvh);height:auto;margin:0 auto;overflow:visible;
+  filter:drop-shadow(0 5px 0 rgba(10,46,92,.9)) drop-shadow(0 14px 16px rgba(0,20,40,.45))}
+.game-title-svg text{font-family:"Noto Sans TC",sans-serif;font-size:102px;font-weight:900;
+  text-anchor:middle;paint-order:stroke fill;stroke:var(--navy);stroke-width:13px;stroke-linejoin:round;
+  animation:charBob 3.4s ease-in-out infinite}
+@keyframes charBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.title-wave{display:block;width:min(430px,68%);height:16px;margin:2px auto 8px}
+.game-subtitle{margin:0 auto;display:inline-flex;align-items:center;gap:12px;
+  background:linear-gradient(180deg,rgba(14,80,128,.92),rgba(8,52,96,.92));color:#d8f4ff;font-weight:900;
+  padding:8px 26px;border-radius:999px;border:2px solid rgba(155,220,248,.75);
+  box-shadow:0 5px 0 rgba(4,34,64,.85),0 10px 20px rgba(0,20,40,.35),inset 0 1px 0 rgba(255,255,255,.45);
+  font-size:clamp(.95rem,2.4vw,1.28rem);letter-spacing:.16em}
+.game-subtitle svg{width:34px;height:12px;flex:0 0 auto}
+.title-btns{position:relative;z-index:3;margin-top:auto;margin-bottom:4.6%;width:min(94%,760px);
+  display:flex;flex-direction:column;align-items:center;gap:13px}
+.title-btns .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#scene-title .btn-go{position:relative;overflow:hidden;border:3px solid rgba(255,255,255,.9);
+  background:linear-gradient(180deg,#4fe3ae,#12b5a5 55%,#0d9db8);font-size:1.38rem;padding:15px 48px 15px 34px;
+  box-shadow:0 7px 0 #08708a,0 16px 30px rgba(0,20,40,.42),inset 0 2px 0 rgba(255,255,255,.65)}
+#scene-title .btn-go::after{content:"";position:absolute;top:0;bottom:0;width:46%;left:-60%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-22deg);animation:btnShine 3.2s ease-in-out infinite}
+@keyframes btnShine{0%,55%{left:-60%}85%,100%{left:125%}}
+#scene-title .btn-go:hover{transform:translateY(-3px) scale(1.02)}
+.play-ico{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;flex:0 0 auto;
+  background:#fff;color:#0b8a7c;font-size:.92rem;padding-left:3px;box-shadow:inset 0 -3px 0 rgba(8,112,138,.25)}
+#scene-title .btn-wood,#scene-title .btn-sea{border:2.5px solid rgba(255,255,255,.85);padding:11px 28px;font-size:1.04rem}
+#scene-title .btn-wood{background:linear-gradient(180deg,#d99a58,#b06f33);box-shadow:0 5px 0 #7c4c1e,0 10px 20px rgba(0,20,40,.35),inset 0 1px 0 rgba(255,255,255,.55)}
+#scene-title .btn-sea{background:linear-gradient(180deg,#25bcd9,#0d84a8);box-shadow:0 5px 0 #0a6482,0 10px 20px rgba(0,20,40,.35),inset 0 1px 0 rgba(255,255,255,.55)}
+#scene-title .btn-wood:hover,#scene-title .btn-sea:hover{transform:translateY(-2px)}
+.btn-ico{width:21px;height:21px;flex:0 0 auto}
+.title-note{color:#eaf8ff;font-weight:700;font-size:.93rem;line-height:1.55;
+  background:rgba(5,38,70,.58);border:1.5px solid rgba(255,255,255,.35);border-radius:999px;
+  padding:7px 22px;box-shadow:0 8px 18px rgba(0,20,40,.3);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+/* title scenery motion */
+.cloud-drift{animation:cloudDrift 11s ease-in-out infinite alternate}
+.cloud-drift.slow{animation-duration:16s;animation-delay:-6s}
+@keyframes cloudDrift{from{transform:translateX(-16px)}to{transform:translateX(20px)}}
+.sun-rays{transform-box:fill-box;transform-origin:center;animation:sunSpin 70s linear infinite}
+@keyframes sunSpin{to{transform:rotate(360deg)}}
+.wave-slide{animation:waveSlide 7s linear infinite}
+.wave-slide.back{animation-duration:11s;animation-direction:reverse}
+@keyframes waveSlide{from{transform:translateX(0)}to{transform:translateX(-160px)}}
+.ray-pulse{animation:rayPulse 6s ease-in-out infinite alternate}
+.ray-pulse.d2{animation-delay:-2s}.ray-pulse.d3{animation-delay:-4s}
+@keyframes rayPulse{from{opacity:.13}to{opacity:.27}}
+.fish-swim{animation:fishSwim 4.6s ease-in-out infinite alternate}
+.fish-swim.left{animation-name:fishSwimLeft}
+.fish-swim.d2{animation-delay:-1.6s}.fish-swim.d3{animation-delay:-3s}
+@keyframes fishSwim{from{transform:translate(0,0)}to{transform:translate(30px,-12px)}}
+@keyframes fishSwimLeft{from{transform:translate(0,0)}to{transform:translate(-30px,10px)}}
+.turtle-swim{animation:turtleSwim 6.5s ease-in-out infinite alternate}
+@keyframes turtleSwim{from{transform:translate(14px,8px) rotate(2deg)}to{transform:translate(-22px,-10px) rotate(-2.5deg)}}
+.jelly-bob{animation:jellyBob 4.2s ease-in-out infinite alternate}
+@keyframes jellyBob{from{transform:translateY(8px)}to{transform:translateY(-16px)}}
+.seaweed-sway{transform-box:fill-box;transform-origin:50% 100%;animation:seaweedSway 4.8s ease-in-out infinite alternate}
+.seaweed-sway.d2{animation-delay:-2.2s}
+@keyframes seaweedSway{from{transform:rotate(-3deg)}to{transform:rotate(3.5deg)}}
+.bubble-up{animation:bubbleUp 7s ease-in infinite}
+@keyframes bubbleUp{0%{transform:translateY(0);opacity:0}18%{opacity:.75}100%{transform:translateY(-150px);opacity:0}}
+@media(max-width:760px){
+  .title-box{margin-top:0;padding:16px 10px 18px}
+  .game-title-svg{width:100%}
+  .title-tag{padding:6px 18px}
+  .game-subtitle{padding:7px 18px;letter-spacing:.1em;gap:8px}
+  .game-subtitle svg{width:24px}
+  .title-btns{margin-bottom:4%;gap:11px}
+  #scene-title .btn-go{font-size:1.18rem;padding:13px 34px 13px 24px}
+  .play-ico{width:29px;height:29px}
+  #scene-title .btn-wood,#scene-title .btn-sea{padding:10px 20px;font-size:.98rem}
+  .title-note{font-size:.84rem;border-radius:22px;padding:7px 16px}
+}
+@media(max-height:560px){
+  .title-box{margin-top:0;padding:10px 26px 12px}
+  .game-title{margin-top:0}
+  .title-wave{height:10px;margin-bottom:4px}
+  .game-subtitle{padding:5px 20px}
+  .title-btns{margin-bottom:2.6%;gap:8px}
+  #scene-title .btn-go{font-size:1.12rem;padding:10px 36px 10px 24px}
+  #scene-title .btn-wood,#scene-title .btn-sea{padding:8px 22px}
+  .title-note{font-size:.82rem;padding:5px 18px}
+}
+/* ============ dialogue scene ============ */
+#scene-dialogue{justify-content:center;align-items:center}
+.skip-btn{position:absolute;top:66px;right:16px;z-index:5;border:0;border-radius:999px;padding:9px 26px;
+  background:rgba(10,46,92,.75);color:#fff;font-weight:900;letter-spacing:.12em;box-shadow:0 4px 12px rgba(0,20,40,.4)}
+.skip-btn:hover{background:rgba(18,63,116,.9)}
+.dialogue-box{position:relative;z-index:4;width:min(900px,94%);text-align:center;
+  background:linear-gradient(180deg,rgba(20,61,115,.96),rgba(10,46,92,.96));
+  border:3px solid #9fc6e8;border-radius:24px;box-shadow:var(--shadow);padding:52px 60px 82px}
+.dlg-name{position:absolute;top:-21px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#2ea8d8,#12749f);color:#fff;
+  font-weight:900;font-size:1.28rem;padding:7px 32px;border-radius:9px;border:2px solid #bfeaf7;box-shadow:0 5px 12px rgba(0,20,40,.45);white-space:nowrap}
+#dlgText{margin:0;max-height:calc(100dvh - 230px);overflow-y:auto;color:#fff;font-size:clamp(1.32rem,min(3.4vw,5.4dvh),2.15rem);line-height:1.8;font-weight:700;text-align:center}
+.dlg-next{position:absolute;right:22px;bottom:18px;width:60px;height:60px;border-radius:50%;border:3px solid #bfeaf7;
+  background:linear-gradient(180deg,#35c4e8,#12749f);color:#fff;font-size:1.25rem;display:grid;place-items:center;
+  box-shadow:0 6px 14px rgba(0,20,40,.45);animation:dlgGlow 1.1s ease-in-out infinite}
+@keyframes dlgGlow{0%,100%{box-shadow:0 6px 14px rgba(0,20,40,.45)}50%{box-shadow:0 6px 22px rgba(53,196,232,.95)}}
+.dlg-dots{position:absolute;left:50%;transform:translateX(-50%);bottom:26px;display:flex;gap:8px}
+.dlg-dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.35)}
+.dlg-dots i.on{background:var(--sun)}
+/* ============ parchment panels (tutorial / catalog / complete / results) ============ */
+.overlay{position:absolute;inset:0;z-index:80;display:none;place-items:center;grid-template-rows:minmax(0,1fr);padding:36px 28px 14px;
+  background:rgba(4,26,48,.66)}
+.overlay.show{display:grid}
+#tutorialOverlay .parchment,#catalogOverlay .parchment{height:100%}
+.parchment{position:relative;width:min(940px,100%);max-height:100%;display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#fdf3d8,var(--parch) 30%,var(--parch2));
+  border:14px solid var(--wood);border-radius:22px;box-shadow:inset 0 0 0 3px #d9a05e,var(--shadow);
+  padding:44px 34px 22px}
+.parchment::before{content:"";position:absolute;inset:0;border-radius:8px;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent 0 26px,rgba(185,106,50,.05) 26px 27px)}
+.ribbon{position:absolute;top:-24px;left:50%;transform:translateX(-50%);z-index:2;color:#fff;font-weight:900;
+  font-size:clamp(1.1rem,2.8vw,1.45rem);letter-spacing:.14em;padding:9px 52px;border-radius:8px;white-space:nowrap;
+  box-shadow:0 6px 14px rgba(60,30,0,.4)}
+.ribbon.red{background:linear-gradient(180deg,#c2453a,#93302a)}
+.ribbon.blue{background:linear-gradient(180deg,#3a8fd6,#1f5fa8)}
+.ribbon::before,.ribbon::after{content:"";position:absolute;top:9px;border-style:solid}
+.ribbon::before{left:-20px;border-width:13px 20px 13px 0;border-color:transparent #7c4c1e transparent transparent}
+.ribbon::after{right:-20px;border-width:13px 0 13px 20px;border-color:transparent transparent transparent #7c4c1e}
+.wood-x{position:absolute;top:-26px;right:-22px;z-index:3;width:58px;height:58px;border-radius:50%;border:4px solid #7c4c1e;
+  background:radial-gradient(circle at 38% 32%,#d99a58,#a5672f 70%);color:#ffd98a;font-size:1.5rem;font-weight:900;
+  display:grid;place-items:center;box-shadow:0 7px 16px rgba(60,30,0,.45)}
+.wood-x:hover{transform:scale(1.07)}
+.parch-body{position:relative;z-index:1;overflow-y:auto;min-height:0;padding-right:4px}
+.parch-body h3{margin:2px 0 12px;text-align:center;color:#6d4a22;font-size:clamp(1.25rem,3.2vw,1.7rem);font-weight:900}
+.parch-body p{line-height:1.75;font-size:1.02rem;color:#4a3a26}
+.parch-foot{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.parch-foot .spacer{flex:1}
+.page-dots{display:flex;gap:7px}
+.page-dots i{width:11px;height:11px;border-radius:50%;background:#d9c49a}
+.page-dots i.on{background:var(--orange)}
+.btn-page{background:linear-gradient(180deg,#2ec4b6,#0d84a8);color:#fff;box-shadow:0 5px 0 #0a6482;padding:11px 38px;font-size:1.08rem}
+.btn-skip-tut{background:transparent;border:2px dashed #b98d55;color:#7c5a2e;box-shadow:none;padding:9px 20px}
+/* tutorial content blocks */
+.tut-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}
+.tut-card{background:rgba(255,255,255,.65);border:2px solid #e0c491;border-radius:16px;padding:16px;text-align:center}
+.tut-card .tc-num{width:40px;height:40px;margin:0 auto 8px;border-radius:50%;background:var(--orange);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-family:"M PLUS Rounded 1c";font-size:1.15rem}
+.tut-card b{display:block;color:#6d4a22;font-size:1.08rem;margin-bottom:5px}
+.tut-card p{margin:0;font-size:.94rem}
+.tut-flow{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:16px 0;text-align:center}
+.tut-flow .flow-item{background:rgba(255,255,255,.7);border:2px solid #e0c491;border-radius:16px;padding:14px 18px;min-width:150px}
+.tut-flow .flow-item svg{width:64px;height:64px}
+.tut-flow .flow-item b{display:block;color:#6d4a22;margin-top:4px}
+.tut-flow .flow-item span{font-size:.88rem;color:var(--muted);font-weight:700}
+.tut-flow .arrow{font-size:1.9rem;color:var(--orange);font-weight:900}
+.tut-list{margin:10px auto;max-width:680px;padding:0;list-style:none}
+.tut-list li{background:rgba(255,255,255,.6);border:2px solid #e8d3a4;border-radius:14px;padding:11px 18px;margin-bottom:9px;
+  line-height:1.65;font-size:1rem}
+.tut-list li b{color:#93302a}
+.param-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin:12px 0}
+.param{display:flex;gap:13px;align-items:center;background:rgba(255,255,255,.65);border:2px solid #e0c491;border-radius:15px;padding:11px 15px}
+.param .p-chip{flex:0 0 auto;background:rgba(6,44,68,.88);color:#fff;border:2px solid rgba(255,255,255,.5);
+  border-radius:999px;padding:6px 14px;font-weight:900;font-size:.92rem;white-space:nowrap}
+.param p{margin:0;font-size:.93rem;line-height:1.55}
+.param .p-chip .hearts svg{width:17px;height:17px;vertical-align:-3px}
+.score-note{background:#fff7e0;border:2px dashed #e0a83e;border-radius:14px;padding:12px 18px;line-height:1.75;font-size:.98rem}
+.step-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.step-chip{flex:1;min-width:170px;background:rgba(255,255,255,.7);border:2px solid #e0c491;border-radius:16px;padding:14px;text-align:center}
+.step-chip svg{width:58px;height:58px}
+.step-chip b{display:block;color:#6d4a22;font-size:1.12rem}
+.step-chip p{margin:4px 0 0;font-size:.9rem}
+.vs-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.vs-box{border-radius:16px;padding:15px 18px;line-height:1.7;font-size:.97rem}
+.vs-box.r{background:#dff5ee;border:2px solid #9fdcc8}.vs-box.g{background:#fdeeda;border:2px solid #f2cf9e}
+.vs-box b{font-size:1.08rem}.vs-box.r b{color:var(--teal-d)}.vs-box.g b{color:#a85a12}
+/* catalog */
+.cat-filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.filter-btn{border:2px solid #d9b273;background:#fff8ea;border-radius:999px;padding:8px 22px;font-weight:900;color:#7c5a2e}
+.filter-btn.active{background:var(--navy2);border-color:var(--navy2);color:#fff}
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:11px}
+.cat-item{border:3px solid #e8d3a4;background:#fffdf4;border-radius:15px;padding:12px 6px 9px;text-align:center}
+.cat-item svg{width:52px;height:52px}
+.cat-item b{display:block;font-size:.88rem;color:#4a3a26;margin-top:4px;line-height:1.35}
+.cat-item .chip{display:inline-block;margin-top:5px;font-size:.72rem;font-weight:900;border-radius:999px;padding:2px 10px}
+.chip.r{background:#d9f3ec;color:var(--teal-d)}.chip.g{background:#fde8d2;color:#a85a12}
+.cat-item.selected{border-color:var(--orange);background:#fff3df}
+.cat-detail{margin-top:14px;background:rgba(255,255,255,.72);border:2px solid #e0c491;border-radius:15px;
+  padding:15px 19px;display:flex;gap:16px;align-items:center;line-height:1.7}
+.cat-detail svg{flex:0 0 66px;width:66px;height:66px}
+.cat-detail h4{margin:0 0 3px;color:#6d4a22}
+.cat-detail p{margin:0;font-size:.95rem}
 </style>
 </head>
 <body>
+<div class="frame" id="frame">
+<div class="toast" id="toast" role="status"></div>
+<button class="home-btn" id="btnHome" type="button" aria-label="回到主畫面（遊戲開始畫面）" title="回到主畫面">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 21.5 11h-2.7v9.2a1 1 0 0 1-1 1h-4.1v-6h-3.4v6H6.2a1 1 0 0 1-1-1V11H2.5Z" fill="#fff"/></svg>
+</button>
+<nav class="part-menu" id="partMenu" aria-label="自由選擇三個部分">
+  <button class="part-btn" type="button" data-level="1"><span class="part-num">1</span><span>鰭島的海洋危機</span></button>
+  <button class="part-btn" type="button" data-level="2"><span class="part-num">2</span><span>清潔特訓班</span></button>
+  <button class="part-btn" type="button" data-level="3"><span class="part-num">3</span><span>海底撈垃圾大作戰</span></button>
+</nav>
+<style>
+/* ============ quiz scene (wood + brown panel + deep-red answers) ============ */
+#scene-quiz{background:
+  repeating-linear-gradient(0deg,#e8c491 0 54px,#dfb87e 54px 58px),
+  linear-gradient(180deg,#eccfa0,#e2ba82);padding:60px 18px 16px}
+.quiz-top{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.prompt-capsule{display:flex;align-items:center;justify-content:center;text-align:center;background:#fdf6e3;border-radius:999px;
+  padding:11px 32px;box-shadow:0 6px 16px rgba(90,55,10,.35);flex:1;min-width:0}
+.prompt-capsule .sc-text{min-width:0;text-align:center;display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap}
+.prompt-capsule .sc-name{color:#1f5fa8;font-weight:900;font-size:1.05rem;white-space:nowrap}
+.prompt-capsule .sc-msg{color:#4a3a26;font-weight:900;font-size:clamp(1.1rem,2.5vw,1.38rem);line-height:1.35}
+.hint-btn{flex:0 0 auto;border:3px solid #ffe1a8;background:linear-gradient(180deg,#f0a83e,#d97c1e);color:#fff;font-weight:900;
+  border-radius:999px;padding:9px 24px 9px 14px;font-size:1.08rem;letter-spacing:.14em;display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 5px 0 #a85a12,0 8px 16px rgba(90,55,10,.4);transition:transform .13s,opacity .13s;
+  animation:hintPulse 2.2s ease-in-out infinite}
+.hint-btn:hover:not(:disabled){transform:translateY(-2px)}
+.hint-btn:active:not(:disabled){transform:scale(.96)}
+.hint-btn:disabled{opacity:.45;cursor:default;animation:none}
+.hint-btn.used{animation:none;background:linear-gradient(180deg,#2ec4a6,#12805a);border-color:#bff3df;box-shadow:0 5px 0 #0a5c3f,0 8px 16px rgba(90,55,10,.35)}
+.hint-btn .hint-ico{width:26px;height:26px;border-radius:50%;background:#fff7d6;display:grid;place-items:center;flex:0 0 auto}
+.hint-btn .hint-ico svg{width:18px;height:18px}
+@keyframes hintPulse{0%,100%{box-shadow:0 5px 0 #a85a12,0 8px 16px rgba(90,55,10,.4)}50%{box-shadow:0 5px 0 #a85a12,0 0 0 5px rgba(255,201,77,.55),0 8px 20px rgba(240,168,62,.65)}}
+.ribbon.orange{background:linear-gradient(180deg,#f0a83e,#d97c1e)}
+.hint-key{background:#fff7e0;border:2px dashed #e0a83e;border-radius:15px;padding:16px 20px;
+  line-height:1.85;font-size:1.08rem;color:#4a3a26;text-align:left}
+.hint-key b{color:#a85a12}
+.hint-think{margin:14px 0 0;text-align:center;font-weight:900;color:#6d4a22;font-size:1.02rem;line-height:1.7}
+.quiz-meta{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.meta-chip{background:rgba(80,50,15,.82);color:#ffe9bd;border-radius:999px;padding:6px 17px;font-weight:900;font-size:.94rem}
+.meta-chip .num{color:#fff;font-size:1.05rem}
+/* Panel flows top-down like part 1: question, visual, choices, then the
+   feedback box below them. The answer area stretches to fill spare height,
+   but never shrinks below its own content — on short screens the panel
+   scrolls instead of letting the feedback cover the choices. */
+.quiz-panel{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:flex-start;background:linear-gradient(180deg,#b98a52,#a5763f);
+  border-radius:20px;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 14px 30px rgba(90,55,10,.4);
+  padding:20px 34px 22px;text-align:center}
+.quiz-q{flex:0 0 auto;margin:0 auto clamp(10px,2dvh,18px);color:#fff;font-size:clamp(1.25rem,3.2vw,1.8rem);font-weight:900;line-height:1.45;max-width:940px;
+  text-shadow:0 3px 8px rgba(80,45,5,.55)}
+#quizVisual{flex:0 0 auto}
+#quizVisual:empty{display:none}
+#quizAnswers{flex:1 1 auto;min-height:min-content;display:flex;flex-direction:column}
+.quiz-visual{margin:0 auto clamp(10px,2dvh,18px);max-width:560px;background:#fff;border-radius:14px;padding:10px 26px;box-shadow:0 8px 20px rgba(80,45,5,.35);
+  display:flex;align-items:center;justify-content:center;gap:20px}
+.quiz-visual svg{width:100%;height:auto;display:block}
+.quiz-visual .item-big{flex:0 0 auto;width:84px;height:84px}
+.quiz-visual .item-name{font-weight:900;font-size:1.35rem;color:#4a3a26;text-align:left}
+.answers{flex:1 0 auto;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:18px;width:100%;max-width:980px;margin:0 auto}
+.answers.two{grid-template-columns:repeat(2,1fr);max-width:980px}
+.answer-btn{border:3px solid #e8b96a;border-radius:18px;padding:16px 18px;min-height:76px;color:#fff;font-weight:900;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  font-size:clamp(1.05rem,2.4vw,1.35rem);line-height:1.45;background:linear-gradient(180deg,var(--red2),var(--red));
+  box-shadow:0 7px 0 #571418,0 12px 20px rgba(80,20,10,.35);transition:transform .13s}
+.answer-btn:hover:not(:disabled){transform:translateY(-3px)}
+.answer-btn:disabled{cursor:default}
+.answer-btn.correct{background:linear-gradient(180deg,#22b57e,#12805a);border-color:#bff3df;box-shadow:0 7px 0 #0a5c3f}
+.answer-btn.wrong{background:linear-gradient(180deg,#8a8f96,#64686e);border-color:#d7dde2;box-shadow:0 7px 0 #45484d;animation:ansShake .4s}
+.answer-btn.dim{opacity:.55}
+@keyframes ansShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.order-row{flex:1 0 auto;display:flex;gap:18px;justify-content:center;align-items:stretch;flex-wrap:wrap;width:100%;max-width:980px;margin:0 auto}
+.order-btn{flex:1 1 0;min-width:170px;max-width:310px;min-height:148px}
+.order-btn .ob-icon{display:block;width:72px;height:72px;margin:0 auto 2px}
+.order-btn .ob-icon svg{width:100%;height:100%}
+.order-slots{display:flex;gap:14px;justify-content:center;margin-bottom:clamp(10px,2dvh,16px);flex-wrap:wrap}
+.order-slot{min-width:170px;border:3px dashed rgba(255,255,255,.75);border-radius:14px;padding:9px 20px;
+  color:#ffe9bd;font-weight:900;font-size:1.08rem;background:rgba(80,50,15,.35)}
+.order-slot.filled{border-style:solid;border-color:#bff3df;background:rgba(18,128,90,.55);color:#fff}
+.quiz-feedback{display:none;flex:0 0 auto;width:100%;max-width:980px;margin:16px auto 0;background:#fdf6e3;border-radius:16px;
+  padding:14px 22px;text-align:left;line-height:1.65;font-size:1rem;box-shadow:0 8px 20px rgba(80,45,5,.3)}
+.quiz-feedback.show{display:block}
+.quiz-feedback .fb-head{font-weight:900;font-size:1.18rem;margin-bottom:4px}
+.quiz-feedback .fb-head.good{color:var(--good)}.quiz-feedback .fb-head.bad{color:var(--bad)}
+.quiz-feedback .fb-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.quiz-feedback p{margin:0;flex:1;min-width:220px}
+/* ============ game scene ============ */
+#scene-game{background:linear-gradient(180deg,#8fd8f2 0,#3fa9cf 17%,#12749f 46%,#0a4d76 78%,#073a5c 100%)}
+.hud{display:flex;flex-wrap:wrap;gap:7px;padding:60px 12px 8px;position:relative;z-index:6}
+.hud-chip{background:rgba(4,44,68,.62);border:2px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;
+  padding:5px 14px;font-weight:900;font-size:.9rem;display:inline-flex;gap:6px;align-items:center;transition:box-shadow .2s,transform .2s}
+.hud-chip .num{font-size:1.04rem}
+.hud-chip.warn{background:rgba(190,40,40,.82)}
+.hearts{display:inline-flex;gap:2px}.hearts svg{width:19px;height:19px}
+.hearts .lost{opacity:.25;filter:grayscale(1)}
+.clean-track{width:84px;height:10px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden;display:inline-block}
+.clean-fill{display:block;height:100%;background:linear-gradient(90deg,#2ee6a8,#a8f05a);width:40%;transition:width .5s}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden}
+.stage .rays{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.seabed{position:absolute;left:0;bottom:0;width:100%;height:62px;pointer-events:none}
+.basket{position:absolute;bottom:8px;width:128px;text-align:center;z-index:4;transition:transform .15s,bottom .35s;
+  background:none;border:0;padding:0;font-family:inherit}
+#scene-game.demo-on .basket{bottom:140px}
+.basket svg{width:100px;height:84px;display:block;margin:0 auto}
+.basket .b-label{display:inline-block;margin-top:2px;color:#fff;font-weight:900;border-radius:999px;padding:4px 16px;font-size:.96rem}
+.basket.left{left:12px}.basket.right{right:12px}
+.basket.left .b-label{background:var(--teal-d)}.basket.right .b-label{background:#c96a17}
+.basket.hot{transform:scale(1.1)}
+.basket.pulse{filter:drop-shadow(0 0 14px rgba(255,201,77,1));outline:4px dashed var(--sun);outline-offset:4px;border-radius:18px}
+.trash{position:absolute;width:64px;height:64px;z-index:5;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  filter:drop-shadow(0 6px 8px rgba(3,40,64,.35))}
+.trash svg{width:100%;height:100%;pointer-events:none}
+.trash.dragging{cursor:grabbing;z-index:9;transform:scale(1.12);filter:drop-shadow(0 0 13px rgba(255,201,77,.95))}
+.trash:focus-visible{outline:4px solid var(--sun);outline-offset:3px;border-radius:14px}
+.trash.danger::after{content:"危險";position:absolute;top:-12px;right:-14px;background:var(--bad);color:#fff;
+  font-size:.68rem;font-weight:900;border-radius:999px;padding:1px 8px;pointer-events:none}
+.trash.demo{filter:drop-shadow(0 0 13px rgba(255,201,77,.95))}
+.fish{position:absolute;width:74px;height:44px;z-index:3;pointer-events:none}
+.fish svg{width:100%;height:100%}
+/* entangled trash + fish sinking together */
+.trash.entangled{z-index:10;cursor:default;animation:tangleWiggle .16s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 12px rgba(255,120,90,.95))}
+.trash.entangled::before{content:"";position:absolute;inset:-9px;border:4px dashed #8a5a33;border-radius:50%;
+  transform:rotate(-18deg);pointer-events:none}
+@keyframes tangleWiggle{from{transform:rotate(-7deg)}to{transform:rotate(8deg)}}
+.fish.entangled{z-index:9;filter:drop-shadow(0 0 10px rgba(255,120,90,.9))}
+.tangle-bubble{position:absolute;border-radius:50%;pointer-events:none;z-index:10;
+  background:radial-gradient(circle at 32% 32%,rgba(255,255,255,.98),rgba(255,255,255,.2) 62%);
+  animation:tangleRise .8s ease-out forwards}
+@keyframes tangleRise{to{transform:translateY(-56px);opacity:0}}
+.bubble{position:absolute;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle at 32% 32%,rgba(255,255,255,.95),rgba(255,255,255,.15) 60%);animation:rise linear infinite}
+@keyframes rise{from{transform:translateY(0)}to{transform:translateY(-110vh)}}
+.level-banner{position:absolute;left:50%;top:15%;transform:translate(-50%,-50%) scale(.8);z-index:11;
+  background:rgba(255,255,255,.96);border-radius:20px;padding:15px 36px;text-align:center;box-shadow:var(--shadow);
+  opacity:0;pointer-events:none;transition:.3s}
+.level-banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.level-banner b{font-size:1.5rem;color:var(--deep);display:block}
+.level-banner span{color:#4d7285;font-weight:700}
+.turbid{position:absolute;inset:0;z-index:8;opacity:0;pointer-events:none;transition:opacity .4s;display:grid;place-items:center;
+  background:radial-gradient(circle,rgba(120,90,40,.25),rgba(90,65,25,.74))}
+.turbid.show{opacity:1}
+.turbid b{color:#fff;font-size:clamp(1.05rem,3vw,1.4rem);background:rgba(120,60,10,.85);padding:12px 28px;border-radius:999px;text-align:center}
+.demo-bar{position:absolute;left:14px;right:14px;bottom:12px;z-index:10;display:none;gap:14px;align-items:center;
+  background:linear-gradient(180deg,#143d73,#0a2e5c);border:3px solid #9fc6e8;border-radius:18px;
+  box-shadow:var(--shadow);padding:18px 28px;color:#fff}
+.demo-bar.show{display:flex}
+.demo-bar p{margin:0;line-height:1.7;flex:1;font-size:clamp(1.1rem,2.3vw,1.32rem);font-weight:700;text-align:center}
+.demo-bar b{color:var(--sun)}
+/* cleaner modal */
+.cleaner-card{width:min(640px,100%);background:#fdf6e3;border:12px solid var(--wood);border-radius:22px;
+  box-shadow:var(--shadow);padding:40px 44px;text-align:center;max-height:100%;overflow-y:auto}
+.cleaner-card h3{margin:0 0 14px;color:#6d4a22;font-size:clamp(1.45rem,3.4vw,1.85rem)}
+.cleaner-card p{line-height:1.85;color:#4a3a26;margin:0 0 24px;text-align:center;font-size:clamp(1.12rem,2.6vw,1.3rem);font-weight:700}
+.cleaner-card p b{color:var(--bad)}
+/* ============ complete / results ============ */
+.stars-row{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.stars-row svg{width:52px;height:52px}
+.stars-row .pop{animation:starPop .55s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes starPop{from{transform:scale(0) rotate(-40deg)}to{transform:scale(1) rotate(0)}}
+.result-stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.stat-chip{background:rgba(255,255,255,.72);border:2px solid #e0c491;border-radius:15px;padding:10px 20px;font-weight:900;color:#6d4a22}
+.stat-chip .num{font-size:1.35rem;color:var(--navy2)}
+#scene-results{background:radial-gradient(120% 130% at 50% 0%,#17618f,#0a3d66 60%,#062a4a);padding:64px 14px 14px}
+.results-parch{width:100%;height:100%}
+.review-item{display:flex;gap:13px;align-items:center;background:rgba(255,255,255,.66);border:2px solid #ecc9c4;
+  border-radius:14px;padding:10px 15px;margin-bottom:9px}
+.review-item svg{flex:0 0 44px;width:44px;height:44px}
+.review-item p{margin:0;line-height:1.6;font-size:.93rem}
+.perfect{background:#dff5ee;border:2px solid #9fdcc8;border-radius:14px;padding:15px 19px;font-weight:900;color:var(--teal-d)}
+.final-box{text-align:center;margin-top:8px}
+.final-box .waiting{font-weight:900;color:#7c5a2e}
+/* ============ responsive ============ */
+@media(max-width:760px){
+  .sound-cluster{top:8px;right:8px;gap:5px}
+  .sound-btn{padding:5px 10px;font-size:.78rem;border-width:2px;gap:4px}
+  .sound-btn svg{width:16px;height:16px}
+  .skip-btn{right:12px;top:112px;padding:8px 18px}
+  .part-menu{right:150px;top:8px;gap:5px;max-width:calc(100% - 158px)}
+  .toast{top:100px}
+  .part-btn{padding:6px 10px;font-size:.78rem;border-width:2px;gap:5px}
+  .part-btn .part-num{width:20px;height:20px}
+  .home-btn{top:8px;left:8px;width:36px;height:36px;border-width:2px}
+  .home-btn svg{width:18px;height:18px}
+  #scene-title{padding-top:162px}
+  .hud{padding-top:104px}
+  #scene-results{padding:104px 10px 10px}
+  #scene-quiz{padding:140px 10px 12px}
+  .overlay{padding:34px 24px 10px}
+  .answers{grid-template-columns:1fr}
+  .answers.two{grid-template-columns:1fr 1fr}
+  .tut-cards{grid-template-columns:1fr}
+  .param-grid{grid-template-columns:1fr}
+  .vs-row{grid-template-columns:1fr}
+  .parchment{padding:40px 18px 18px;border-width:10px}
+  .quiz-panel{padding:16px 14px 18px}
+  .quiz-visual{gap:14px;padding:8px 18px}
+  .quiz-visual .item-big{width:64px;height:64px}
+  .quiz-visual .item-name{font-size:1.15rem}
+  .answer-btn{padding:13px 12px;min-height:64px}
+  .order-btn{min-height:138px}
+  .answers{gap:12px}
+  .order-row{gap:12px}
+  .order-slot{min-width:0;flex:1 1 30%;padding:10px 8px;font-size:.98rem}
+  .prompt-capsule{padding:10px 18px;border-radius:24px}
+  .prompt-capsule .sc-name{font-size:.95rem}
+  .prompt-capsule .sc-msg{font-size:1.05rem}
+  .hint-btn{padding:7px 16px 7px 10px;font-size:.95rem}
+  .hint-btn .hint-ico{width:22px;height:22px}
+  .basket{width:102px}.basket svg{width:80px;height:68px}
+  .basket .b-label{font-size:.84rem;padding:3px 11px}
+  .trash{width:56px;height:56px}
+  #scene-game.demo-on .basket{bottom:196px}
+  .demo-bar{flex-wrap:wrap}
+  .clean-track{width:52px}
+  .hud-chip{font-size:.8rem;padding:4px 10px}
+  .dialogue-box{width:97%;padding:44px 22px 80px}
+  .dlg-name{font-size:1.12rem;padding:6px 24px}
+  .cleaner-card{padding:30px 22px}
+  .demo-bar{padding:14px 18px}
+  .order-btn{flex:1 1 30%;min-width:0;max-width:none;padding:16px 8px}
+  .order-btn .ob-icon{width:56px;height:56px}
+  .cat-detail{flex-direction:column;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
 
-<header>
- <div class="wrap">
-  <h1>🌱 環保小尖兵大作戰</h1>
-  <div class="info" aria-label="課後引導資訊卡">
-   <div><b>教學對象</b>國小四年級</div>
-   <div><b>教學主題</b>垃圾分類與資源回收</div>
-   <div style="flex-basis:100%"><b>教學目標</b>認識垃圾分類的重要性，學會分辨資源回收與一般垃圾，並透過互動遊戲加深記憶</div>
-  </div>
-  <a class="btn y" href="https://adl.edu.tw/mathgame/games/58/v3" target="_blank" rel="noopener">🎮 前往體驗課前暖身遊戲（因材網 速戰數決）</a>
- </div>
-</header>
-<nav aria-label="區塊導覽"><div class="wrap">
- <a href="#p1">1️⃣ 為什麼要分類</a><a href="#p2">2️⃣ 怎麼分類</a><a href="#p3">3️⃣ 海底撈垃圾遊戲</a>
-</div></nav>
+<!-- ================= TITLE ================= -->
+<section class="scene active" id="scene-title" aria-label="遊戲標題畫面">
+  <svg class="bg-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="tSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fe3fb"/><stop offset=".65" stop-color="#c9f0fc"/><stop offset="1" stop-color="#eafbff"/></linearGradient>
+      <linearGradient id="tSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35b6dd"/><stop offset=".3" stop-color="#1490bd"/><stop offset=".68" stop-color="#0a5d8c"/><stop offset="1" stop-color="#053453"/></linearGradient>
+      <linearGradient id="tCliff" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e89a55"/><stop offset="1" stop-color="#c96a33"/></linearGradient>
+      <linearGradient id="tCliff2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98243"/><stop offset="1" stop-color="#a85427"/></linearGradient>
+      <linearGradient id="tSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2d49c"/><stop offset="1" stop-color="#dfba7c"/></linearGradient>
+      <radialGradient id="tSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff3b0"/><stop offset=".7" stop-color="#ffc94d"/><stop offset="1" stop-color="#ffb35c"/></radialGradient>
+      <radialGradient id="tGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff7c4" stop-opacity=".85"/><stop offset="1" stop-color="#fff7c4" stop-opacity="0"/></radialGradient>
+    </defs>
 
-<main class="wrap">
-<!-- ========== 第一部分 ========== -->
-<section id="p1">
- <h2>1️⃣ 什麼是垃圾分類？為什麼要分類？</h2>
- <div class="def"><b>📖 垃圾分類是什麼？</b><br>把每天生活中不要的東西，依照「材質」和「能不能再利用」分開放：能變成新東西的叫<b>資源回收</b>，不能再利用的叫<b>一般垃圾</b>。</div>
- <h3>🤔 為什麼我們要做垃圾分類？（點一點卡片翻面）</h3>
- <div class="grid">
-  <button class="flip" aria-label="節約地球資源，點擊翻面"><i><span class="f"><em>🌍</em>節約地球資源<small>點我翻面</small></span><span class="k">廢紙、鐵鋁罐、寶特瓶回收後可以再做成新東西，就不用砍那麼多樹、挖那麼多礦！</span></i></button>
-  <button class="flip" aria-label="減輕焚化爐負擔，點擊翻面"><i><span class="f"><em>🔥</em>減輕焚化爐負擔<small>點我翻面</small></span><span class="k">需要燃燒的垃圾變少，焚化爐就不會太累，也能用得更久。</span></i></button>
-  <button class="flip" aria-label="減少環境與空氣污染，點擊翻面"><i><span class="f"><em>💨</em>減少環境與空氣污染<small>點我翻面</small></span><span class="k">塑膠亂燒會產生戴奧辛等有毒氣體；有毒物質也會滲進土壤和水源，傷害大家。</span></i></button>
-  <button class="flip" aria-label="保護動物與海洋生態，點擊翻面"><i><span class="f"><em>🐢</em>保護動物與海洋生態<small>點我翻面</small></span><span class="k">塑膠垃圾流進海裡，海龜和魚會誤吃，生病甚至死掉。分好類，就是保護牠們！</span></i></button>
- </div>
- <div class="sea-h">
-  <h3>🌊 海洋大危機：垃圾對大海與海洋生物的嚴重危害</h3>
-  <h3 style="font-size:1.05rem;margin-top:10px">📊 海洋垃圾的驚人數字</h3>
-  <div class="grid">
-   <div class="stat"><span class="big">約 80%</span><b>來自陸地</b><br>海洋裡有高達 <b>80%</b> 的垃圾，其實是我們在生活中丟的，從陸地和河川一路流進大海的！</div>
-   <div class="stat"><span class="big">80%～85%</span><b>是塑膠垃圾</b><br>海洋垃圾中有 <b>80% 到 85%</b> 是很難分解的塑膠。每年有超過 <b>800 萬公噸</b>塑膠流入海洋，就像每分鐘把一台垃圾車的塑膠倒進海裡！</div>
+    <!-- sky, sun, clouds, birds -->
+    <rect width="1280" height="252" fill="url(#tSky)"/>
+    <circle cx="1112" cy="94" r="118" fill="url(#tGlow)"/>
+    <g class="sun-rays" fill="#ffc94d" opacity=".4">
+      <path d="M1112 6l9 34h-18Z"/><path d="M1112 182l-9-34h18Z"/><path d="M1024 94l34-9v18Z"/><path d="M1200 94l-34 9V85Z"/>
+      <path d="M1050 32l26 24-13 13Z"/><path d="M1174 156l-26-24 13-13Z"/><path d="M1174 32l-24 26-13-13Z"/><path d="M1050 156l24-26 13 13Z"/>
+    </g>
+    <circle cx="1112" cy="94" r="46" fill="url(#tSun)"/>
+    <g class="cloud-drift">
+      <g fill="#ffffff"><ellipse cx="238" cy="72" rx="94" ry="25"/><ellipse cx="302" cy="56" rx="58" ry="21"/><ellipse cx="178" cy="58" rx="46" ry="17"/></g>
+      <ellipse cx="250" cy="88" rx="82" ry="13" fill="#bfeaf7" opacity=".8"/>
+    </g>
+    <g class="cloud-drift slow">
+      <g fill="#ffffff" opacity=".95"><ellipse cx="668" cy="46" rx="76" ry="19"/><ellipse cx="718" cy="35" rx="44" ry="15"/></g>
+      <g fill="#ffffff" opacity=".85"><ellipse cx="452" cy="104" rx="54" ry="14"/><ellipse cx="488" cy="95" rx="32" ry="11"/></g>
+    </g>
+    <g stroke="#155e83" stroke-width="3.4" stroke-linecap="round" fill="none" opacity=".75">
+      <path d="M520 92q9-9 18 0q9-9 18 0"/><path d="M584 118q7-7 14 0q7-7 14 0"/><path d="M856 74q8-8 16 0q8-8 16 0"/>
+    </g>
+
+    <!-- distant island on the horizon -->
+    <path d="M452 244Q540 172 628 204Q716 164 812 244Z" fill="#6fbfae"/>
+    <path d="M520 244Q596 196 664 216Q736 194 812 244Z" fill="#57ab97"/>
+    <g stroke="#2e7d68" stroke-width="5" stroke-linecap="round" fill="none">
+      <path d="M636 202q2-22-4-34"/><path d="M632 168q-18-12-32-8M632 168q-4-20 8-30M632 168q16-14 30-10"/>
+    </g>
+
+    <!-- left cliff with palms and waterfall -->
+    <path d="M-24 252L-24 122Q70 66 182 88Q302 112 366 188L418 252Z" fill="url(#tCliff)"/>
+    <path d="M-24 252L-24 178Q96 140 204 162Q306 184 366 252Z" fill="url(#tCliff2)"/>
+    <path d="M40 128Q150 96 258 122M24 176Q150 142 292 176M70 222Q190 196 322 224" stroke="#a85427" stroke-width="7" fill="none" opacity=".45" stroke-linecap="round"/>
+    <path d="M96 92L150 160L104 252L36 252L58 150Z" fill="#f0aa66" opacity=".55"/>
+    <path d="M-24 126Q70 64 184 86Q262 100 322 142Q250 118 168 112Q64 106-24 140Z" fill="#35b57e"/>
+    <path d="M-24 140Q80 104 190 114Q120 128 40 150L-24 162Z" fill="#2e9e6b"/>
+    <g stroke-linecap="round" fill="none">
+      <path d="M150 92q-4-40-22-58" stroke="#8a5a33" stroke-width="9"/>
+      <g stroke="#2e9e6b" stroke-width="8">
+        <path d="M128 34q-34-18-58-8"/><path d="M128 34q-10-30 8-46"/><path d="M128 34q24-24 50-18"/><path d="M128 34q34-4 48 16"/>
+      </g>
+      <path d="M256 108q0-30-12-44" stroke="#8a5a33" stroke-width="7"/>
+      <g stroke="#35b57e" stroke-width="6.5">
+        <path d="M244 64q-26-14-44-6"/><path d="M244 64q-6-24 8-36"/><path d="M244 64q20-18 40-12"/>
+      </g>
+    </g>
+    <g fill="#ff8fab"><circle cx="92" cy="108" r="5"/><circle cx="212" cy="100" r="4.5"/><circle cx="300" cy="132" r="4.5"/></g>
+    <g fill="#fff3b0"><circle cx="140" cy="118" r="4"/><circle cx="262" cy="118" r="4"/></g>
+    <path d="M318 158q14 44 8 92" stroke="#bfeaf7" stroke-width="15" fill="none" stroke-linecap="round" opacity=".85"/>
+    <path d="M318 158q14 44 8 92" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".9"/>
+    <g fill="#ffffff" opacity=".9"><ellipse cx="326" cy="252" rx="34" ry="8"/><ellipse cx="300" cy="246" rx="18" ry="6"/><ellipse cx="352" cy="246" rx="16" ry="5"/></g>
+
+    <!-- right cliff with flag -->
+    <path d="M1304 252L1304 132Q1210 76 1096 98Q982 124 924 194L868 252Z" fill="url(#tCliff)"/>
+    <path d="M1304 252L1304 186Q1184 148 1078 170Q978 192 920 252Z" fill="url(#tCliff2)"/>
+    <path d="M1018 140Q1128 112 1246 140M996 188Q1118 156 1258 188M962 230Q1084 206 1218 230" stroke="#a85427" stroke-width="7" fill="none" opacity=".45" stroke-linecap="round"/>
+    <path d="M1160 104L1112 172L1152 252L1224 252L1206 148Z" fill="#f0aa66" opacity=".5"/>
+    <path d="M1304 136Q1212 74 1098 96Q1022 110 964 150Q1036 126 1116 120Q1220 114 1304 148Z" fill="#35b57e"/>
+    <path d="M1304 150Q1200 114 1092 124Q1164 138 1244 158L1304 170Z" fill="#2e9e6b"/>
+    <g stroke-linecap="round" fill="none">
+      <path d="M1046 116q2-34-10-50" stroke="#8a5a33" stroke-width="8"/>
+      <g stroke="#2e9e6b" stroke-width="7">
+        <path d="M1036 66q-30-16-52-8"/><path d="M1036 66q-8-27 8-42"/><path d="M1036 66q22-20 44-14"/><path d="M1036 66q30-2 42 14"/>
+      </g>
+    </g>
+    <path d="M1186 108v-52" stroke="#8a5a33" stroke-width="6" stroke-linecap="round"/>
+    <path d="M1186 56l40 11-40 12Z" fill="#e0524d"/>
+    <g fill="#ff8fab"><circle cx="1010" cy="138" r="4.5"/><circle cx="1128" cy="122" r="4.5"/></g>
+    <g fill="#fff3b0"><circle cx="1076" cy="132" r="4"/></g>
+
+    <!-- sea and surface waves -->
+    <rect y="240" width="1280" height="480" fill="url(#tSea)"/>
+    <g class="wave-slide back" fill="#7bd8f7" opacity=".5">
+      <path d="M-160 250q40-16 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0v14H-160Z"/>
+    </g>
+    <g class="wave-slide" fill="#e6f9ff" opacity=".92">
+      <path d="M-160 242q40-15 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0 80 0v13H-160Z"/>
+    </g>
+    <g fill="#fff7c4">
+      <polygon class="ray-pulse" points="452,252 548,252 684,720 500,720"/>
+      <polygon class="ray-pulse d2" points="618,252 686,252 884,720 748,720"/>
+      <polygon class="ray-pulse d3" points="782,252 834,252 1054,720 962,720"/>
+      <polygon class="ray-pulse d2" points="312,252 368,252 452,720 352,720"/>
+    </g>
+    <g stroke="#ffffff" stroke-width="3" fill="none" opacity=".16">
+      <ellipse cx="420" cy="330" rx="70" ry="10"/><ellipse cx="880" cy="306" rx="86" ry="11"/>
+      <ellipse cx="640" cy="392" rx="96" ry="12"/><ellipse cx="250" cy="440" rx="58" ry="9"/>
+    </g>
+
+    <!-- sunken temple ruins -->
+    <g fill="#0b4a73" opacity=".5">
+      <path d="M528 540L640 478L752 540Z"/>
+      <rect x="520" y="540" width="240" height="16"/>
+      <rect x="548" y="556" width="30" height="124"/><rect x="625" y="556" width="30" height="124"/><rect x="702" y="556" width="30" height="124"/>
+      <rect x="536" y="680" width="208" height="14"/><rect x="516" y="694" width="248" height="14"/>
+    </g>
+    <g fill="#0b4a73" opacity=".42">
+      <rect x="452" y="612" width="26" height="68" transform="rotate(9 465 646)"/>
+      <rect x="806" y="640" width="52" height="20" rx="8" transform="rotate(-14 832 650)"/>
+    </g>
+
+    <!-- seabed, reef rocks, corals -->
+    <path d="M0 720L0 650Q220 618 460 644T920 636T1280 652L1280 720Z" fill="url(#tSand)"/>
+    <path d="M0 720L0 686Q330 660 680 678T1280 688L1280 720Z" fill="#d9b273" opacity=".8"/>
+    <g fill="#0e5a72" opacity=".75">
+      <path d="M-10 720L-10 640Q60 606 130 638Q190 664 210 720Z"/>
+      <path d="M1290 720L1290 632Q1216 600 1148 634Q1092 662 1074 720Z"/>
+    </g>
+    <g stroke-linecap="round" fill="none">
+      <path d="M118 676q-16-46 2-76M118 676q18-40 40-52M118 676q-36-28-54-24M104 632q-20-10-30-26M140 640q22-8 32-24" stroke="#ff7a59" stroke-width="14"/>
+      <path d="M1152 678q-14-50 4-82M1152 678q24-36 46-44M1140 636q-20-12-28-30" stroke="#ff9d76" stroke-width="14"/>
+      <path d="M196 686q-8-34 6-54M196 686q16-26 32-32" stroke="#ff8fab" stroke-width="11"/>
+      <path d="M1064 688q-6-30 8-48M1064 688q16-22 30-26" stroke="#c39bd8" stroke-width="11"/>
+    </g>
+    <g class="seaweed-sway" stroke="#17b39a" stroke-width="12" stroke-linecap="round" fill="none">
+      <path d="M262 684q-14-58 8-96"/><path d="M294 686q14-50-4-84"/>
+    </g>
+    <g class="seaweed-sway d2" stroke="#12a594" stroke-width="12" stroke-linecap="round" fill="none">
+      <path d="M996 684q-14-54 8-90"/><path d="M1028 686q14-46-4-78"/>
+    </g>
+    <g fill="#f08a2e">
+      <path d="M392 682l7 14 15 2-11 10 3 15-14-7-13 7 3-15-11-10 15-2Z"/>
+    </g>
+    <g fill="#ff8fab">
+      <path d="M884 690l6 12 13 2-10 9 3 13-12-6-11 6 3-13-10-9 13-2Z"/>
+    </g>
+    <g fill="#fff3e0" opacity=".95">
+      <path d="M470 700a17 13 0 0 1 34 0Z"/><path d="M770 706a14 11 0 0 1 28 0Z"/>
+    </g>
+    <g stroke="#e0b98a" stroke-width="2.6" fill="none"><path d="M478 700q9-10 18 0M777 706q7-8 14 0"/></g>
+
+    <!-- jellyfish, fish school, turtle -->
+    <g transform="translate(196,392)"><g class="jelly-bob">
+      <path d="M-30 6a30 26 0 0 1 60 0q-10 8-20 0q-10 8-20 0q-10 8-20 0Z" fill="#ffb3cd" opacity=".92"/>
+      <circle cx="-11" cy="-8" r="4" fill="#ff8fab"/><circle cx="12" cy="-13" r="3.2" fill="#ff8fab"/>
+      <path d="M-20 10q-6 26 2 44M-7 12q-4 28 3 48M7 12q4 28-3 48M20 10q6 26-2 44" stroke="#ff8fab" stroke-width="4.5" fill="none" stroke-linecap="round" opacity=".85"/>
+    </g></g>
+    <g transform="translate(408,424)"><g class="fish-swim">
+      <path d="M0 0Q30-20 60 0Q30 20 0 0Z" fill="#ffc94d"/><path d="M3 0L-24-16L-24 16Z" fill="#f08a2e"/>
+      <path d="M24-13q8 13 0 26" stroke="#f08a2e" stroke-width="5" fill="none"/><circle cx="44" cy="-4" r="4.6" fill="#123a4d"/>
+    </g></g>
+    <g transform="translate(496,482) scale(.82)"><g class="fish-swim d2">
+      <path d="M0 0Q30-20 60 0Q30 20 0 0Z" fill="#ff8fab"/><path d="M3 0L-24-16L-24 16Z" fill="#e56b8c"/>
+      <circle cx="44" cy="-4" r="4.6" fill="#123a4d"/>
+    </g></g>
+    <g transform="translate(372,508) scale(.64)"><g class="fish-swim d3">
+      <path d="M0 0Q30-20 60 0Q30 20 0 0Z" fill="#7bd8f7"/><path d="M3 0L-24-16L-24 16Z" fill="#2ea8d8"/>
+      <circle cx="44" cy="-4" r="4.6" fill="#123a4d"/>
+    </g></g>
+    <g transform="translate(876,540) scale(-.7,.7)"><g class="fish-swim left d2">
+      <path d="M0 0Q30-20 60 0Q30 20 0 0Z" fill="#ffa26b"/><path d="M3 0L-24-16L-24 16Z" fill="#e56f1e"/>
+      <circle cx="44" cy="-4" r="4.6" fill="#123a4d"/>
+    </g></g>
+    <g transform="translate(896,428)"><g class="turtle-swim">
+      <ellipse cx="-46" cy="36" rx="23" ry="12" fill="#57bd8a" transform="rotate(30 -46 36)"/>
+      <ellipse cx="44" cy="38" rx="23" ry="12" fill="#57bd8a" transform="rotate(-26 44 38)"/>
+      <ellipse rx="66" ry="44" fill="#2e9e6b"/>
+      <ellipse cy="-5" rx="51" ry="33" fill="#57bd8a"/>
+      <path d="M-51-5h102M0-38v66M-30-29l16 24M30-29l-16 24M-30 20l16-25M30 20l-16-25" stroke="#2e9e6b" stroke-width="5" fill="none"/>
+      <circle cx="76" cy="-10" r="18" fill="#57bd8a"/>
+      <circle cx="82" cy="-15" r="3.8" fill="#123a4d"/>
+      <path d="M84-2q6 4 12 1" stroke="#2e7d68" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="72" cy="-3" r="4.5" fill="#ffb3cd" opacity=".8"/>
+    </g></g>
+
+    <!-- rising bubbles -->
+    <g fill="#ffffff">
+      <circle class="bubble-up" cx="586" cy="600" r="8" opacity="0"/>
+      <circle class="bubble-up" cx="622" cy="628" r="5.5" opacity="0" style="animation-delay:-2.4s"/>
+      <circle class="bubble-up" cx="560" cy="560" r="4.5" opacity="0" style="animation-delay:-4.6s"/>
+      <circle class="bubble-up" cx="968" cy="590" r="6.5" opacity="0" style="animation-delay:-1.5s"/>
+      <circle class="bubble-up" cx="1002" cy="622" r="4.5" opacity="0" style="animation-delay:-5.4s"/>
+      <circle class="bubble-up" cx="300" cy="600" r="6" opacity="0" style="animation-delay:-3.4s"/>
+      <circle class="bubble-up" cx="706" cy="640" r="5" opacity="0" style="animation-delay:-.8s"/>
+    </g>
+  </svg>
+  <div class="title-box">
+    <span class="title-spark s1" aria-hidden="true">✦</span>
+    <span class="title-spark s2" aria-hidden="true">✦</span>
+    <span class="title-spark s3" aria-hidden="true">✦</span>
+    <span class="title-spark s4" aria-hidden="true">✦</span>
+    <span class="title-tag">因材網數學遊戲《普萊菲之少女的鰭島》補充教材</span>
+    <h1 class="game-title" aria-label="守護鰭島大作戰">
+      <svg class="game-title-svg" viewBox="0 0 756 148" aria-hidden="true">
+        <defs>
+          <linearGradient id="titleGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset=".12" stop-color="#ffffff"/><stop offset=".52" stop-color="#c9f2ff"/><stop offset=".92" stop-color="#4fc3ea"/>
+          </linearGradient>
+          <linearGradient id="titleAccent" x1="0" y1="0" x2="0" y2="1">
+            <stop offset=".1" stop-color="#fff3b0"/><stop offset=".52" stop-color="#ffc94d"/><stop offset=".95" stop-color="#f08a2e"/>
+          </linearGradient>
+        </defs>
+        <g transform="rotate(-3 56 72)"><text x="56" y="114" fill="url(#titleGrad)">守</text></g>
+        <g transform="rotate(2 164 72)"><text x="164" y="104" fill="url(#titleGrad)" style="animation-delay:.18s">護</text></g>
+        <g transform="rotate(-2 272 72)"><text x="272" y="98" fill="url(#titleAccent)" style="animation-delay:.36s">鰭</text></g>
+        <g transform="rotate(2.5 380 72)"><text x="380" y="104" fill="url(#titleGrad)" style="animation-delay:.54s">島</text></g>
+        <g transform="rotate(-2 488 72)"><text x="488" y="112" fill="url(#titleGrad)" style="animation-delay:.72s">大</text></g>
+        <g transform="rotate(2 596 72)"><text x="596" y="106" fill="url(#titleGrad)" style="animation-delay:.9s">作</text></g>
+        <g transform="rotate(3 704 72)"><text x="704" y="114" fill="url(#titleGrad)" style="animation-delay:1.08s">戰</text></g>
+      </svg>
+    </h1>
+    <svg class="title-wave" viewBox="0 0 430 16" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M4 8q26-9 53 0t53 0 53 0 53 0 53 0 53 0 53 0 51 0" stroke="#7bd8f7" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M4 13q26-7 53 0t53 0 53 0 53 0 53 0 53 0 53 0 51 0" stroke="#ffc94d" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".85"/>
+    </svg>
+    <p class="game-subtitle">
+      <svg viewBox="0 0 34 12" aria-hidden="true"><path d="M2 6q7-6 15 0t15 0" stroke="#7bd8f7" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg>
+      海洋垃圾分類與統計
+      <svg viewBox="0 0 34 12" aria-hidden="true"><path d="M2 6q7-6 15 0t15 0" stroke="#7bd8f7" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg>
+    </p>
   </div>
-  <h3 style="font-size:1.05rem;margin-top:18px">😢 海洋生物遇到的三大危險</h3>
-  <div class="grid">
-   <div class="hm"><em>🐢</em><b>誤食塑膠而餓死</b><br>海龜會把漂浮的透明塑膠袋當成最愛吃的水母吞下肚；魚也會吃進塑膠微粒，塞住腸胃、無法消化，最後活活餓死。</div>
-   <div class="hm"><em>🐟</em><b>被垃圾纏住，不能游泳和呼吸</b><br>廢棄漁網、塑膠繩、飲料提環會緊緊纏住海龜、海豚和魚兒的身體或魚鰭，讓牠們不能游泳、無法呼吸，最後一起沉入海底。</div>
-   <div class="hm"><em>🪸</em><b>破壞海底家園、污染水源</b><br>沉到海底的垃圾會蓋住珊瑚礁，讓海底生物失去家園；電池等有毒垃圾還會釋放毒素，污染整片海洋。</div>
+  <div class="title-btns">
+    <button class="btn btn-go" id="btnStart" type="button"><span class="play-ico" aria-hidden="true">▶</span>從第 1 部分開始</button>
+    <div class="row">
+      <button class="btn btn-wood" id="btnTitleTutorial" type="button">
+        <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-1.8-1.5-4.2-2.2-8-2.2v14.4c3.8 0 6.2.7 8 2.2 1.8-1.5 4.2-2.2 8-2.2V3.8c-3.8 0-6.2.7-8 2.2Z"/><path d="M12 6v14.4"/></svg>
+        遊玩教學
+      </button>
+      <a class="btn btn-sea" href="https://adl.edu.tw/mathgame/games/58/v3" target="_blank" rel="noopener">
+        前往因材網原作遊戲
+        <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9.5 9.5M19 14v6H5V5h6"/></svg>
+      </a>
+    </div>
+    <div class="title-note">國小四年級・環境教育 × 統計　｜　從右上角自由任選 3 個部分開始玩，收集星星守護鰭島！</div>
   </div>
- </div>
 </section>
 
-<!-- ========== 第二部分 ========== -->
-<section id="p2">
- <h2>2️⃣ 怎麼分類？不分類會怎樣？</h2>
- <h3>🎵 回收三步驟口訣：倒、沖、壓</h3>
- <div class="steps">
-  <div class="step"><em>🥤</em><b>① 倒乾淨</b><br>把飲料、湯汁倒掉</div>
-  <div class="step"><em>🚿</em><b>② 沖一沖</b><br>用水稍微沖洗，才不會發臭長蟲</div>
-  <div class="step"><em>🗜️</em><b>③ 壓扁</b><br>寶特瓶、鋁罐、紙箱壓扁，省空間</div>
- </div>
- <h3 style="margin-top:26px">⚠️ 不分類 vs. 好好分類</h3>
- <div class="harm">
-  <div class="bad"><b>😱 不分類的危害</b><ul><li>資源被浪費掉</li><li>垃圾山、掩埋場爆滿</li><li>電池等有毒廢棄物污染地下水</li><li>環境又髒又亂，滋生病媒蚊</li></ul></div>
-  <div class="good"><b>😄 好好分類的好處</b><ul><li>資源變成新東西</li><li>垃圾量變少</li><li>水和土壤更乾淨</li></ul></div>
- </div>
- <h3 style="margin-top:26px">🔍 生活實例對照表（點物品看說明）</h3>
- <div class="tabs" role="group" aria-label="篩選">
-  <button class="on" data-f="A">全部</button><button data-f="R">♻️ 資源回收</button><button data-f="G">🗑️ 一般垃圾</button>
- </div>
- <div class="items" id="items"></div>
- <div id="detail" aria-live="polite">👆 點一個物品，看看它為什麼屬於這一類。</div>
+<!-- ================= DIALOGUE ================= -->
+<section class="scene" id="scene-dialogue" aria-label="主人公對話">
+  <svg class="bg-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs><linearGradient id="dSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14689e"/><stop offset=".55" stop-color="#0a4d7e"/><stop offset="1" stop-color="#062f57"/></linearGradient></defs>
+    <rect width="1280" height="720" fill="url(#dSea)"/>
+    <path d="M0 60 Q160 30 320 60 T640 60 T960 60 T1280 60 L1280 0 L0 0Z" fill="#7fdcf5" opacity=".5"/>
+    <g fill="#fff7c4" opacity=".14">
+      <polygon points="430,0 530,0 680,720 500,720"/><polygon points="640,0 705,0 905,720 770,720"/><polygon points="270,0 325,0 430,720 340,720"/>
+    </g>
+    <g fill="#083d68" opacity=".8">
+      <path d="M0 720 L0 300 L150 200 L260 330 L300 720Z"/><path d="M1280 720 L1280 270 L1120 180 L1010 320 L970 720Z"/>
+      <path d="M520 720 L535 500 L745 500 L760 720Z"/><path d="M510 500 L640 428 L770 500Z"/>
+    </g>
+    <g fill="#0d5a86" opacity=".8">
+      <path d="M0 720 L0 470 L120 400 L210 500 L235 720Z"/><path d="M1280 720 L1280 450 L1150 385 L1065 490 L1045 720Z"/>
+    </g>
+    <path d="M0 720 L0 664 Q320 634 660 656 T1280 662 L1280 720Z" fill="#c9a86a"/>
+    <g stroke-linecap="round" fill="none">
+      <path d="M150 682 q-12-40 4-64 M150 682 q15-32 33-41" stroke="#ff7a59" stroke-width="12"/>
+      <path d="M1120 684 q-11-42 5-68 M1150 686 q11-32-2-56" stroke="#17b39a" stroke-width="11"/>
+    </g>
+    <g fill="#fff" opacity=".5"><circle cx="330" cy="300" r="9"/><circle cx="365" cy="248" r="6"/><circle cx="310" cy="205" r="4.5"/><circle cx="930" cy="330" r="8"/><circle cx="962" cy="282" r="5.5"/></g>
+    <g opacity=".85">
+      <g transform="translate(255,430) scale(.8)"><path d="M0 0 Q28-19 56 0 Q28 19 0 0Z" fill="#7bd8f7"/><path d="M2 0 L-22-15 L-22 15Z" fill="#2ea8d8"/><circle cx="41" cy="-4" r="4.4" fill="#123a4d"/></g>
+      <g transform="translate(1010,450) scale(-.72,.72)"><path d="M0 0 Q28-19 56 0 Q28 19 0 0Z" fill="#ffa26b"/><path d="M2 0 L-22-15 L-22 15Z" fill="#e56f1e"/><circle cx="41" cy="-4" r="4.4" fill="#123a4d"/></g>
+    </g>
+  </svg>
+  <button class="skip-btn" id="dlgSkip" type="button">SKIP 跳過</button>
+  <div class="dialogue-box" aria-live="polite">
+    <span class="dlg-name">鰭島精靈</span>
+    <p id="dlgText"></p>
+    <div class="dlg-dots" id="dlgDots" aria-hidden="true"></div>
+    <button class="dlg-next" id="dlgNext" type="button" aria-label="下一步">▼</button>
+  </div>
 </section>
 
-<!-- ========== 第三部分 ========== -->
-<section id="p3">
- <h2>3️⃣ 複習攻略：海底撈垃圾大作戰 🌊</h2>
- <ol class="rules">
-  <li>垃圾會從海面<b>慢慢往海底沉</b>，一輪共 <b>12 件</b>。</li>
-  <li><b>滑鼠滑過垃圾</b>就能撈起來（平板、手機：<b>手指按住垃圾拖曳</b>）。</li>
-  <li>把垃圾拖到下方籃子：<b>左邊 ♻️ 資源回收籃</b>、<b>右邊 🗑️ 一般垃圾桶</b>。滑鼠想放開垃圾，就<b>點一下</b>。</li>
-  <li>⚠️ <b>不能讓垃圾碰到游動的魚！</b>碰到會纏住小魚，一起沉到海底，扣 1 顆 ❤️。</li>
-  <li>⚠️ 垃圾沒撈起來、沉到海底，海底會被污染，也扣 1 顆 ❤️（一共 3 顆）。</li>
-  <li>放錯籃子，「👷‍♂️ 清潔隊員」會告訴你原因。想重來就按「🔄 重新挑戰」。</li>
- </ol>
- <div id="game">
-  <div class="stats" id="hud">
-   <div>⭐ 得分 <span id="sS">0</span></div><div>🔥 連擊 <span id="sC">0</span></div><div>海洋守護 <span id="sH">❤️❤️❤️</span></div><div>🗂️ 已分類 <span id="sD">0</span> / 12</div>
+<!-- ================= QUIZ ================= -->
+<section class="scene" id="scene-quiz" aria-label="互動問答關卡">
+  <div class="quiz-top">
+    <div class="prompt-capsule">
+      <div class="sc-text">
+        <div class="sc-name">鰭島精靈：</div>
+        <div class="sc-msg" id="quizMsg">請依照下面問題作答！</div>
+      </div>
+    </div>
+    <button class="hint-btn" id="btnHint" type="button" aria-label="提示：查看知識回顧" aria-haspopup="dialog" aria-expanded="false">
+      <span class="hint-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1-1.1 2.1h-4.8c-.1-1.1-.4-1.6-1.1-2.1A6 6 0 0 1 12 3Z" fill="#f0a83e"/><rect x="9.6" y="17.4" width="4.8" height="1.9" rx=".9" fill="#8a6a42"/><rect x="10.2" y="20" width="3.6" height="1.7" rx=".85" fill="#8a6a42"/></svg></span>提示
+    </button>
   </div>
-  <div id="sea">
-   <div class="waves"></div><div class="rays"></div><div id="combo"></div>
-   <div class="sand"><span style="left:6%">🪸</span><span style="left:45.5%;transform:translateX(-50%);white-space:nowrap">🧸🍂🥄🪥🦀🍂🦞🥄🦐🥄</span><span style="left:94%">🪸</span></div>
-   <div class="bk" id="bkR"><em>♻️</em>資源回收籃<br>（可回收）</div>
-   <div class="bk" id="bkG"><em>🗑️</em>一般垃圾桶<br>（不可回收）</div>
-   <span id="net">🕸️</span>
+  <div class="quiz-meta">
+    <span class="meta-chip" id="quizLevelChip">第 1 關</span>
+    <span class="meta-chip">題目 <span class="num" id="quizProgress">1 / 8</span></span>
+    <span class="meta-chip">分數 <span class="num" id="quizScore">0</span></span>
+    <span class="meta-chip">答對 <span class="num" id="quizCorrect">0</span> 題</span>
+    <button class="btn btn-wood" id="btnCatalog" type="button" style="padding:7px 20px;font-size:.95rem;display:none">查閱分類圖鑑</button>
   </div>
-  <div class="ctl" id="ctlbar">
-   <button class="btn y" id="bRe">🔄 重新挑戰（再玩一次）</button>
-   <button class="btn" id="bM" style="background:var(--b);box-shadow:0 4px 0 #2d7aa5">🔊 音效開</button>
+  <div class="quiz-panel" id="quizPanel">
+    <h2 class="quiz-q" id="quizQ"></h2>
+    <div id="quizVisual"></div>
+    <div id="quizAnswers"></div>
+    <div class="quiz-feedback" id="quizFeedback" aria-live="polite">
+      <div class="fb-head" id="fbHead"></div>
+      <div class="fb-row">
+        <p id="fbText"></p>
+        <button class="btn btn-sea" id="quizNext" type="button">下一題 ▶</button>
+      </div>
+    </div>
   </div>
-  <div id="startBox"><div><div style="font-size:3rem">🌊</div><b>海底撈垃圾大作戰</b><p>先看一下上面的遊戲規則，準備好了就按下按鈕開始撈垃圾！</p><button class="btn" id="bStart">▶️ 開始遊戲</button></div></div>
-  <div id="tip"><div><div style="font-size:3rem">👷‍♂️</div>
-  <b>清潔隊員提醒</b><p id="tipT"></p><button class="btn" id="tipB">我知道了，繼續守護海洋！</button></div></div>
-  <div id="result">
-   <div class="t" id="rTitle"></div><p id="rInfo"></p>
-   <div id="rList"></div>
-   <div class="ctl"><button class="btn y" id="bAgain">🔄 重新挑戰（再玩一次）</button></div>
-  </div>
- </div>
 </section>
-</main>
-<footer>🌍 小小環保尖兵，從分好每一件垃圾開始！</footer>
 
+<!-- ================= GAME ================= -->
+<section class="scene" id="scene-game" aria-label="海底撈垃圾大作戰">
+  <div class="hud" aria-label="遊戲狀態參數">
+    <span class="hud-chip" id="chipLevel">關卡 <span class="num" id="hudLevel">Lv.1 海面微風</span></span>
+    <span class="hud-chip" id="chipTime">時間 <span class="num" id="hudTime">75</span> 秒</span>
+    <span class="hud-chip" id="chipClean">海洋潔淨度 <span class="clean-track"><span class="clean-fill" id="cleanFill"></span></span><span class="num" id="hudClean">40%</span></span>
+    <span class="hud-chip" id="chipCombo">連擊 <span class="num" id="hudCombo">0</span> Combo</span>
+    <span class="hud-chip" id="chipScore">分數 <span class="num" id="hudScore">0</span></span>
+    <span class="hud-chip" id="chipHearts">守護愛心 <span class="hearts" id="hudHearts"></span></span>
+    <span class="hud-chip" id="chipCount">已清理 <span class="num" id="hudCount">0 / 18</span></span>
+  </div>
+  <div class="stage" id="stage">
+    <svg class="rays" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true">
+      <g fill="#fff7c4"><polygon points="180,0 260,0 400,520 260,520" opacity=".32"/><polygon points="420,0 480,0 660,520 540,520" opacity=".26"/><polygon points="640,0 690,0 900,520 800,520" opacity=".2"/></g>
+    </svg>
+    <svg class="seabed" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 64 L0 34 Q220 12 480 28 T1000 30 L1000 64Z" fill="#e8c88f"/>
+      <path d="M120 46 q-8-24 4-38 M120 46 q12-18 24-24" stroke="#ff7a59" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M850 48 q-8-26 4-40 M878 50 q10-20-2-34" stroke="#17b39a" stroke-width="9" fill="none" stroke-linecap="round"/>
+    </svg>
+    <button class="basket left" id="basketR" type="button" aria-label="資源回收籃（左邊）">
+      <svg viewBox="0 0 104 88" aria-hidden="true"><path d="M18 26 h68 l-7 54 a6 6 0 0 1-6 5 H31 a6 6 0 0 1-6-5Z" fill="#12a594"/><path d="M12 26 h80" stroke="#0b7c6e" stroke-width="9" stroke-linecap="round"/><path d="M36 40 v32 M52 40 v32 M68 40 v32" stroke="#0b7c6e" stroke-width="5" stroke-linecap="round" opacity=".55"/><circle cx="52" cy="58" r="13" fill="#fff"/><path d="M52 49 l5 7 h-3.4 v7 h-3.2 v-7 H47Z" fill="#0b7c6e"/></svg>
+      <span class="b-label">資源回收</span>
+    </button>
+    <button class="basket right" id="basketG" type="button" aria-label="一般垃圾桶（右邊）">
+      <svg viewBox="0 0 104 88" aria-hidden="true"><path d="M18 26 h68 l-7 54 a6 6 0 0 1-6 5 H31 a6 6 0 0 1-6-5Z" fill="#f08a2e"/><path d="M12 26 h80" stroke="#c96a17" stroke-width="9" stroke-linecap="round"/><path d="M36 40 v32 M52 40 v32 M68 40 v32" stroke="#c96a17" stroke-width="5" stroke-linecap="round" opacity=".55"/><circle cx="52" cy="58" r="13" fill="#fff"/><path d="M45 58 h14" stroke="#c96a17" stroke-width="4.4" stroke-linecap="round"/></svg>
+      <span class="b-label">一般垃圾</span>
+    </button>
+    <div class="turbid" id="turbid"><b>海水混濁警告！危險垃圾纏住魚群了</b></div>
+    <div class="level-banner" id="levelBanner"><b id="levelBannerTitle">Lv.2 暗流湧動</b><span id="levelBannerSub">海流變強，魚群也變多了！</span></div>
+    <div class="demo-bar" id="demoBar">
+      <p id="demoText"></p>
+      <button class="btn btn-go" id="demoBtn" type="button" style="display:none;font-size:1.05rem;padding:11px 28px">正式開始 ▶</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section class="scene" id="scene-results" aria-label="淨灘結算">
+  <div class="parchment results-parch">
+    <div class="ribbon blue">淨灘結算</div>
+    <div class="parch-body">
+      <h3 id="resultTitle">稱號：海洋守護者</h3>
+      <p id="resultSummary" style="text-align:center;margin:0 0 6px"></p>
+      <div class="result-stats" id="resultStats"></div>
+      <div class="final-box">
+        <div class="waiting" id="finalWaiting"></div>
+        <div class="stars-row" id="finalStars"></div>
+        <div id="finalBtns" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+          <button class="btn btn-wood" id="btnResultMap" type="button">回主畫面</button>
+          <button class="btn btn-go" id="btnReplay" type="button" style="font-size:1.1rem;padding:12px 34px">再玩一次</button>
+        </div>
+      </div>
+      <h3 style="text-align:left;font-size:1.2rem;margin-top:18px">錯題複習</h3>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TUTORIAL OVERLAY ================= -->
+<div class="overlay" id="tutorialOverlay" role="dialog" aria-modal="true" aria-label="遊玩教學">
+  <div class="parchment">
+    <div class="ribbon red">遊玩教學</div>
+    <button class="wood-x" id="tutClose" type="button" aria-label="關閉教學">✕</button>
+    <div class="parch-body" id="tutBody"></div>
+    <div class="parch-foot">
+      <button class="btn btn-skip-tut" id="tutSkip" type="button">跳過教學</button>
+      <span class="spacer"></span>
+      <div class="page-dots" id="tutDots" aria-hidden="true"></div>
+      <span class="spacer"></span>
+      <button class="btn btn-page" id="tutPrev" type="button">上一頁</button>
+      <button class="btn btn-page" id="tutNext" type="button">下一頁</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CATALOG OVERLAY ================= -->
+<div class="overlay" id="catalogOverlay" role="dialog" aria-modal="true" aria-label="垃圾分類圖鑑">
+  <div class="parchment">
+    <div class="ribbon red">分類圖鑑</div>
+    <button class="wood-x" id="catClose" type="button" aria-label="關閉圖鑑">✕</button>
+    <div class="parch-body">
+      <h3>13 種常見垃圾，該去哪裡？</h3>
+      <div class="cat-filters" role="group" aria-label="圖鑑篩選">
+        <button class="filter-btn active" type="button" data-filter="all">全部（13）</button>
+        <button class="filter-btn" type="button" data-filter="r">資源回收（7）</button>
+        <button class="filter-btn" type="button" data-filter="g">一般垃圾（6）</button>
+      </div>
+      <div class="catalog-grid" id="catalogGrid"></div>
+      <div class="cat-detail" id="catDetail" aria-live="polite"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HINT OVERLAY ================= -->
+<div class="overlay" id="hintOverlay" role="dialog" aria-modal="true" aria-labelledby="hintTitle">
+  <div class="parchment" style="width:min(640px,100%)">
+    <div class="ribbon orange">提示</div>
+    <button class="wood-x" id="hintClose" type="button" aria-label="關閉提示">✕</button>
+    <div class="parch-body">
+      <h3 id="hintTitle">知識回顧</h3>
+      <div class="hint-key" id="hintBody"></div>
+      <p class="hint-think" id="hintThink"></p>
+    </div>
+    <div class="parch-foot" style="justify-content:center">
+      <button class="btn btn-go" id="hintBack" type="button" style="font-size:1.08rem;padding:12px 36px">我知道了，回去作答 ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LEVEL COMPLETE OVERLAY ================= -->
+<div class="overlay" id="completeOverlay" role="dialog" aria-modal="true" aria-label="關卡結算">
+  <div class="parchment" style="width:min(640px,100%)">
+    <div class="ribbon blue" id="completeRibbon">關卡完成</div>
+    <div class="parch-body" style="text-align:center">
+      <h3 id="completeTitle">太棒了！</h3>
+      <div class="stars-row" id="completeStars"></div>
+      <p id="completeText"></p>
+      <div class="result-stats" id="completeStats"></div>
+    </div>
+    <div class="parch-foot" style="justify-content:center">
+      <button class="btn btn-wood" id="btnCompleteMap" type="button">回主畫面</button>
+      <button class="btn btn-sea" id="btnCompleteRetry" type="button">再玩一次</button>
+      <button class="btn btn-go" id="btnCompleteNext" type="button" style="font-size:1.1rem;padding:12px 34px">下一關 ▶</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= CLEANER MODAL ================= -->
+<div class="overlay" id="cleanerOverlay" role="dialog" aria-modal="true" aria-labelledby="cleanerTitle" style="z-index:85">
+  <div class="cleaner-card">
+    <h3 id="cleanerTitle">清潔隊員小提醒</h3>
+    <p id="cleanerText"></p>
+    <button class="btn btn-go" id="cleanerOk" type="button" style="font-size:1.05rem;padding:12px 32px">我知道了，繼續清理！</button>
+  </div>
+</div>
+
+<!-- ================= SOUND TOGGLES (top-right) ================= -->
+<div class="sound-cluster" role="group" aria-label="聲音開關">
+  <button class="sound-btn off" id="toolBgm" type="button" aria-label="背景音樂開關" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9 18.6V6.2l10-2.1v11.6a3.6 3.6 0 1 1-2-3.3V7.3L11 8.9v9.7a3.6 3.6 0 1 1-2-3.3Z" transform="translate(-1.2 0)"/></svg>
+    音樂
+  </button>
+  <button class="sound-btn" id="toolSfx" type="button" aria-label="提示音效開關" aria-pressed="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5Z" fill="#fff" stroke="none"/><path d="M16 9.5a4 4 0 0 1 0 5M18.6 7a7.4 7.4 0 0 1 0 10"/></svg>
+    音效
+  </button>
+</div>
+</div>
 <script>
-/* ===== 題庫：名稱、圖示、分類(R=資源回收 G=一般垃圾)、原因 ===== */
-const DB=[
- {n:'鋁罐（汽水罐）',e:'🥫',c:'R',w:'鋁可以一再熔化、再做成新的罐子，記得倒乾淨、壓扁喔！'},
- {n:'寶特瓶（礦泉水瓶）',e:'🍼',c:'R',w:'寶特瓶是塑膠，清洗壓扁後可以再變成衣服、新瓶子。'},
- {n:'乾淨的廢紙箱',e:'📦',c:'R',w:'乾淨的紙可以再製成紙漿，變成新紙，不用多砍樹。'},
- {n:'玻璃瓶',e:'🍾',c:'R',w:'玻璃可以熔化重做，是很棒的回收材料。'},
- {n:'舊報紙',e:'📰',c:'R',w:'乾淨的舊報紙是紙類資源，可以回收再製。'},
- {n:'廢電池',e:'🔋',c:'R',w:'電池有有害物質，不能丟一般垃圾，要單獨回收，才不會污染水源！'},
- {n:'用過的衛生紙',e:'🧻',c:'G',w:'衛生紙沾了髒東西、纖維又太短，沒辦法再製，要丟一般垃圾。'},
- {n:'沾滿油污的塑膠袋',e:'🛍️',c:'G',w:'沾了油污洗不乾淨，無法回收，只能當一般垃圾。'},
- {n:'塑膠吸管',e:'🥤',c:'G',w:'吸管又細又小，回收機器很難處理，屬於一般垃圾。'},
- {n:'破掉的陶瓷碗盤',e:'🍽️',c:'G',w:'陶瓷和玻璃不一樣，熔點太高沒辦法回收，要丟一般垃圾。'},
- {n:'沾油的便當盒',e:'🍱',c:'G',w:'被食物油污弄髒，很難洗乾淨，所以是一般垃圾。'},
- {n:'髒掉的保麗龍碎屑',e:'🧊',c:'G',w:'受污染又破碎的保麗龍無法回收，要丟一般垃圾。'},
- {n:'洗乾淨的塑膠盒',e:'🥡',c:'R',w:'乾淨的塑膠容器可以回收，記得先沖洗乾淨再壓扁。'}
+"use strict";
+function $(id){return document.getElementById(id);}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+
+
+/* ================= trash icons & item bank ================= */
+var ICONS={
+  bottle:'<path d="M26 6h12v6l5 8v36a6 6 0 0 1-6 6H27a6 6 0 0 1-6-6V20l5-8Z" fill="#7bd8f7"/><rect x="25" y="2" width="14" height="7" rx="2" fill="#0d84a8"/><rect x="21" y="34" width="22" height="16" fill="#fff"/><path d="M26 42h12" stroke="#12a594" stroke-width="4" stroke-linecap="round"/>',
+  can:'<rect x="18" y="10" width="28" height="44" rx="5" fill="#c7d3dc"/><ellipse cx="32" cy="12" rx="14" ry="4.5" fill="#e8eff4"/><rect x="18" y="24" width="28" height="18" fill="#e0524d"/><circle cx="32" cy="33" r="6" fill="#fff"/>',
+  glass:'<path d="M27 4h10v14l6 10v28a6 6 0 0 1-6 6H27a6 6 0 0 1-6-6V28l6-10Z" fill="#57bd8a"/><rect x="26" y="2" width="12" height="6" rx="2" fill="#2e9e6b"/><rect x="21" y="36" width="22" height="15" fill="#fff8e6"/><path d="M27 28v26" stroke="#a8e6c3" stroke-width="4" stroke-linecap="round"/>',
+  box:'<path d="M10 24 32 14l22 10v28L32 62 10 52Z" fill="#d9a05e"/><path d="M10 24l22 10 22-10M32 34v28" stroke="#b57e3e" stroke-width="3.4" fill="none"/><path d="M21 19l22 10" stroke="#b57e3e" stroke-width="3.4"/>',
+  carton:'<path d="M20 22l6-12h12l6 12v36a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4Z" fill="#ffffff"/><path d="M20 22h24v14H20Z" fill="#2ea8d8"/><path d="M26 10l6 12 6-12" fill="#bfeaf7"/><circle cx="32" cy="47" r="7" fill="#ffc94d"/>',
+  battery:'<rect x="12" y="20" width="36" height="26" rx="5" fill="#5748b8"/><rect x="48" y="28" width="6" height="10" rx="2" fill="#8a97a5"/><path d="M30 24 22 36h7l-3 8 10-13h-7Z" fill="#ffc94d"/><rect x="12" y="20" width="10" height="26" fill="#e0524d"/>',
+  net:'<circle cx="32" cy="32" r="26" fill="#dfe9ee" opacity=".55"/><path d="M10 22q22 10 44 0M8 34q24 10 48 0M12 46q20 9 40 0M22 10q-8 22 0 44M34 7q-6 25 0 50M46 10q8 22 0 44" stroke="#7d8f9c" stroke-width="2.6" fill="none"/><circle cx="14" cy="16" r="4" fill="#f08a2e"/><circle cx="52" cy="14" r="4" fill="#f08a2e"/><circle cx="54" cy="50" r="4" fill="#f08a2e"/>',
+  tissue:'<path d="M14 34q-6-20 8-24 4-8 12-4 10-6 14 4 12 2 8 16 6 10-4 14Z" fill="#ffffff"/><path d="M18 40h28l-3 18a4 4 0 0 1-4 3H25a4 4 0 0 1-4-3Z" fill="#c7d3dc"/><path d="M24 26q6 5 12 1" stroke="#d7e2ea" stroke-width="3.4" fill="none" stroke-linecap="round"/>',
+  straw:'<path d="M40 4l-6 14L22 58a5 5 0 0 0 9 4L44 22l12-4-3-9Z" fill="#ff8fab"/><path d="M36 22l8 3M31 36l8 3M26 50l8 3" stroke="#fff" stroke-width="4"/>',
+  lunchbox:'<path d="M8 26h48l-5 28a5 5 0 0 1-5 4H18a5 5 0 0 1-5-4Z" fill="#e8eff4"/><path d="M6 26h52" stroke="#b9c9d4" stroke-width="6" stroke-linecap="round"/><ellipse cx="26" cy="20" rx="12" ry="6" fill="#f6d9a8"/><circle cx="42" cy="18" r="6" fill="#b57e3e"/><path d="M20 40q6 5 12 0t12 0" stroke="#d9b273" stroke-width="4" fill="none" stroke-linecap="round"/>',
+  ceramic:'<path d="M10 22h44a22 20 0 0 1-44 0Z" fill="#7b6fd6"/><path d="M10 22h44" stroke="#5748b8" stroke-width="5" stroke-linecap="round"/><path d="M30 24l6 10-5 8" stroke="#fff" stroke-width="3.4" fill="none"/><path d="M24 54h16" stroke="#5748b8" stroke-width="5" stroke-linecap="round"/><path d="M48 44l10 12H44Z" fill="#9d92e8"/>',
+  plasticbox:'<path d="M10 24h44l-4 30a5 5 0 0 1-5 4H19a5 5 0 0 1-5-4Z" fill="#a5dff5"/><path d="M8 24h48" stroke="#2ea8d8" stroke-width="6" stroke-linecap="round"/><path d="M20 38q12 7 24 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M46 12l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#ffc94d"/>',
+  oilybag:'<path d="M22 20q-4-14 4-14t4 14M34 20q0-14 6-14t2 14" stroke="#d9c9a8" stroke-width="5" fill="none"/><path d="M16 20h32l4 36a6 6 0 0 1-6 7H18a6 6 0 0 1-6-7Z" fill="#e8dcc0"/><ellipse cx="28" cy="40" rx="8" ry="10" fill="#b57e3e" opacity=".75"/><ellipse cx="40" cy="50" rx="6" ry="7" fill="#8a5a33" opacity=".7"/>',
+  styrofoam:'<path d="M12 26l14-8 24 6-4 26-20 6-16-10Z" fill="#f4f1e6"/><path d="M12 26l18 8 20-10M30 34l-4 22" stroke="#d9d2ba" stroke-width="3.4" fill="none"/><circle cx="24" cy="44" r="3" fill="#c9b8a8"/><circle cx="40" cy="40" r="2.6" fill="#b57e3e"/><circle cx="34" cy="50" r="2.2" fill="#c9b8a8"/>',
+  newspaper:'<rect x="12" y="14" width="36" height="40" rx="3" fill="#f4f1e6"/><rect x="16" y="19" width="20" height="6" fill="#8a97a5"/><path d="M17 31h26M17 38h26M17 45h17" stroke="#c3ccd4" stroke-width="3.6" stroke-linecap="round"/><path d="M48 20l6 4v26a4 4 0 0 1-6 4Z" fill="#e2ddca"/>'
+};
+function icon(name){return '<svg viewBox="0 0 64 64" aria-hidden="true">'+(ICONS[name]||ICONS.bottle)+'</svg>';}
+var ITEMS=[
+ {id:"can",name:"鋁罐（汽水罐）",cat:"r",sub:"金屬類",material:"鋁金屬",reason:"汽水鋁罐倒乾淨、壓扁後回收，鋁可以一直回收再利用，回收鋁罐比重新挖礦煉鋁省下很多電。"},
+ {id:"bottle",name:"寶特瓶（礦泉水瓶）",cat:"r",sub:"塑膠類",material:"PET 塑膠",reason:"礦泉水寶特瓶倒乾淨、沖一沖、壓扁後回收，可以再製成衣服纖維或新的瓶子。"},
+ {id:"box",name:"乾淨的廢紙箱",cat:"r",sub:"紙類",material:"瓦楞紙板",reason:"乾淨的廢紙箱拆開壓扁、保持乾燥後回收，可以再做成新的紙箱和紙製品。"},
+ {id:"glass",name:"玻璃瓶",cat:"r",sub:"玻璃類",material:"玻璃",reason:"玻璃瓶清洗後可重複裝填或熔製新瓶；破掉的玻璃要包好並標示，避免割傷清潔人員。"},
+ {id:"newspaper",name:"舊報紙",cat:"r",sub:"紙類",material:"紙",reason:"乾淨乾燥的舊報紙、雜誌、書本都能回收再製成再生紙，少砍很多樹。"},
+ {id:"battery",name:"廢電池（單獨回收）",cat:"r",sub:"特殊回收",material:"含重金屬等有害物質",reason:"廢電池含有害物質，要單獨回收，送到超商、學校的廢電池回收箱專門處理，絕對不能丟一般垃圾，更不能丟進海洋！在遊戲裡請放左邊的資源回收籃。",danger:true},
+ {id:"plasticbox",name:"洗乾淨的塑膠盒",cat:"r",sub:"塑膠類",material:"塑膠",reason:"塑膠盒洗乾淨、晾乾後就是資源回收；如果沾滿油污洗不乾淨，就只能當一般垃圾。"},
+ {id:"tissue",name:"用過的衛生紙",cat:"g",sub:"一般垃圾",material:"短纖維紙",reason:"用過的衛生紙纖維太短、又沾了髒污，無法回收再製，請丟一般垃圾。"},
+ {id:"oilybag",name:"沾滿油污的塑膠袋",cat:"g",sub:"一般垃圾",material:"塑膠＋油污",reason:"沾滿油污的塑膠袋洗不乾淨，會污染其他回收物，請丟一般垃圾。乾淨的塑膠袋才可以回收喔！"},
+ {id:"straw",name:"塑膠吸管",cat:"g",sub:"一般垃圾",material:"塑膠（體積太小）",reason:"塑膠吸管太細小，回收機器分不出來，請丟一般垃圾；下次記得自備環保吸管！"},
+ {id:"ceramic",name:"破掉的陶瓷碗盤",cat:"g",sub:"一般垃圾",material:"陶瓷",reason:"陶瓷和玻璃不一樣，熔點不同無法一起回收；破掉的陶瓷碗盤包好避免割傷後，丟一般垃圾。"},
+ {id:"lunchbox",name:"沾油的便當盒",cat:"g",sub:"一般垃圾",material:"紙＋油污",reason:"沾油的便當盒沖不乾淨，會污染其他回收物，請丟一般垃圾。"},
+ {id:"styrofoam",name:"髒掉的保麗龍碎屑",cat:"g",sub:"一般垃圾",material:"保麗龍（發泡塑膠）",reason:"髒掉的保麗龍碎屑又輕又碎，無法回收，請丟一般垃圾；漂進海裡還會被魚誤吃，要特別小心！"},
+ {id:"net",name:"廢漁網（危險垃圾）",cat:"g",sub:"一般垃圾",material:"尼龍塑膠",reason:"廢漁網留在海裡會纏住魚群，是最危險的海洋垃圾之一。撈起來後要交給清潔隊或漁港的專門回收點處理；在遊戲二分法裡，請放右邊的一般垃圾桶，交由清潔隊另外處理。",danger:true}
 ];
-const $=id=>document.getElementById(id);
+var CATALOG_IDS=["can","bottle","box","glass","newspaper","battery","plasticbox","tissue","oilybag","straw","ceramic","lunchbox","styrofoam"];
+var byId={};ITEMS.forEach(function(it){byId[it.id]=it;});
+function starSVG(on){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8Z" fill="'+(on?"#ffc94d":"#b9c4cc")+'" stroke="'+(on?"#e8a41c":"#93a5b1")+'" stroke-width="1.2"/></svg>';}
+function heartSVG(){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C6 16.5 2.5 13 2.5 8.9A5 5 0 0 1 12 5.6a5 5 0 0 1 9.5 3.3C21.5 13 18 16.5 12 21Z" fill="#ff5d73"/></svg>';}
 
-/* ===== 第二部分：實例對照表（篩選 + 點擊看細節） ===== */
-const itemsBox=$('items'),detail=$('detail');
-function renderItems(f){
-  itemsBox.innerHTML='';
-  DB.filter(d=>f==='A'||d.c===f).forEach(d=>{
-    const b=document.createElement('button');
-    b.className='it '+d.c;b.innerHTML='<em>'+d.e+'</em>'+d.n.replace('（','<br>（');
-    b.onclick=()=>{document.querySelectorAll('.it').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');
-      detail.innerHTML=(d.c==='R'?'♻️ <b>資源回收</b>':'🗑️ <b>一般垃圾</b>')+'｜<b>'+d.n+'</b>：'+d.w;};
-    itemsBox.appendChild(b);
+/* ================= audio ================= */
+var audioCtx=null,sfxOn=true,bgmOn=false,bgmTimer=null,bgmStep=0;
+function ensureAudio(){
+  if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}}
+  if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume();
+}
+function tone(freq,dur,type,vol,when){
+  if(!audioCtx)return;
+  var t=audioCtx.currentTime+(when||0),o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type||"sine";o.frequency.value=freq;
+  g.gain.setValueAtTime(vol||.12,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+  o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+dur+.02);
+}
+function sfx(kind){
+  if(!sfxOn)return;ensureAudio();if(!audioCtx)return;
+  if(kind==="good"){tone(660,.14,"sine",.14);tone(880,.2,"sine",.14,.09);}
+  else if(kind==="bad"){tone(220,.25,"triangle",.16);tone(175,.3,"triangle",.16,.12);}
+  else if(kind==="splash"){tone(420,.16,"sine",.08);tone(300,.2,"sine",.07,.07);}
+  else if(kind==="click"){tone(740,.08,"sine",.09);}
+  else if(kind==="level"){tone(523,.16,"triangle",.14);tone(659,.16,"triangle",.14,.13);tone(784,.26,"triangle",.15,.26);}
+  else if(kind==="win"){tone(523,.2,"triangle",.15);tone(659,.2,"triangle",.15,.16);tone(784,.2,"triangle",.15,.32);tone(1046,.42,"triangle",.16,.48);}
+}
+var BGM_NOTES=[523,587,659,784,659,587,523,440,494,587,659,587,523,587,440,392];
+function bgmTick(){if(bgmOn){tone(BGM_NOTES[bgmStep%BGM_NOTES.length],.42,"sine",.04);bgmStep++;}}
+
+/* ================= global state & scenes ================= */
+var progress={unlocked:1,stars:[0,0,0],done:[false,false,false]};
+var LEVEL_NAMES=["鰭島的海洋危機","清潔特訓班","海底撈垃圾大作戰"];
+var currentScene="title",currentLevel=0,tutorialSeen=false;
+var toastTimer=null;
+function toast(msg){
+  var t=$("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},2300);
+}
+function showScene(name){
+  currentScene=name;
+  ["title","dialogue","quiz","game","results"].forEach(function(n){
+    $("scene-"+n).classList.toggle("active",n===name);
+  });
+  renderPartMenu();
+}
+function renderPartMenu(){
+  Array.prototype.forEach.call(document.querySelectorAll(".part-btn"),function(btn){
+    var lv=+btn.dataset.level;
+    btn.classList.toggle("active",lv===currentLevel);
+    btn.setAttribute("aria-current",lv===currentLevel?"true":"false");
   });
 }
-document.querySelectorAll('.tabs button').forEach(t=>t.onclick=()=>{
-  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));t.classList.add('on');renderItems(t.dataset.f);});
-renderItems('A');
 
-/* ===== 第一部分：翻轉卡片 ===== */
-document.querySelectorAll('.flip').forEach(c=>c.onclick=()=>c.classList.toggle('on'));
+/* ================= dialogue ================= */
+var DIALOGUES={
+ 1:[
+  "你好！我是鰭島精靈，是這座島的守護精靈。你在因材網的遊戲裡學了統計，現在鰭島的海洋卻漂滿了垃圾，海龜和魚群都在向我們求救！",
+  "先認識「垃圾分類」：把不要的東西依照材質和能不能再利用分開放。能變成新東西的是「資源回收」，不能再利用的是「一般垃圾」。",
+  "做好垃圾分類有四大好處：節約地球資源、減輕焚化爐負擔、減少環境與空氣污染、保護動物與海洋生態。",
+  "你知道嗎？海洋垃圾約有 80% 來自陸地與河川，其中 80%～85% 是難分解的塑膠。每年有超過 800 萬公噸塑膠流進海洋，就像每分鐘把一台垃圾車的塑膠倒進海裡！",
+  "海洋垃圾有三大危害：海龜把塑膠袋當水母誤食、廢漁網纏住魚群不能游泳、沉到海底的垃圾蓋住珊瑚礁，廢電池的毒素還會污染整片海洋。",
+  "第 1 部分任務：回答 8 題垃圾分類與海洋數據問題，答對越多星星越多。忘記資訊時，點右邊的「提示」看知識回顧，再選答案！第一次玩會先看一次遊玩教學，認識玩法和基本參數！"
+ ],
+ 2:[
+  "歡迎來到清潔特訓班！回收不是丟進籃子就好，要先做「倒、沖、壓」三步驟：①倒乾淨，把飲料和湯汁倒光；②沖一沖，簡單沖掉油污；③壓扁，壓縮體積好回收。",
+  "判斷口訣：乾淨、能再製的是「資源回收」，像寶特瓶、鋁罐、乾淨紙箱、玻璃瓶、舊報紙；太髒、太小、不能再製的是「一般垃圾」，像用過的衛生紙、塑膠吸管、沾油的便當盒。",
+  "特別注意：廢電池含有害物質，要「單獨回收」送到回收箱，絕對不能丟一般垃圾！沾滿油污洗不乾淨的東西，也只能當一般垃圾，才不會污染其他回收物。",
+  "第 2 部分任務：先排出「倒、沖、壓」的正確順序，再逐件判斷 13 種垃圾該去哪裡。忘記時可以點「提示」看知識回顧，或點「查閱分類圖鑑」複習，再選答案！"
+ ],
+ 3:[
+  "特訓完成，正式下海！共有 18 件垃圾沉入鰭島海域，分成 Lv.1 海面微風、Lv.2 暗流湧動、Lv.3 暴風警報，難度會一關比一關高。",
+  "記住規則：左邊綠色是資源回收籃，右邊橘色是一般垃圾桶。按住垃圾拖曳撈起，垃圾下沉時纏住小魚會扣 1 顆守護愛心，所以要及時撈起；撈起後放心拖到籃子，魚群不會纏住你手上的垃圾。Lv.3 的廢電池、廢漁網是危險垃圾，纏住魚群扣 2 顆愛心還會讓海水混濁！",
+  "正式開始前先親手試撈 1 件示範垃圾練習操作。準備好就出發，守護 3 顆愛心，把海洋潔淨度衝到最高！"
+ ]
+};
+var dlgLines=[],dlgIdx=0,dlgDone=null;
+function startDialogue(level,onDone){
+  dlgLines=DIALOGUES[level];dlgIdx=0;dlgDone=onDone;
+  showScene("dialogue");renderDlg();
+}
+function renderDlg(){
+  $("dlgText").textContent=dlgLines[dlgIdx];
+  var dots="";for(var i=0;i<dlgLines.length;i++)dots+='<i class="'+(i===dlgIdx?"on":"")+'"></i>';
+  $("dlgDots").innerHTML=dots;
+  $("dlgNext").setAttribute("aria-label",dlgIdx===dlgLines.length-1?"完成對話，前往遊玩教學":"下一步");
+}
+$("dlgNext").addEventListener("click",function(){
+  ensureAudio();sfx("click");
+  if(dlgIdx<dlgLines.length-1){dlgIdx++;renderDlg();}
+  else if(dlgDone){var f=dlgDone;dlgDone=null;f();}
+});
+$("dlgSkip").addEventListener("click",function(){
+  ensureAudio();sfx("click");
+  if(dlgDone){var f=dlgDone;dlgDone=null;f();}
+});
 
-/* ===== 音效（Web Audio，無外部音檔） ===== */
-let AC=null,mute=false;
-function tone(freqs,dur,type){
-  if(mute)return;
-  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
-    freqs.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*dur;
-      o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.15,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
-      o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur);});}catch(e){}
+/* ================= tutorial (遊玩教學) ================= */
+function basketMini(cat){
+  var c1=cat==="r"?"#12a594":"#f08a2e",c2=cat==="r"?"#0b7c6e":"#c96a17";
+  return '<svg viewBox="0 0 104 88" aria-hidden="true"><path d="M18 26 h68 l-7 54 a6 6 0 0 1-6 5 H31 a6 6 0 0 1-6-5Z" fill="'+c1+'"/><path d="M12 26 h80" stroke="'+c2+'" stroke-width="9" stroke-linecap="round"/><path d="M36 40 v32 M52 40 v32 M68 40 v32" stroke="'+c2+'" stroke-width="5" stroke-linecap="round" opacity=".55"/><circle cx="52" cy="58" r="13" fill="#fff"/></svg>';
 }
-$('bM').onclick=()=>{mute=!mute;$('bM').textContent=mute?'🔇 音效關':'🔊 音效開';};
+var TUT_PAGES=[
+ {title:"任務目標：守護鰭島海洋",html:
+  '<p style="text-align:center">鰭島共有 <b>3 個部分</b>，從畫面右上角自由任選任何一部分開始玩，不必依序解鎖，每部分依表現得到 1～3 顆星。</p>'
+  +'<div class="tut-cards">'
+  +'<div class="tut-card"><div class="tc-num">1</div><b>鰭島的海洋危機</b><p>回答 8 題垃圾分類與海洋數據問題，認識海洋垃圾的來源與三大危害。</p></div>'
+  +'<div class="tut-card"><div class="tc-num">2</div><b>清潔特訓班</b><p>排出「倒、沖、壓」順序，再逐件判斷 13 種垃圾是資源回收還是一般垃圾。</p></div>'
+  +'<div class="tut-card"><div class="tc-num">3</div><b>海底撈垃圾大作戰</b><p>撈起 18 件沉入海底的垃圾正確分類，守護 3 顆愛心，最後看淨灘結算與錯題複習。</p></div>'
+  +'</div><p style="text-align:center">問答關卡答對一題得 <b>100 分</b>，答對率達 60% 過關、75% 兩顆星、90% 三顆星。</p>'},
+ {title:"操作方式：撈起垃圾投入籃子",html:
+  '<div class="tut-flow">'
+  +'<div class="flow-item">'+icon("bottle")+'<b>① 撈起垃圾</b><span>按住垃圾拖曳撈起<br>鍵盤 Enter＋方向鍵</span></div>'
+  +'<div class="arrow">➜</div>'
+  +'<div class="flow-item">'+basketMini("r")+'<b>② 左邊綠色籃</b><span>資源回收<br>能再製成新東西</span></div>'
+  +'<div class="flow-item">'+basketMini("g")+'<b>② 右邊橘色桶</b><span>一般垃圾<br>不能再利用</span></div>'
+  +'<div class="arrow">➜</div>'
+  +'<div class="flow-item"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="#dff5ee"/><path d="M20 33l8 8 16-17" stroke="#159a6c" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><b>③ 放開投放</b><span>拖到籃子上放開<br>滑鼠或手指投放</span></div>'
+  +'</div><p style="text-align:center">問答關卡只要<b>點選答案按鈕</b>，馬上會告訴你答對或答錯，並說明原因。忘記資訊時，先點右邊的<b>「提示」</b>看知識回顧，再回來選答案，不扣分喔！右上角可以隨時切換 3 個部分，旁邊的「音樂」「音效」按鈕可以開關聲音。</p>'},
+ {title:"遊戲規則：小心魚群與危險垃圾",html:
+  '<ul class="tut-list">'
+  +'<li><b>纏住魚群扣 1 顆愛心：</b>垃圾下沉時如果碰到游動的魚，會纏住小魚一起沉到海底，扣除 1 顆守護愛心。撈起來之後，魚群不會纏住你手上的垃圾，放心拖到籃子就好。</li>'
+  +'<li><b>沉到海底扣 1 顆愛心：</b>垃圾一直下沉，沉到海底污染棲地，也會扣除 1 顆愛心，要及時撈起來！</li>'
+  +'<li><b>危險垃圾扣 2 顆愛心：</b>Lv.3 的廢電池、廢漁網纏住魚群，直接扣除 2 顆愛心，還會觸發海水混濁警告。</li>'
+  +'<li><b>放錯籃子有解析：</b>分錯籃子時會跳出解析，告訴你正確分類和原因，連擊 Combo 也會歸零。</li>'
+  +'<li><b>愛心或時間用完就結算：</b>3 顆愛心扣完、75 秒倒數結束，或 18 件垃圾全部處理完，遊戲結束看淨灘結算。</li>'
+  +'</ul>'},
+ {title:"基本參數：先認識 HUD",html:
+  '<p style="text-align:center;margin-top:0">遊戲畫面上方的參數列叫做 <b>HUD</b>，先逐項認識它們。這份教學只會在第一次玩時自動出現，之後想複習，回主畫面點「遊玩教學」就能重開。</p>'
+  +'<div class="param-grid">'
+  +'<div class="param"><span class="p-chip">關卡 Lv.1 海面微風</span><p><b>關卡等級</b>：Lv.1 緩慢下沉、Lv.2 海流變強魚變多、Lv.3 快速下沉＋危險垃圾，每 6 件升一級。</p></div>'
+  +'<div class="param"><span class="p-chip">時間 75 秒</span><p><b>剩餘時間</b>：倒數計時，剩 10 秒會變紅提醒，時間到就結算。</p></div>'
+  +'<div class="param"><span class="p-chip">海洋潔淨度 40%</span><p><b>海洋潔淨度</b>：從 40% 開始，分類正確上升、出錯或沉底下降，目標衝到 100%。</p></div>'
+  +'<div class="param"><span class="p-chip">連擊 0 Combo</span><p><b>連擊數</b>：連續答對累積 Combo，每多連擊 1 次多加 20 分；出錯歸零。</p></div>'
+  +'<div class="param"><span class="p-chip">分數 0</span><p><b>分數</b>：答對 1 件 100 分，危險垃圾答對 200 分，再加連擊獎勵。</p></div>'
+  +'<div class="param"><span class="p-chip">守護愛心 <span class="hearts">'+heartSVG()+heartSVG()+heartSVG()+'</span></span><p><b>守護愛心</b>：共 3 顆，纏住魚或沉底扣 1 顆，危險垃圾纏魚扣 2 顆，扣完結算。</p></div>'
+  +'<div class="param"><span class="p-chip">已清理 0 / 18</span><p><b>清理進度</b>：已經處理的垃圾件數，目標是 18 件全部清理完畢。</p></div>'
+  +'<div class="param"><span class="p-chip">星級 ★★★</span><p><b>過關星級</b>：第 3 關依正確分類件數計星，答對 15 件以上三顆星、11 件以上兩顆星、7 件以上一顆星。</p></div>'
+  +'</div>'
+  +'<div class="score-note"><b>計分小抄：</b>問答答對 +100 分；撈垃圾答對 +100 分（危險垃圾 +200 分），連擊每多 1 次再 +20 分。答錯不扣分，但 Combo 歸零、潔淨度下降。</div>'},
+ {title:"分類基本功：倒、沖、壓",html:
+  '<div class="step-row">'
+  +'<div class="step-chip">'+icon("bottle")+'<b>① 倒乾淨</b><p>把飲料、湯汁倒光，廚餘另外丟，不要污染回收物。</p></div>'
+  +'<div class="step-chip">'+icon("carton")+'<b>② 沖一沖</b><p>簡單沖掉油污和糖分，防止發臭滋生蚊蟲，不用亮晶晶。</p></div>'
+  +'<div class="step-chip">'+icon("can")+'<b>③ 壓扁</b><p>寶特瓶、鋁罐、紙箱壓扁省空間；玻璃瓶不要壓，小心割傷。</p></div>'
+  +'</div>'
+  +'<div class="vs-row">'
+  +'<div class="vs-box r"><b>資源回收（左邊綠籃）</b><br>乾淨、能再製：寶特瓶、鋁罐、乾淨紙箱、玻璃瓶、舊報紙、洗乾淨的塑膠盒。廢電池要單獨回收，也放左邊。</div>'
+  +'<div class="vs-box g"><b>一般垃圾（右邊橘桶）</b><br>太髒、太小、不能再製：用過的衛生紙、塑膠吸管、沾油便當盒、沾油污塑膠袋、破陶瓷、髒保麗龍。廢漁網交清潔隊，放右邊。</div>'
+  +'</div><p style="text-align:center">都記住了嗎？按「開始挑戰」出發，或按「跳過教學」直接開始！</p>'}
+];
+var tutPage=0,tutContext="prelevel",tutOnDone=null,tutResumeGame=false;
+function openTutorial(context,onDone){
+  tutorialSeen=true;
+  tutContext=context;tutOnDone=onDone||null;tutPage=0;
+  tutResumeGame=(context==="free"&&typeof G!=="undefined"&&G.mode==="playing"&&!$("cleanerOverlay").classList.contains("show"));
+  if(tutResumeGame)G.paused=true;
+  renderTutPage();
+  $("tutorialOverlay").classList.add("show");
+}
+function renderTutPage(){
+  var p=TUT_PAGES[tutPage];
+  $("tutBody").innerHTML="<h3>"+p.title+"</h3>"+p.html;
+  $("tutBody").scrollTop=0;
+  var dots="";for(var i=0;i<TUT_PAGES.length;i++)dots+='<i class="'+(i===tutPage?"on":"")+'"></i>';
+  $("tutDots").innerHTML=dots;
+  $("tutPrev").disabled=tutPage===0;
+  $("tutPrev").style.opacity=tutPage===0?".45":"1";
+  $("tutNext").textContent=tutPage===TUT_PAGES.length-1
+    ?(tutContext==="prelevel"?"開始挑戰 ▶":"關閉教學")
+    :"下一頁";
+  $("tutSkip").style.display=tutContext==="prelevel"?"":"none";
+}
+function closeTutorial(start){
+  $("tutorialOverlay").classList.remove("show");
+  if(tutResumeGame&&typeof G!=="undefined"&&G.mode==="playing"){G.paused=false;G.lastTs=0;}
+  tutResumeGame=false;
+  if(start&&tutOnDone){var f=tutOnDone;tutOnDone=null;f();}
+  else tutOnDone=null;
+}
+$("tutPrev").addEventListener("click",function(){if(tutPage>0){tutPage--;sfx("click");renderTutPage();}});
+$("tutNext").addEventListener("click",function(){
+  ensureAudio();sfx("click");
+  if(tutPage<TUT_PAGES.length-1){tutPage++;renderTutPage();}
+  else closeTutorial(tutContext==="prelevel");
+});
+$("tutSkip").addEventListener("click",function(){ensureAudio();sfx("click");closeTutorial(true);});
+$("tutClose").addEventListener("click",function(){
+  ensureAudio();sfx("click");
+  if(tutContext==="prelevel"){closeTutorial(false);showScene("title");toast("已回到主畫面，從右上角任選一部分開始玩！");}
+  else closeTutorial(false);
+});
 
-/* ===== 海底撈垃圾大作戰 ===== */
-const sea=$('sea'),net=$('net'),TOTAL=12;
-const FS=['🐠','🐟','🐡','🐢','🐟'],FD=[.2,.3,.4,.5,.6]; // 魚的種類與游動深度
-let G=null,raf=0,last=0;
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]];}return a;}
-function dims(){return{W:sea.clientWidth,H:sea.clientHeight};}
-function say(t){const c=$('combo');c.textContent=t;c.classList.add('show');clearTimeout(say.t);say.t=setTimeout(()=>c.classList.remove('show'),1000);}
-function bubbles(x,y,n){for(let i=0;i<n;i++){const b=document.createElement('span'),z=8+Math.random()*12;b.className='bub';
-  b.style.cssText='width:'+z+'px;height:'+z+'px;left:'+(x+Math.random()*60-30)+'px;top:'+(y+Math.random()*20)+'px;animation-delay:'+Math.random()*.3+'s';
-  sea.appendChild(b);setTimeout(()=>b.remove(),1900);}}
-function hud(){$('sS').textContent=G.score;$('sC').textContent=G.combo;$('sD').textContent=G.done;
-  $('sH').textContent='❤️'.repeat(G.hearts)+'🖤'.repeat(3-G.hearts);}
-function mkFish(i){const {W,H}=dims(),el=document.createElement('span');el.className='fi';el.textContent=FS[i];sea.appendChild(el);
-  return{el,i,x:60+Math.random()*(W-120),y:H*FD[i],dir:Math.random()<.5?1:-1,sp:40+Math.random()*40,tg:null,dead:0};}
-function start(){
-  $('startBox').style.display='none';
-  cancelAnimationFrame(raf);
-  sea.querySelectorAll('.gi,.fi,.bub').forEach(e=>e.remove());
-  $('result').style.display='none';$('tip').classList.remove('show');
-  sea.style.display='';$('hud').style.display='';$('ctlbar').style.display='';
-  G={q:shuffle(DB).slice(0,TOTAL),items:[],fish:[0,1,2,3,4].map(mkFish),spawned:0,ok:0,done:0,combo:0,score:0,hearts:3,
-     wrong:[],paused:false,over:false,held:null,spawnT:.6,px:-99,py:-99,pressed:false,nog:0};
-  hud();last=performance.now();raf=requestAnimationFrame(loop);
-}
-function spawn(){ // 垃圾從海面出現
-  const {W}=dims(),d=G.q[G.spawned++],el=document.createElement('span');
-  el.className='gi';el.innerHTML=d.e+'<small>'+d.n.replace(/（.*/,'')+'</small>';sea.appendChild(el);
-  G.items.push({d,el,x:70+Math.random()*(W-140),y:34,vy:34+Math.random()*10,ph:Math.random()*6,tg:null});
-}
-function loop(now){
-  const dt=Math.min((now-last)/1000,.05);last=now;
-  if(!G.over&&!G.paused)step(dt);
-  draw();
-  if(!G.over)raf=requestAnimationFrame(loop);
-}
-function step(dt){
-  const {W,H}=dims(),floor=H-84;
-  G.spawnT-=dt;
-  if(G.spawned<TOTAL&&G.spawnT<=0&&G.items.length<4){spawn();G.spawnT=2.3;}
-  // 魚群左右來回游動
-  G.fish.forEach(f=>{
-    if(f.dead){f.dead-=dt;if(f.dead<=0){f.dead=0;f.tg=null;f.y=H*FD[f.i];f.x=f.dir>0?30:W-30;f.el.style.display='';}return;}
-    if(f.tg)return;
-    f.x+=f.dir*f.sp*dt;
-    if(f.x<30){f.x=30;f.dir=1;}if(f.x>W-30){f.x=W-30;f.dir=-1;}
+/* ================= catalog ================= */
+function renderCatalog(filter){
+  $("catalogGrid").innerHTML=CATALOG_IDS.filter(function(id){
+    return filter==="all"||byId[id].cat===filter;
+  }).map(function(id){
+    var it=byId[id];
+    return '<button class="cat-item" type="button" data-id="'+id+'">'+icon(id)+"<b>"+it.name+'</b><span class="chip '+it.cat+'">'+(it.cat==="r"?"資源回收":"一般垃圾")+"</span></button>";
+  }).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".cat-item"),function(c){
+    c.addEventListener("click",function(){showCatItem(c.dataset.id);sfx("click");});
   });
-  for(const it of G.items.slice()){
-    if(it.tg){ // 纏住魚，一起快速沉底
-      it.y+=250*dt;it.tg.y=it.y+26;it.tg.x=it.x;
-      if(it.y>=floor){it.tg.el.style.display='none';it.tg.dead=4;it.tg.tg=null;rm(it);}
-      continue;
-    }
-    if(G.held===it){ // 被撈起，跟著游標；進入籃子範圍就分類
-      it.x=Math.max(30,Math.min(W-30,G.px));it.y=Math.max(20,Math.min(H-20,G.py));
-      if(it.y>H-120){if(it.x<W*.37)return drop(it,'R');if(it.x>W*.63)return drop(it,'G');}
-      continue;
-    }
-    it.y+=it.vy*dt;it.x+=Math.sin(it.y/28+it.ph)*14*dt;
-    if(it.y>=floor){sunk(it);continue;}
-    for(const f of G.fish){ // 碰撞偵測：垃圾碰到魚
-      if(!f.dead&&!f.tg&&Math.abs(f.x-it.x)<42&&Math.abs(f.y-it.y)<38){tangle(it,f);return;}
-    }
-  }
+  var first=document.querySelector(".cat-item");
+  if(first)showCatItem(first.dataset.id);
 }
-function rm(it){it.el.remove();const i=G.items.indexOf(it);if(i>=0)G.items.splice(i,1);if(G.held===it)G.held=null;chk();}
-function chk(){if(G.hearts<=0||(G.spawned>=TOTAL&&!G.items.length))setTimeout(()=>{if(!G.paused)finish();},500);}
-function showTip(h){G.paused=true;G.held=null;$('tipT').innerHTML=h;$('tip').classList.add('show');$('tipB').focus();}
-function sunk(it){ // 沉到海底
-  G.hearts--;G.combo=0;G.wrong.push({d:it.d,why:'沒有撈起來，沉到海底污染了海洋'});
-  tone([300,200],.18,'sawtooth');say('海底被污染了 💔');hud();rm(it);
+function showCatItem(id){
+  var it=byId[id];
+  Array.prototype.forEach.call(document.querySelectorAll(".cat-item"),function(c){
+    c.classList.toggle("selected",c.dataset.id===id);
+  });
+  $("catDetail").innerHTML=icon(id)+"<div><h4>"+it.name+' <span class="chip '+it.cat+'">'+(it.cat==="r"?"資源回收":"一般垃圾")+"</span></h4>"
+    +"<p><b>材質：</b>"+it.material+"｜<b>分類：</b>"+it.sub+"<br>"+it.reason+"</p></div>";
 }
-function tangle(it,f){ // 垃圾纏住魚
-  it.tg=f;f.tg=it;G.hearts=Math.max(0,G.hearts-1);G.combo=0;G.wrong.push({d:it.d,why:'碰到小魚，纏住了牠'});
-  hud();tone([420,320,220],.14,'square');
-  showTip('哎呀！垃圾纏住小魚了，牠沒辦法游泳，一起沉到海底囉！要趕快在碰到魚之前把垃圾撈起來！');
+Array.prototype.forEach.call(document.querySelectorAll(".filter-btn"),function(b){
+  b.addEventListener("click",function(){
+    Array.prototype.forEach.call(document.querySelectorAll(".filter-btn"),function(x){x.classList.toggle("active",x===b);});
+    renderCatalog(b.dataset.filter);sfx("click");
+  });
+});
+$("btnCatalog").addEventListener("click",function(){ensureAudio();renderCatalog("all");$("catalogOverlay").classList.add("show");});
+$("catClose").addEventListener("click",function(){$("catalogOverlay").classList.remove("show");sfx("click");});
+renderCatalog("all");
+</script>
+<script>
+"use strict";
+/* ================= level flow ================= */
+function enterLevel(level){
+  currentLevel=level;ensureAudio();sfx("click");
+  ["tutorialOverlay","catalogOverlay","completeOverlay","cleanerOverlay","hintOverlay"].forEach(function(id){
+    $(id).classList.remove("show");
+  });
+  stopGame();
+  renderPartMenu();
+  startDialogue(level,function(){
+    var begin=function(){
+      if(level===3)startDemo();
+      else startQuiz(level);
+    };
+    if(!tutorialSeen)openTutorial("prelevel",begin);
+    else begin();
+  });
 }
-function drop(it,cat){ // 放進籃子
-  const good=cat===it.d.c,{W,H}=dims(),bx=cat==='R'?W*.2:W*.8;
-  G.done++;
-  if(good){
-    G.ok++;G.combo++;G.score+=10+Math.min(G.combo-1,5)*2;
-    bubbles(bx,H-90,10);tone([660,880,1100],.1,'triangle');say(G.combo>=2?'🔥 '+G.combo+' 連擊！':'✨ 分類正確！');
-    rm(it);hud();
+Array.prototype.forEach.call(document.querySelectorAll(".part-btn"),function(btn){
+  btn.addEventListener("click",function(){enterLevel(+btn.dataset.level);});
+});
+$("btnStart").addEventListener("click",function(){enterLevel(1);});
+$("btnTitleTutorial").addEventListener("click",function(){ensureAudio();openTutorial("free",null);});
+
+/* ================= quiz data ================= */
+var QUIZ1=[
+ {q:"「垃圾分類」是什麼意思？",
+  options:["把垃圾全部丟進同一個桶子","依照材質和能不能再利用，把垃圾分開放","把垃圾藏起來看不見"],
+  ans:1,explain:"垃圾分類就是依照「材質」和「能不能再利用」分開放：能變成新東西的是資源回收，不能再利用的是一般垃圾。"},
+ {q:"下列哪一個是垃圾分類的好處？",
+  options:["讓垃圾山越來越高","節約地球資源，舊瓶子變新瓶子","讓海龜吃更多塑膠袋"],
+  ans:1,explain:"廢紙、鐵鋁罐、寶特瓶回收後可以再製成新東西，少砍樹、少挖礦，節約地球資源。四大好處還有：減輕焚化爐負擔、減少污染、保護生態。"},
+ {q:"海洋垃圾大約有多少是來自陸地與河川？",
+  options:["約 20%","約 50%","約 80%"],
+  ans:2,explain:"海洋垃圾約 80% 來自陸地與河川：隨手丟的垃圾被風吹、被雨沖進排水溝和河川，最後流進大海。在陸地上做好分類，就是保護海洋的第一步！"},
+ {q:"海洋垃圾中，難分解的塑膠大約占多少？",
+  options:["80%～85%","30%～35%","5%～10%"],
+  ans:0,explain:"海洋垃圾約 80%～85% 是塑膠。塑膠很難分解，一個塑膠袋在海裡可能漂流好幾百年，還會碎成塑膠微粒被魚蝦吃進肚子。"},
+ {q:"每年流進海洋的塑膠，大約有多少？",
+  options:["超過 800 公噸","超過 800 萬公噸","超過 80 公噸"],
+  ans:1,explain:"每年有超過 800 萬公噸塑膠流入海洋，就像每分鐘把一台垃圾車的塑膠倒進海裡一樣！少用塑膠、做好分類，真的能幫海洋很大的忙。"},
+ {q:"海龜為什麼會把透明塑膠袋吃進肚子？",
+  options:["塑膠袋看起來像牠愛吃的水母","塑膠袋有甜甜的味道","海龜喜歡收集塑膠袋"],
+  ans:0,explain:"危害一「誤食塑膠」：海龜把透明塑膠袋當成水母誤食，魚吃下塑膠微粒塞住腸胃，吃不下真正的食物，最後餓死。"},
+ {q:"廢漁網留在海裡，會造成什麼危害？",
+  options:["變成魚的新家，保護魚群","纏住海龜和魚，讓牠們不能游泳呼吸","讓海水變得更乾淨"],
+  ans:1,explain:"危害二「被纏住」：廢漁網、塑膠繩、飲料提環會纏住海龜、海豚和魚兒，讓牠們不能游泳、不能呼吸，慢慢受傷死亡。"},
+ {q:"沉到海底的垃圾和廢電池，會帶來什麼問題？",
+  options:["蓋住珊瑚礁破壞棲地，毒素污染海洋","讓珊瑚長得更漂亮","完全沒有影響"],
+  ans:0,explain:"危害三「污染與棲地破壞」：垃圾蓋住珊瑚礁，破壞海洋生物的家園；廢電池的毒素還會污染整片海洋，所以廢電池一定要單獨回收！"}
+];
+/* Per-question knowledge review shown by the 提示 button: the information
+   taught in the dialogue, so a player who forgot can re-read it and then
+   choose an answer. Using a hint never deducts points. */
+var QUIZ1_HINTS=[
+ {title:"知識回顧：什麼是垃圾分類",
+  body:"分類看兩個重點：<b>材質</b>和<b>能不能再利用</b>。能變成新東西的是「資源回收」，不能再利用的是「一般垃圾」。",
+  think:"想一想：哪一個選項同時說到這兩個重點？"},
+ {title:"知識回顧：分類的四大好處",
+  body:"做好垃圾分類有四大好處：<b>節約地球資源</b>、<b>減輕焚化爐負擔</b>、<b>減少環境與空氣污染</b>、<b>保護動物與海洋生態</b>。",
+  think:"想一想：哪個選項是四大好處之一？另外兩個是會傷害環境的事喔！"},
+ {title:"知識回顧：海洋垃圾從哪裡來",
+  body:"數據卡：海洋垃圾約 <b>80%</b> 來自<b>陸地與河川</b>。隨手丟的垃圾被風吹、被雨沖進排水溝和河川，最後流進大海。",
+  think:"想一想：選項裡哪個數字和數據卡相同？"},
+ {title:"知識回顧：海洋垃圾大多是什麼",
+  body:"數據卡：海洋垃圾約 <b>80%～85%</b> 是難分解的<b>塑膠</b>。塑膠在海裡漂流很久，還會碎成塑膠微粒被魚蝦吃進肚子。",
+  think:"想一想：選項裡哪個數字和數據卡相同？"},
+ {title:"知識回顧：每年多少塑膠進海洋",
+  body:"數據卡：每年有超過 <b>800 萬公噸</b>塑膠流入海洋，就像每分鐘把一台垃圾車的塑膠倒進海裡一樣！",
+  think:"想一想：選項裡哪個數字和數據卡相同？注意「萬」這個字喔！"},
+ {title:"知識回顧：危害一「誤食塑膠」",
+  body:"海龜把透明塑膠袋當成牠愛吃的<b>水母</b>誤食；魚吃下塑膠微粒塞住腸胃，吃不下真正的食物，最後餓死。",
+  think:"想一想：透明塑膠袋在海裡漂，看起來最像什麼食物？"},
+ {title:"知識回顧：危害二「被纏住」",
+  body:"廢漁網、塑膠繩、飲料提環會<b>纏住</b>海龜、海豚和魚兒，讓牠們不能游泳、不能呼吸，慢慢受傷死亡。",
+  think:"想一想：漁網本來就是設計來困住魚的，留在海裡會發生什麼事？"},
+ {title:"知識回顧：危害三「污染與棲地破壞」",
+  body:"沉到海底的垃圾會<b>蓋住珊瑚礁</b>，破壞海洋生物的家園；<b>廢電池的毒素</b>還會污染整片海洋，所以廢電池一定要單獨回收！",
+  think:"想一想：垃圾蓋住珊瑚、毒素流進海水，對海洋生物是好事還是壞事？"}
+];
+var ORDER_HINT={
+ title:"知識回顧：倒、沖、壓",
+ body:"回收三步驟口訣：<br>① <b>倒乾淨</b>：先把飲料、湯汁倒光<br>② <b>沖一沖</b>：再簡單沖掉油污，防止發臭<br>③ <b>壓扁</b>：最後壓扁省空間，回收車一次能載更多",
+ think:"想一想：第一步先把裡面的東西倒出來，再依序點選三張卡片。"
+};
+var ITEM_HINTS={
+ can:"鋁罐是<b>鋁金屬</b>，倒乾淨、壓扁後可以一直回收再利用，做成新的罐子，還比重新挖礦煉鋁省下很多電。",
+ bottle:"寶特瓶是 <b>PET 塑膠</b>，倒乾淨、沖一沖、壓扁後回收，可以再製成衣服纖維或新的瓶子。",
+ box:"<b>乾淨</b>的廢紙箱拆開壓扁、保持乾燥後回收，可以再做成新的紙箱和紙製品。注意題目說的是「乾淨的」喔！",
+ glass:"玻璃瓶清洗後可以<b>重複裝填</b>，或熔製成新瓶子。破掉的玻璃要包好並標示，避免割傷清潔人員。",
+ newspaper:"<b>乾淨乾燥</b>的舊報紙、雜誌、書本都能回收再製成再生紙，少砍很多樹。",
+ battery:"廢電池含有<b>有害物質</b>，要<b>單獨回收</b>，送到超商、學校的廢電池回收箱專門處理，絕對不能丟一般垃圾，更不能丟進海洋！",
+ plasticbox:"塑膠盒<b>洗乾淨、晾乾</b>後就能再製；如果沾滿油污洗不乾淨，才只能當一般垃圾。注意題目強調「洗乾淨的」喔！",
+ tissue:"用過的衛生紙<b>纖維太短</b>、又沾了髒污，無法回收再製。",
+ oilybag:"沾滿油污的塑膠袋<b>洗不乾淨</b>，會污染其他回收物。<b>乾淨</b>的塑膠袋才可以回收喔！",
+ straw:"塑膠吸管<b>太細小</b>，回收機器分不出來。下次記得自備環保吸管！",
+ ceramic:"陶瓷和玻璃不一樣，<b>熔點不同</b>，無法一起回收。破掉的陶瓷碗盤要包好避免割傷。",
+ lunchbox:"沾油的便當盒<b>沖不乾淨</b>，會污染其他回收物。",
+ styrofoam:"髒掉的保麗龍碎屑<b>又輕又碎</b>，無法回收；漂進海裡還會被魚誤吃，要特別小心！"
+};
+var STEPS=[
+ {id:"pour",name:"倒乾淨",icon:"bottle",desc:"把飲料、湯汁倒光"},
+ {id:"rinse",name:"沖一沖",icon:"carton",desc:"簡單沖掉油污"},
+ {id:"press",name:"壓扁",icon:"can",desc:"壓縮體積好回收"}
+];
+
+/* ================= quiz engine ================= */
+var Q=null;
+function startQuiz(level){
+  var questions;
+  if(level===1){
+    questions=QUIZ1.map(function(x,i){return {type:"choice",q:x.q,options:x.options,ans:x.ans,explain:x.explain,visual:x.visual||"",hint:QUIZ1_HINTS[i]};});
   }else{
-    G.combo=0;G.score=Math.max(0,G.score-5);G.wrong.push({d:it.d,why:'放錯籃子'});tone([300,200],.18,'sawtooth');
-    rm(it);hud();
-    showTip('<b>'+it.d.e+' '+it.d.n+'</b> 應該放進 '+(it.d.c==='R'?'♻️ 資源回收籃':'🗑️ 一般垃圾桶')+'。<br>'+it.d.w);
+    questions=[{type:"order",q:"回收三步驟「倒、沖、壓」，請依正確順序點選！",hint:ORDER_HINT}];
+    shuffle(CATALOG_IDS.slice()).forEach(function(id){
+      var it=byId[id];
+      questions.push({type:"sort",id:id,
+        q:"「"+it.name+"」應該丟到哪一邊？",
+        explain:it.reason,
+        hint:{title:"知識回顧："+it.name,body:ITEM_HINTS[id],
+          think:id==="battery"
+            ?"想一想：廢電池要單獨回收，在遊戲裡放左邊的資源回收籃喔！"
+            :"口訣：乾淨、能再製 → 資源回收；太髒、太小、不能再製 → 一般垃圾。想想這件垃圾屬於哪一邊？"}});
+    });
+  }
+  Q={level:level,questions:questions,idx:0,score:0,correct:0,answered:false,orderPicked:[],orderMistake:false};
+  showScene("quiz");
+  $("quizLevelChip").textContent="第 "+level+" 關・"+LEVEL_NAMES[level-1];
+  $("btnCatalog").style.display=level===2?"":"none";
+  renderQuestion();
+}
+function quizMsg(m){$("quizMsg").textContent=m;}
+function updateQuizMeta(){
+  $("quizProgress").textContent=(Q.idx+1)+" / "+Q.questions.length;
+  $("quizScore").textContent=Q.score;
+  $("quizCorrect").textContent=Q.correct;
+}
+function renderQuestion(){
+  var cur=Q.questions[Q.idx];
+  Q.answered=false;Q.orderPicked=[];Q.orderMistake=false;
+  $("hintOverlay").classList.remove("show");
+  var hb=$("btnHint");hb.disabled=false;hb.classList.remove("used");hb.setAttribute("aria-expanded","false");
+  updateQuizMeta();
+  $("quizQ").textContent=cur.q;
+  $("quizFeedback").classList.remove("show");
+  $("quizPanel").scrollTop=0;
+  quizMsg(Q.level===1?"請依照下面問題作答！":"想想倒、沖、壓和分類口訣！");
+  var visual="",answers="";
+  if(cur.type==="choice"){
+    visual=cur.visual||"";
+    answers='<div class="answers">'+cur.options.map(function(op,i){
+      return '<button class="answer-btn" type="button" data-i="'+i+'">'+op+"</button>";
+    }).join("")+"</div>";
+  }else if(cur.type==="sort"){
+    var it=byId[cur.id];
+    visual='<div class="quiz-visual"><div class="item-big">'+icon(cur.id)+'</div><div class="item-name">'+it.name+"</div></div>";
+    answers='<div class="answers two">'
+      +'<button class="answer-btn" type="button" data-cat="r">♻ 資源回收</button>'
+      +'<button class="answer-btn" type="button" data-cat="g">一般垃圾</button></div>';
+  }else if(cur.type==="order"){
+    visual='<div class="order-slots" id="orderSlots">'
+      +'<span class="order-slot" data-slot="0">第 1 步：？</span>'
+      +'<span class="order-slot" data-slot="1">第 2 步：？</span>'
+      +'<span class="order-slot" data-slot="2">第 3 步：？</span></div>';
+    answers='<div class="order-row">'+shuffle(STEPS.slice()).map(function(s){
+      return '<button class="answer-btn order-btn" type="button" data-step="'+s.id+'"><span class="ob-icon">'+icon(s.icon)+"</span>"+s.name+"<br><small>"+s.desc+"</small></button>";
+    }).join("")+"</div>";
+  }
+  $("quizVisual").innerHTML=visual;
+  $("quizAnswers").innerHTML=answers;
+  Array.prototype.forEach.call($("quizAnswers").querySelectorAll("button"),function(btn){
+    btn.addEventListener("click",function(){answerQuestion(btn);});
+  });
+}
+function showFeedback(good,head,text,isLast){
+  var fb=$("quizFeedback");
+  $("fbHead").textContent=head;
+  $("fbHead").className="fb-head "+(good?"good":"bad");
+  $("fbText").textContent=text;
+  $("quizNext").textContent=isLast?"看結算 ▶":"下一題 ▶";
+  fb.classList.add("show");
+  /* Only nudge the panel if the feedback box falls below the visible area;
+     when everything fits (the usual case) nothing moves or gets clipped. */
+  var panel=$("quizPanel");
+  requestAnimationFrame(function(){
+    var over=fb.getBoundingClientRect().bottom-panel.getBoundingClientRect().bottom+18;
+    if(over>0)panel.scrollTo({top:panel.scrollTop+over,behavior:"smooth"});
+  });
+}
+function finishAnswer(good,explain){
+  Q.answered=true;
+  $("btnHint").disabled=true;
+  if(good){Q.correct++;Q.score+=100;}
+  updateQuizMeta();
+  quizMsg(good?"答對了，你真厲害！":"沒關係，記住正確答案喔！");
+  showFeedback(good,good?"答對了！+100 分":"答錯了，正確答案是……",explain,Q.idx===Q.questions.length-1);
+}
+function answerQuestion(btn){
+  if(Q.answered)return;
+  ensureAudio();
+  var cur=Q.questions[Q.idx];
+  if(cur.type==="choice"){
+    var i=+btn.dataset.i,good=i===cur.ans;
+    Array.prototype.forEach.call($("quizAnswers").querySelectorAll("button"),function(b,j){
+      b.disabled=true;
+      if(j===cur.ans)b.classList.add("correct");
+      else if(j===i)b.classList.add("wrong");
+      else b.classList.add("dim");
+    });
+    sfx(good?"good":"bad");
+    finishAnswer(good,(good?"":"正確答案：「"+cur.options[cur.ans]+"」。")+cur.explain);
+  }else if(cur.type==="sort"){
+    var it=byId[cur.id],good2=btn.dataset.cat===it.cat;
+    Array.prototype.forEach.call($("quizAnswers").querySelectorAll("button"),function(b){
+      b.disabled=true;
+      if(b.dataset.cat===it.cat)b.classList.add("correct");
+      else if(b===btn)b.classList.add("wrong");
+      else b.classList.add("dim");
+    });
+    sfx(good2?"good":"bad");
+    finishAnswer(good2,(good2?"":"「"+it.name+"」是"+(it.cat==="r"?"資源回收":"一般垃圾")+"。")+cur.explain);
+  }else if(cur.type==="order"){
+    var stepId=btn.dataset.step,expect=STEPS[Q.orderPicked.length].id;
+    if(stepId===expect){
+      Q.orderPicked.push(stepId);
+      btn.disabled=true;btn.classList.add("correct");
+      var slot=document.querySelector('[data-slot="'+(Q.orderPicked.length-1)+'"]');
+      var st=STEPS[Q.orderPicked.length-1];
+      slot.textContent="第 "+Q.orderPicked.length+" 步："+st.name;
+      slot.classList.add("filled");
+      sfx("good");
+      quizMsg(Q.orderPicked.length<3?"很好，下一步呢？":"順序完全正確！");
+      if(Q.orderPicked.length===3){
+        finishAnswer(!Q.orderMistake,
+          "回收三步驟：①倒乾淨，把飲料和湯汁倒光；②沖一沖，簡單沖掉油污防止發臭；③壓扁，壓縮體積省空間，回收車一次能載更多。記住口訣「倒、沖、壓」！"
+          +(Q.orderMistake?"（中途點錯過，這題不計分，下次一次排對喔！）":""));
+      }
+    }else{
+      Q.orderMistake=true;
+      btn.classList.add("wrong");
+      setTimeout(function(){btn.classList.remove("wrong");},450);
+      sfx("bad");
+      quizMsg("順序不對喔，想想看：先把東西倒乾淨……");
+    }
   }
 }
-function draw(){
-  const {W,H}=dims();
-  for(const it of G.items){it.el.style.transform='translate('+(it.x-40)+'px,'+(it.y-34)+'px)';it.el.classList.toggle('held',G.held===it);}
-  for(const f of G.fish){if(f.dead)continue;
-    f.el.style.transform='translate('+(f.x-24)+'px,'+(f.y-24)+'px) scaleX('+(f.dir>0?-1:1)+')'+(f.tg?' rotate(35deg)':'');}
-  const nr=G.held&&G.held.y>H-120;
-  $('bkR').classList.toggle('hot',!!nr&&G.held.x<W*.37);$('bkG').classList.toggle('hot',!!nr&&G.held.x>W*.63);
+$("quizNext").addEventListener("click",function(){
+  ensureAudio();sfx("click");
+  if(Q.idx<Q.questions.length-1){Q.idx++;renderQuestion();}
+  else completeQuizLevel();
+});
+/* 提示 button: re-read the knowledge for this question, then go back and
+   choose an answer. Available until the question is answered; no penalty. */
+function openHint(){
+  if(!Q||Q.answered)return;
+  var cur=Q.questions[Q.idx];
+  if(!cur.hint)return;
+  ensureAudio();sfx("click");
+  $("hintTitle").textContent=cur.hint.title;
+  $("hintBody").innerHTML=cur.hint.body;
+  $("hintThink").textContent=cur.hint.think||"";
+  $("hintOverlay").classList.add("show");
+  var hb=$("btnHint");hb.classList.add("used");hb.setAttribute("aria-expanded","true");
+  $("hintBack").focus();
 }
-/* 滑鼠滑過 / 手指拖曳：撈起垃圾 */
-function pos(e){const r=sea.getBoundingClientRect();G.px=e.clientX-r.left;G.py=e.clientY-r.top;
-  net.style.display='block';net.style.transform='translate('+(G.px-22)+'px,'+(G.py-22)+'px)';}
-function grab(){
-  if(G.held||G.paused||G.over||performance.now()<G.nog)return;
-  let b=null,bd=52;
-  for(const it of G.items){if(it.tg)continue;const d=Math.hypot(it.x-G.px,it.y-G.py);if(d<bd){bd=d;b=it;}}
-  if(b){G.held=b;tone([520],.06,'sine');}
+function closeHint(){
+  $("hintOverlay").classList.remove("show");
+  var hb=$("btnHint");hb.setAttribute("aria-expanded","false");hb.focus();
 }
-function release(){if(G.held){G.held=null;G.nog=performance.now()+800;}}
-sea.addEventListener('pointermove',e=>{if(!G)return;pos(e);if(e.pointerType==='mouse'||G.pressed)grab();});
-sea.addEventListener('pointerdown',e=>{if(!G)return;pos(e);G.pressed=true;if(e.pointerType==='mouse'&&G.held){release();return;}grab();});
-['pointerup','pointercancel'].forEach(t=>sea.addEventListener(t,e=>{if(!G)return;G.pressed=false;if(e.pointerType!=='mouse')release();}));
-sea.addEventListener('pointerleave',()=>{net.style.display='none';});
+$("btnHint").addEventListener("click",openHint);
+$("hintClose").addEventListener("click",function(){sfx("click");closeHint();});
+$("hintBack").addEventListener("click",function(){sfx("click");closeHint();});
+$("hintOverlay").addEventListener("click",function(e){if(e.target===this)closeHint();});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&$("hintOverlay").classList.contains("show"))closeHint();
+});
+function starsForRatio(r){return r>=.9?3:(r>=.75?2:(r>=.6?1:0));}
+function completeQuizLevel(){
+  var total=Q.questions.length,ratio=Q.correct/total,stars=starsForRatio(ratio),passed=stars>=1;
+  if(passed){
+    progress.done[Q.level-1]=true;
+    progress.stars[Q.level-1]=Math.max(progress.stars[Q.level-1],stars);
+    progress.unlocked=Math.max(progress.unlocked,Math.min(3,Q.level+1));
+  }
+  $("completeRibbon").textContent="第 "+Q.level+" 關・"+LEVEL_NAMES[Q.level-1];
+  $("completeTitle").textContent=passed?(stars===3?"完美過關，海洋守護大師！":"過關了，做得好！"):"差一點點，再挑戰一次！";
+  var sh="";
+  for(var i=0;i<3;i++)sh+='<span class="pop" style="animation-delay:'+(i*.18)+'s">'+starSVG(i<stars)+"</span>";
+  $("completeStars").innerHTML=sh;
+  $("completeText").textContent=passed
+    ?("你答對了 "+Q.correct+" / "+total+" 題，得到 "+stars+" 顆星！"+(Q.level<3?"第 "+(Q.level+1)+" 關已經解鎖，繼續前進吧！":""))
+    :("你答對了 "+Q.correct+" / "+total+" 題。答對率達 60% 才能過關，複習對話和教學後再挑戰一次，你一定可以！");
+  $("completeStats").innerHTML=
+    '<span class="stat-chip">分數 <span class="num">'+Q.score+'</span></span>'
+    +'<span class="stat-chip">答對 <span class="num">'+Q.correct+" / "+total+'</span> 題</span>'
+    +'<span class="stat-chip">星級 <span class="num">'+stars+" / 3</span></span>";
+  $("btnCompleteNext").style.display=(passed&&Q.level<3)?"":"none";
+  $("btnCompleteNext").textContent="下一關：第 "+(Q.level+1)+" 關 ▶";
+  $("completeOverlay").classList.add("show");
+  renderPartMenu();
+  sfx(passed?"win":"level");
+}
+$("btnCompleteMap").addEventListener("click",function(){
+  $("completeOverlay").classList.remove("show");sfx("click");showScene("title");
+});
+$("btnCompleteRetry").addEventListener("click",function(){
+  $("completeOverlay").classList.remove("show");enterLevel(Q.level);
+});
+$("btnCompleteNext").addEventListener("click",function(){
+  $("completeOverlay").classList.remove("show");enterLevel(Q.level+1);
+});
+</script>
+<script>
+"use strict";
+/* ================= game (level 3) ================= */
+var stage=$("stage"),basketR=$("basketR"),basketG=$("basketG");
+var LEVELS=[
+ {name:"Lv.1 海面微風",sub:"垃圾緩緩下沉，先暖身！",speed:[46,66],sway:14,spawn:1700,max:2,fish:2,fishSpeed:[26,40]},
+ {name:"Lv.2 暗流湧動",sub:"海流變強，魚群也變多了！",speed:[82,112],sway:38,spawn:1350,max:3,fish:3,fishSpeed:[48,72]},
+ {name:"Lv.3 暴風警報",sub:"多件垃圾快速下沉，小心危險垃圾！",speed:[118,158],sway:56,spawn:1050,max:4,fish:4,fishSpeed:[70,102]}
+];
+var QUEUE_PLAN=[
+ ["bottle","tissue","can","box","straw","glass"],
+ ["newspaper","oilybag","plasticbox","ceramic","lunchbox","styrofoam"],
+ ["battery","bottle","net","can","tissue","glass"]
+];
+var FISH_COLORS=[["#ffc94d","#f08a2e"],["#ff8fab","#e56b8c"],["#7bd8f7","#2ea8d8"],["#ffa26b","#e56f1e"],["#a8e6c3","#2e9e6b"]];
+function fishSVG(c){return '<svg viewBox="0 0 74 44" aria-hidden="true"><path d="M8 22 Q34 2 66 22 Q34 42 8 22Z" fill="'+c[0]+'"/><path d="M10 22 L0 8 L0 36Z" fill="'+c[1]+'"/><circle cx="52" cy="18" r="4" fill="#123a4d"/><path d="M34 10 q6 12 0 24" stroke="'+c[1]+'" stroke-width="4" fill="none"/></svg>';}
+function freshState(){
+  return {mode:"idle",queue:[],spawned:0,resolved:0,items:[],fish:[],score:0,combo:0,bestCombo:0,
+    hearts:3,clean:40,time:75,correct:0,mistakes:[],counts:{},level:0,spawnTimer:0,lastTs:0,raf:0,paused:false,ended:false,entangle:null,entangleCleanup:null};
+}
+var G=freshState();
+for(var bi=0;bi<14;bi++){
+  var bub=document.createElement("span");bub.className="bubble";
+  var bsz=5+Math.random()*11;
+  bub.style.width=bub.style.height=bsz+"px";
+  bub.style.left=(Math.random()*96)+"%";bub.style.bottom=(-20-Math.random()*80)+"px";
+  bub.style.animationDuration=(7+Math.random()*8)+"s";bub.style.animationDelay=(-Math.random()*10)+"s";
+  stage.appendChild(bub);
+}
+function updateHUD(){
+  $("hudLevel").textContent=LEVELS[G.level].name;
+  $("hudTime").textContent=Math.max(0,Math.ceil(G.time));
+  $("chipTime").classList.toggle("warn",G.mode==="playing"&&G.time<=10);
+  $("hudClean").textContent=Math.round(G.clean)+"%";
+  $("cleanFill").style.width=G.clean+"%";
+  $("hudCombo").textContent=G.combo;
+  $("hudScore").textContent=G.score;
+  $("hudCount").textContent=G.resolved+" / 18";
+  var h="";for(var i=0;i<3;i++)h+='<span class="'+(i<G.hearts?"":"lost")+'">'+heartSVG()+"</span>";
+  $("hudHearts").innerHTML=h;
+}
+function clearActors(){
+  G.items.forEach(function(it){it.el.remove();});
+  G.fish.forEach(function(f){f.el.remove();});
+  G.items=[];G.fish=[];
+  var demo=stage.querySelector(".trash.demo-el");if(demo)demo.remove();
+  Array.prototype.forEach.call(stage.querySelectorAll(".tangle-bubble"),function(b){b.remove();});
+  demoState.el=null;
+}
+function makeFish(level){
+  var cfg=LEVELS[level],el=document.createElement("div");
+  el.className="fish";el.innerHTML=fishSVG(FISH_COLORS[Math.floor(Math.random()*FISH_COLORS.length)]);
+  var W=stage.clientWidth,H=stage.clientHeight,dir=Math.random()<.5?1:-1;
+  var f={el:el,x:Math.random()*Math.max(60,W-110),y:60+Math.random()*Math.max(60,H-280),dir:dir,
+    speed:cfg.fishSpeed[0]+Math.random()*(cfg.fishSpeed[1]-cfg.fishSpeed[0]),phase:Math.random()*6.28,renderY:0};
+  f.renderY=f.y;
+  el.style.transform=dir>0?"":"scaleX(-1)";
+  el.style.left=f.x+"px";el.style.top=f.y+"px";
+  stage.appendChild(el);G.fish.push(f);return f;
+}
+function syncFishCount(){
+  var want=LEVELS[G.level].fish;
+  while(G.fish.length<want)makeFish(G.level);
+  G.fish.forEach(function(f){f.speed=Math.max(f.speed,LEVELS[G.level].fishSpeed[0]);});
+}
+function basketAt(cx,cy){
+  var sr=stage.getBoundingClientRect();
+  function hit(b){
+    var r=b.getBoundingClientRect();
+    return cx>=r.left-sr.left-16&&cx<=r.right-sr.left+16&&cy>=r.top-sr.top-26&&cy<=r.bottom-sr.top+16;
+  }
+  if(hit(basketR))return "r";
+  if(hit(basketG))return "g";
+  return null;
+}
+function place(it){it.el.style.left=it.x+"px";it.el.style.top=it.y+"px";}
+function spawnTrash(){
+  if(G.spawned>=18)return;
+  var id=G.queue[G.spawned];
+  var seg=G.spawned<6?0:(G.spawned<12?1:2);
+  if(seg!==G.level){
+    G.level=seg;syncFishCount();sfx("level");
+    $("levelBannerTitle").textContent=LEVELS[seg].name;
+    $("levelBannerSub").textContent=LEVELS[seg].sub;
+    $("levelBanner").classList.add("show");
+    setTimeout(function(){$("levelBanner").classList.remove("show");},2100);
+    updateHUD();
+  }
+  G.spawned++;
+  var cfg=LEVELS[G.level],meta=byId[id];
+  var el=document.createElement("div");
+  el.className="trash"+(meta.danger?" danger":"");
+  el.innerHTML=icon(id);
+  el.setAttribute("role","button");el.tabIndex=0;
+  el.setAttribute("aria-label","垃圾："+meta.name+"，拖曳到正確的籃子，或按 Enter 撈起、方向鍵移動、Enter 投放");
+  var W=stage.clientWidth;
+  var it={el:el,id:id,meta:meta,x:30+Math.random()*Math.max(60,W-150),y:-70,
+    speed:cfg.speed[0]+Math.random()*(cfg.speed[1]-cfg.speed[0]),
+    sway:cfg.sway*(0.6+Math.random()*0.7),phase:Math.random()*6.28,
+    dragging:false,baseX:0,dx:0,dy:0};
+  it.baseX=it.x;place(it);
+  stage.appendChild(el);G.items.push(it);
+  attachDrag(it);
+}
+function attachDrag(it){
+  it.el.addEventListener("pointerdown",function(e){
+    if(G.mode!=="playing"||G.paused||G.entangle)return;
+    e.preventDefault();ensureAudio();
+    it.dragging=true;it.el.classList.add("dragging");
+    try{it.el.setPointerCapture(e.pointerId);}catch(err){}
+    var sr=stage.getBoundingClientRect();
+    it.dx=e.clientX-sr.left-it.x;it.dy=e.clientY-sr.top-it.y;
+    sfx("splash");
+  });
+  it.el.addEventListener("pointermove",function(e){
+    if(!it.dragging)return;
+    var sr=stage.getBoundingClientRect();
+    it.x=Math.max(0,Math.min(sr.width-64,e.clientX-sr.left-it.dx));
+    it.y=Math.max(0,Math.min(sr.height-64,e.clientY-sr.top-it.dy));
+    it.baseX=it.x;place(it);markBasket(it);
+  });
+  function endDrag(){
+    if(!it.dragging)return;
+    it.dragging=false;it.el.classList.remove("dragging");
+    basketR.classList.remove("hot");basketG.classList.remove("hot");
+    if(G.items.indexOf(it)===-1)return;
+    var b=basketAt(it.x+32,it.y+32);
+    if(b)resolveDrop(it,b);
+  }
+  it.el.addEventListener("pointerup",endDrag);
+  it.el.addEventListener("pointercancel",endDrag);
+  it.el.addEventListener("keydown",function(e){
+    if(G.mode!=="playing"||G.paused||G.entangle)return;
+    var step=e.shiftKey?84:28,sr=stage.getBoundingClientRect();
+    if(e.key==="Enter"||e.key===" "){
+      e.preventDefault();ensureAudio();
+      if(!it.dragging){
+        it.dragging=true;it.kb=true;it.el.classList.add("dragging");sfx("splash");
+        toast("已撈起"+it.meta.name+"，用方向鍵移動到籃子，再按 Enter 投放");
+      }else{
+        it.dragging=false;it.kb=false;it.el.classList.remove("dragging");
+        basketR.classList.remove("hot");basketG.classList.remove("hot");
+        var b=basketAt(it.x+32,it.y+32);
+        if(b)resolveDrop(it,b);
+        else toast("還沒到籃子上，繼續用方向鍵移動");
+      }
+    }else if(it.dragging&&e.key.indexOf("Arrow")===0){
+      e.preventDefault();
+      if(e.key==="ArrowLeft")it.x-=step;
+      if(e.key==="ArrowRight")it.x+=step;
+      if(e.key==="ArrowUp")it.y-=step;
+      if(e.key==="ArrowDown")it.y+=step;
+      it.x=Math.max(0,Math.min(sr.width-64,it.x));
+      it.y=Math.max(0,Math.min(sr.height-64,it.y));
+      it.baseX=it.x;place(it);markBasket(it);
+    }
+  });
+}
+function markBasket(it){
+  var b=basketAt(it.x+32,it.y+32);
+  basketR.classList.toggle("hot",b==="r");
+  basketG.classList.toggle("hot",b==="g");
+}
+function removeItem(it){
+  var i=G.items.indexOf(it);if(i>=0)G.items.splice(i,1);
+  it.el.remove();
+}
+function addClean(d){G.clean=Math.max(0,Math.min(100,G.clean+d));}
+function recordMistake(it,kind,detail){G.mistakes.push({id:it.id,name:it.meta.name,kind:kind,detail:detail});}
+function showCleaner(title,html){
+  G.paused=true;
+  $("cleanerTitle").textContent=title;
+  $("cleanerText").innerHTML=html;
+  $("cleanerOverlay").classList.add("show");
+  $("cleanerOk").focus();
+}
+$("cleanerOk").addEventListener("click",function(){
+  $("cleanerOverlay").classList.remove("show");
+  sfx("click");
+  if(G.entangleCleanup){
+    removeItem(G.entangleCleanup.it);
+    var fi=G.fish.indexOf(G.entangleCleanup.f);
+    if(fi>=0)G.fish.splice(fi,1);
+    G.entangleCleanup.f.el.remove();
+    G.entangleCleanup=null;
+    syncFishCount();
+  }
+  if(G.mode==="playing"){G.paused=false;G.lastTs=0;checkEnd();}
+});
+function resolveDrop(it,basket){
+  lastDropAt=Date.now();
+  var correct=basket===it.meta.cat;
+  removeItem(it);G.resolved++;
+  if(correct){
+    G.correct++;G.combo++;G.bestCombo=Math.max(G.bestCombo,G.combo);
+    var pts=(it.meta.danger?200:100)+Math.max(0,G.combo-1)*20;
+    G.score+=pts;addClean(3.4);
+    var ck=it.meta.sub==="特殊回收"?"特殊回收":it.meta.sub;
+    G.counts[ck]=(G.counts[ck]||0)+1;
+    sfx("good");
+    toast("答對了！"+it.meta.name+" +"+pts+" 分"+(G.combo>=3?"（"+G.combo+" 連擊！）":""));
+    updateHUD();checkEnd();
+  }else{
+    G.combo=0;addClean(-4);sfx("bad");
+    var right=it.meta.cat==="r"?"左邊的「資源回收籃」":"右邊的「一般垃圾桶」";
+    recordMistake(it,"分錯籃子",it.meta.reason);
+    updateHUD();
+    showCleaner("清潔隊員小提醒",
+      "哎呀，<b>"+it.meta.name+"</b> 放錯籃子了！它應該去"+right+"。<br>"+it.meta.reason);
+  }
+}
+function checkFishHit(it){
+  if(G.mode!=="playing"||G.paused||G.entangle)return false;
+  var cx=it.x+32,cy=it.y+32;
+  for(var i=0;i<G.fish.length;i++){
+    var f=G.fish[i];
+    if(Math.hypot(cx-(f.x+37),cy-((f.renderY||f.y)+22))<37){
+      startEntangle(it,f);
+      return true;
+    }
+  }
+  return false;
+}
+function startEntangle(it,f){
+  it.dragging=false;
+  it.el.classList.remove("dragging");
+  it.el.classList.add("entangled");
+  f.el.classList.add("entangled");
+  basketR.classList.remove("hot");basketG.classList.remove("hot");
+  G.resolved++;G.combo=0;sfx("bad");
+  var title,html;
+  if(it.meta.danger){
+    G.hearts=Math.max(0,G.hearts-2);addClean(-10);
+    $("turbid").classList.add("show");
+    recordMistake(it,"危險垃圾纏住魚群",it.meta.reason);
+    title="危險！海水混濁警告";
+    html="<b>"+it.meta.name+"</b> 是危險垃圾，纏住魚群一起沉到海底了！扣除 2 顆守護愛心，海水也變混濁了。<br>"+it.meta.reason+"<br>看到危險垃圾要優先撈起來，別讓它纏住魚群！";
+    toast("危險垃圾纏住小魚了！");
+  }else{
+    G.hearts=Math.max(0,G.hearts-1);addClean(-6);
+    recordMistake(it,"纏住魚群","垃圾下沉時碰到魚群，會纏住小魚一起沉到海底，要及時撈起來。");
+    title="小心！纏住魚群了";
+    html="<b>"+it.meta.name+"</b> 纏住了小魚，一起沉到海底，扣除 1 顆守護愛心。<br>垃圾下沉時如果碰到魚群就會纏住小魚，下次要更早撈起來喔！撈起後魚群不會纏住手上的垃圾。";
+    toast(it.meta.name+" 纏住小魚了！");
+  }
+  updateHUD();
+  G.entangle={it:it,f:f,dx:f.x-it.x,dy:(f.renderY||f.y)-it.y,t:0,bubbleTimer:0,title:title,html:html};
+}
+function animateEntangle(dt){
+  var e=G.entangle;if(!e)return;
+  e.t+=dt;
+  var H=stage.clientHeight,bottom=H-104;
+  e.it.y=Math.min(bottom,e.it.y+250*dt);
+  e.it.x=Math.max(2,Math.min(stage.clientWidth-66,e.it.x+Math.sin(e.t*9)*22*dt));
+  place(e.it);
+  e.f.x=e.it.x+e.dx;
+  e.f.renderY=e.it.y+e.dy;
+  e.f.el.style.left=e.f.x+"px";
+  e.f.el.style.top=e.f.renderY+"px";
+  var tilt=-30+Math.sin(e.t*16)*13;
+  e.f.el.style.transform=(e.f.dir<0?"scaleX(-1) ":"")+"rotate("+tilt+"deg)";
+  e.bubbleTimer-=dt;
+  if(e.bubbleTimer<=0){
+    e.bubbleTimer=.09;
+    var b=document.createElement("span");b.className="tangle-bubble";
+    var sz=6+Math.random()*10;
+    b.style.width=b.style.height=sz+"px";
+    b.style.left=(e.it.x+8+Math.random()*52)+"px";
+    b.style.top=(e.it.y+4+Math.random()*30)+"px";
+    stage.appendChild(b);
+    setTimeout(function(){b.remove();},850);
+  }
+  if(e.it.y>=bottom-1&&e.t>.45){
+    G.entangle=null;
+    G.entangleCleanup={it:e.it,f:e.f};
+    $("turbid").classList.remove("show");
+    showCleaner(e.title,e.html);
+  }
+}
+function missItem(it){
+  removeItem(it);G.resolved++;G.combo=0;addClean(-6);sfx("bad");
+  G.hearts=Math.max(0,G.hearts-1);
+  recordMistake(it,"沉到海底",it.meta.name+"沉到海底污染棲地了，扣除 1 顆守護愛心。它屬於"+(it.meta.cat==="r"?"資源回收":"一般垃圾")+"，下次要及時撈起來！");
+  toast(it.meta.name+" 沉到海底了！扣 1 顆愛心，潔淨度下降");
+  updateHUD();checkEnd();
+}
+function gameLoop(ts){
+  if(G.mode!=="playing")return;
+  G.raf=requestAnimationFrame(gameLoop);
+  if(!G.lastTs){G.lastTs=ts;return;}
+  var dt=Math.min(.05,(ts-G.lastTs)/1000);G.lastTs=ts;
+  if(G.paused)return;
+  if(G.entangle){animateEntangle(dt);return;}
+  G.time-=dt;
+  if(G.time<=0){G.time=0;updateHUD();endGame("time");return;}
+  $("hudTime").textContent=Math.max(0,Math.ceil(G.time));
+  $("chipTime").classList.toggle("warn",G.time<=10);
+  G.spawnTimer-=dt*1000;
+  if(G.spawned<18&&G.items.length<LEVELS[G.level].max&&G.spawnTimer<=0){
+    spawnTrash();G.spawnTimer=LEVELS[G.level].spawn;
+  }
+  var H=stage.clientHeight,W=stage.clientWidth,t=ts/1000;
+  G.fish.forEach(function(f){
+    f.x+=f.dir*f.speed*dt;
+    if(f.x>W-60){f.dir=-1;f.el.style.transform="scaleX(-1)";}
+    if(f.x<-10){f.dir=1;f.el.style.transform="";}
+    f.el.style.left=f.x+"px";
+    f.renderY=f.y+Math.sin(t*1.6+f.phase)*10;
+    f.el.style.top=f.renderY+"px";
+  });
+  G.items.slice().forEach(function(it){
+    if(G.entangle)return;
+    if(it.dragging)return; /* carried trash never entangles fish */
+    it.y+=it.speed*dt;
+    it.x=Math.max(2,Math.min(W-66,it.baseX+Math.sin(t*1.4+it.phase)*it.sway*0.35));
+    place(it);
+    if(checkFishHit(it))return;
+    if(it.y>H-118)missItem(it);
+  });
+}
+function checkEnd(){
+  if(G.mode!=="playing"||G.ended||G.paused)return;
+  if(G.hearts<=0)endGame("hearts");
+  else if(G.resolved>=18&&G.items.length===0)endGame("done");
+}
+function startGame(){
+  cancelAnimationFrame(G.raf);
+  clearActors();
+  G=freshState();G.mode="playing";
+  G.queue=shuffle(QUEUE_PLAN[0].slice()).concat(shuffle(QUEUE_PLAN[1].slice()),shuffle(QUEUE_PLAN[2].slice()));
+  showScene("game");
+  $("scene-game").classList.remove("demo-on");
+  $("demoBar").classList.remove("show");
+  basketR.classList.remove("pulse","hot");basketG.classList.remove("pulse","hot");
+  syncFishCount();updateHUD();
+  toast("Lv.1 海面微風，開始清理！左籃資源回收、右桶一般垃圾");
+  sfx("level");
+  G.spawnTimer=350;G.lastTs=0;
+  G.raf=requestAnimationFrame(gameLoop);
+}
+function stopGame(){
+  cancelAnimationFrame(G.raf);
+  clearActors();
+  G=freshState();
+  $("scene-game").classList.remove("demo-on");
+  $("demoBar").classList.remove("show");
+  $("cleanerOverlay").classList.remove("show");
+  basketR.classList.remove("pulse","hot");basketG.classList.remove("pulse","hot");
+  updateHUD();
+}
 
-function finish(){
-  if(G.over)return;G.over=true;
-  const acc=Math.round(G.ok/TOTAL*100);
-  const t=acc>=90?'🏆 環保小博士':acc>=70?'🥈 分類小達人':'🌱 加油小尖兵';
-  sea.style.display='none';$('hud').style.display='none';$('ctlbar').style.display='none';net.style.display='none';
-  $('rTitle').textContent=t;
-  $('rInfo').textContent='🌊 海洋守護結算單｜分類正確 '+G.ok+' / '+TOTAL+'（'+acc+'%）｜剩下愛心 '+G.hearts+' 顆｜得分 '+G.score+(G.hearts<=0?'｜海洋受傷了，再挑戰一次吧！':'');
-  $('rList').innerHTML=G.wrong.length?'<b>📝 這輪需要再複習的物品：</b><ul>'+G.wrong.map(w=>'<li>'+w.d.e+' '+w.d.n+'（'+w.why+'）→ '+(w.d.c==='R'?'♻️ 資源回收':'🗑️ 一般垃圾')+'：'+w.d.w+'</li>').join('')+'</ul>':'<b>🎉 全部分對，海洋因為你變乾淨了！</b>';
-  $('result').style.display='block';tone([523,659,784,1047],.15,'triangle');
+var lastDropAt=0;
+basketR.addEventListener("click",function(){if(Date.now()-lastDropAt>600)toast("這是左邊的資源回收籃，把能回收的垃圾拖到這裡投放！");});
+basketG.addEventListener("click",function(){if(Date.now()-lastDropAt>600)toast("這是右邊的一般垃圾桶，把不能回收的垃圾拖到這裡投放！");});
+
+/* ================= demo (試撈練習) ================= */
+var demoState={el:null,x:0,y:0,dragging:false,step:0,startX:0,startY:0,dx:0,dy:0};
+function startDemo(){
+  cancelAnimationFrame(G.raf);
+  clearActors();
+  G=freshState();G.mode="demo";
+  showScene("game");
+  $("scene-game").classList.add("demo-on");
+  basketR.classList.remove("pulse","hot");basketG.classList.remove("pulse","hot");
+  updateHUD();
+  var el=document.createElement("div");
+  el.className="trash demo demo-el";el.innerHTML=icon("bottle");
+  el.setAttribute("role","button");el.tabIndex=0;
+  el.setAttribute("aria-label","示範垃圾：寶特瓶，拖曳練習，或按 Enter 撈起、方向鍵移動、Enter 投放");
+  demoState={el:el,x:Math.max(30,stage.clientWidth/2-32),y:90,dragging:false,step:1,startX:0,startY:0,dx:0,dy:0};
+  el.style.left=demoState.x+"px";el.style.top=demoState.y+"px";
+  stage.appendChild(el);
+  attachDemoDrag(el);
+  $("demoBar").classList.add("show");
+  $("demoBtn").style.display="none";
+  $("demoText").innerHTML="<b>互動演示 1 / 3：撈起垃圾。</b>按住寶特瓶拖曳就能撈起它，移動它試試看！";
 }
-$('tipB').onclick=()=>{$('tip').classList.remove('show');G.paused=false;last=performance.now();chk();};
-$('bRe').onclick=$('bAgain').onclick=start;
-$('bStart').onclick=start; // 按下「開始遊戲」才開始，網頁載入時不會自動執行
+function demoProgress(){
+  if(demoState.step===1&&Math.hypot(demoState.x-demoState.startX,demoState.y-demoState.startY)>46){
+    demoState.step=2;sfx("good");
+    basketR.classList.add("pulse");
+    $("demoText").innerHTML="<b>互動演示 2 / 3：投入正確籃子。</b>做得好！寶特瓶是塑膠類資源回收，把它拖到左邊閃爍的「資源回收籃」，放開滑鼠（或手指）投進去吧！";
+  }
+  if(demoState.step===2){
+    var b=basketAt(demoState.x+32,demoState.y+32);
+    basketR.classList.toggle("hot",b==="r");
+    basketG.classList.toggle("hot",b==="g");
+  }
+}
+function demoDrop(){
+  if(!demoState.dragging)return;
+  demoState.dragging=false;
+  if(demoState.el)demoState.el.classList.remove("dragging");
+  basketR.classList.remove("hot");basketG.classList.remove("hot");
+  if(demoState.step!==2)return;
+  lastDropAt=Date.now();
+  var b=basketAt(demoState.x+32,demoState.y+32);
+  if(b==="r"){
+    demoState.step=3;sfx("good");
+    basketR.classList.remove("pulse");
+    if(demoState.el)demoState.el.remove();
+    demoState.el=null;
+    var f=makeFish(0);f.x=stage.clientWidth*0.35;f.y=150;f.dir=1;f.speed=55;
+    f.el.style.left=f.x+"px";f.el.style.top=f.y+"px";
+    animateDemoFish(f);
+    $("demoText").innerHTML="<b>互動演示 3 / 3：閃避魚群。</b>太棒了！正式遊戲中魚群會游來游去，垃圾下沉時纏住小魚扣 1 顆愛心，要及時撈起；撈起後魚群不會纏住手上的垃圾。Lv.3 的廢電池、廢漁網纏住魚群扣 2 顆愛心並讓海水混濁。按「正式開始」出發清理，畫面上方的參數列就是 HUD，教學裡都介紹過了！";
+    $("demoBtn").style.display="";
+  }else if(b==="g"){
+    sfx("bad");
+    $("demoText").innerHTML="<b>互動演示 2 / 3：投入正確籃子。</b>哎呀，寶特瓶不是一般垃圾喔！它是塑膠類，要放左邊閃爍的「資源回收籃」，再試一次！";
+  }
+}
+function attachDemoDrag(el){
+  el.addEventListener("pointerdown",function(e){
+    e.preventDefault();ensureAudio();
+    demoState.dragging=true;el.classList.add("dragging");el.classList.remove("demo");
+    try{el.setPointerCapture(e.pointerId);}catch(err){}
+    var sr=stage.getBoundingClientRect();
+    demoState.dx=e.clientX-sr.left-demoState.x;demoState.dy=e.clientY-sr.top-demoState.y;
+    demoState.startX=demoState.x;demoState.startY=demoState.y;
+    sfx("splash");
+  });
+  el.addEventListener("pointermove",function(e){
+    if(!demoState.dragging)return;
+    var sr=stage.getBoundingClientRect();
+    demoState.x=Math.max(0,Math.min(sr.width-64,e.clientX-sr.left-demoState.dx));
+    demoState.y=Math.max(0,Math.min(sr.height-64,e.clientY-sr.top-demoState.dy));
+    el.style.left=demoState.x+"px";el.style.top=demoState.y+"px";
+    demoProgress();
+  });
+  el.addEventListener("pointerup",demoDrop);
+  el.addEventListener("pointercancel",demoDrop);
+  el.addEventListener("keydown",function(e){
+    var step=e.shiftKey?84:28,sr=stage.getBoundingClientRect();
+    if(e.key==="Enter"||e.key===" "){
+      e.preventDefault();ensureAudio();
+      if(!demoState.dragging){
+        demoState.dragging=true;el.classList.add("dragging");el.classList.remove("demo");
+        demoState.startX=demoState.x;demoState.startY=demoState.y;sfx("splash");
+      }else demoDrop();
+    }else if(demoState.dragging&&e.key.indexOf("Arrow")===0){
+      e.preventDefault();
+      if(e.key==="ArrowLeft")demoState.x-=step;
+      if(e.key==="ArrowRight")demoState.x+=step;
+      if(e.key==="ArrowUp")demoState.y-=step;
+      if(e.key==="ArrowDown")demoState.y+=step;
+      demoState.x=Math.max(0,Math.min(sr.width-64,demoState.x));
+      demoState.y=Math.max(0,Math.min(sr.height-64,demoState.y));
+      el.style.left=demoState.x+"px";el.style.top=demoState.y+"px";
+      demoProgress();
+    }
+  });
+}
+function animateDemoFish(f){
+  var last=0;
+  function tick(ts){
+    if(G.mode!=="demo"||!f.el.isConnected)return;
+    if(last){
+      var dt=Math.min(.05,(ts-last)/1000),W=stage.clientWidth;
+      f.x+=f.dir*f.speed*dt;
+      if(f.x>W-80){f.dir=-1;f.el.style.transform="scaleX(-1)";}
+      if(f.x<0){f.dir=1;f.el.style.transform="";}
+      f.el.style.left=f.x+"px";
+      f.el.style.top=(f.y+Math.sin(ts/500)*10)+"px";
+    }
+    last=ts;requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+$("demoBtn").addEventListener("click",function(){
+  ensureAudio();sfx("click");
+  startGame();
+});
+window.addEventListener("resize",function(){
+  var W=stage.clientWidth;
+  G.items.forEach(function(it){it.x=Math.min(it.x,Math.max(0,W-66));it.baseX=Math.min(it.baseX,Math.max(0,W-66));place(it);});
+});
+</script>
+<script>
+"use strict";
+/* ================= results ================= */
+function endGame(reason){
+  if(G.ended)return;G.ended=true;G.mode="ended";
+  cancelAnimationFrame(G.raf);
+  clearActors();
+  $("scene-game").classList.remove("demo-on");
+  $("demoBar").classList.remove("show");
+  var title;
+  if(G.correct>=16)title="海洋守護大師";
+  else if(G.correct>=12)title="淨灘小英雄";
+  else if(G.correct>=7)title="海洋清潔學員";
+  else title="鰭島實習生";
+  var summary="你正確分類了 "+G.correct+" 件垃圾，海洋潔淨度 "+Math.round(G.clean)+"%，剩下 "+G.hearts+" 顆守護愛心。";
+  if(reason==="time")summary="時間到了！"+summary;
+  if(reason==="hearts")summary="守護愛心用完了。"+summary;
+  summary+="本次得分 "+G.score+" 分，最高連擊 "+G.bestCombo+" Combo。";
+  $("resultTitle").textContent="稱號："+title;
+  $("resultSummary").textContent=summary;
+  $("resultStats").innerHTML=
+    '<span class="stat-chip">分數 <span class="num">'+G.score+'</span></span>'
+    +'<span class="stat-chip">答對 <span class="num">'+G.correct+" / 18</span> 件</span>"
+    +'<span class="stat-chip">潔淨度 <span class="num">'+Math.round(G.clean)+'%</span></span>'
+    +'<span class="stat-chip">愛心 <span class="num">'+G.hearts+" / 3</span></span>"
+    +'<span class="stat-chip">最高連擊 <span class="num">'+G.bestCombo+'</span></span>';
+  /* review */
+  if(G.mistakes.length===0){
+    $("reviewList").innerHTML='<div class="perfect">全部答對，沒有錯題！你是鰭島最可靠的海洋守護者。</div>';
+  }else{
+    $("reviewList").innerHTML=G.mistakes.map(function(m){
+      return '<div class="review-item">'+icon(m.id)+"<p><b>"+m.name+"</b>（"+m.kind+"）<br>"+m.detail+"</p></div>";
+    }).join("");
+  }
+  var stars=G.correct>=15?3:(G.correct>=11?2:(G.correct>=7?1:0));
+  if(stars>=1){
+    progress.done[2]=true;
+    progress.stars[2]=Math.max(progress.stars[2],stars);
+    progress.unlocked=3;
+  }
+  var sh="";
+  for(var i=0;i<3;i++)sh+='<span class="pop" style="animation-delay:'+(i*.2)+'s">'+starSVG(i<stars)+"</span>";
+  $("finalStars").innerHTML=sh;
+  $("finalWaiting").innerHTML="最終星級揭曉：<b>"+stars+" 顆星</b>"
+    +(stars===0?"（正確分類 7 件以上才能過關，再挑戰一次吧！）":(stars===3?"，三關全破，你是海洋守護大師！":"，第 3 關完成！"));
+  renderPartMenu();
+  showScene("results");
+  document.querySelector("#scene-results .parch-body").scrollTop=0;
+  sfx(G.correct>=12?"win":"level");
+  updateHUD();
+}
+$("btnResultMap").addEventListener("click",function(){sfx("click");stopGame();showScene("title");});
+$("btnReplay").addEventListener("click",function(){
+  ensureAudio();sfx("click");
+  toast("再玩一次！這次挑戰更高星級");
+  startGame();
+});
+
+/* ================= home button: back to the title screen ================= */
+function goHome(){
+  ensureAudio();sfx("click");
+  ["tutorialOverlay","catalogOverlay","completeOverlay","cleanerOverlay","hintOverlay"].forEach(function(id){
+    $(id).classList.remove("show");
+  });
+  dlgDone=null;tutOnDone=null;tutResumeGame=false;
+  stopGame();
+  currentLevel=0;
+  showScene("title");
+  toast("已回到主畫面，從上方任選一部分開始玩！");
+}
+$("btnHome").addEventListener("click",goHome);
+
+/* ================= sound toggles (top-right) ================= */
+$("toolBgm").addEventListener("click",function(){
+  ensureAudio();bgmOn=!bgmOn;
+  this.classList.toggle("off",!bgmOn);
+  this.setAttribute("aria-pressed",bgmOn);
+  if(bgmOn){bgmTick();bgmTimer=setInterval(bgmTick,430);toast("背景音樂：開");}
+  else{if(bgmTimer){clearInterval(bgmTimer);bgmTimer=null;}toast("背景音樂：關");}
+});
+$("toolSfx").addEventListener("click",function(){
+  sfxOn=!sfxOn;
+  this.classList.toggle("off",!sfxOn);
+  this.setAttribute("aria-pressed",sfxOn);
+  if(sfxOn){sfx("good");toast("提示音效：開");}
+  else toast("提示音效：關");
+});
+/* ================= init ================= */
+renderPartMenu();
+updateHUD();
+showScene("title");
 </script>
 </body>
 </html>
