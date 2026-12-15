@@ -276,29 +276,32 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 .cat-detail h4{margin:0 0 3px;color:#6d4a22}
 .cat-detail p{margin:0;font-size:.95rem}
 .chip.s{background:#e6ddf7;color:#5748b8}
-/* catalog pie chart (圓形圖): slices + legend list each category */
-.pie-wrap{display:flex;gap:20px;align-items:center;justify-content:center;flex-wrap:wrap;
-  background:rgba(255,255,255,.65);border:2px solid #e0c491;border-radius:16px;padding:16px 20px;margin-bottom:14px}
-.cat-pie{width:min(242px,74vw);height:auto;flex:0 0 auto}
-.pie-slice{stroke:#fffdf4;stroke-width:3;transition:opacity .18s,filter .18s}
-.pie-slice.clickable{cursor:pointer}
-.pie-slice.clickable:hover,.pie-slice.clickable:focus-visible{filter:brightness(1.09) drop-shadow(0 4px 9px rgba(90,55,10,.4));outline:none}
-.pie-slice.dim{opacity:.3}
-.pie-label{fill:#fff;font-weight:900;text-anchor:middle;pointer-events:none;
-  paint-order:stroke;stroke:rgba(60,35,5,.28);stroke-width:3px;stroke-linejoin:round}
-.pie-center{fill:#fffdf4;stroke:#e0c491;stroke-width:2.5}
-.pie-center-label{fill:#6d4a22;font-weight:900;text-anchor:middle;pointer-events:none}
-.pie-legend{display:flex;flex-direction:column;gap:10px;flex:1 1 300px;min-width:min(320px,100%);max-width:540px}
-.legend-btn{text-align:left;border:3px solid #e8d3a4;background:#fffdf4;border-radius:14px;padding:10px 16px;color:#4a3a26;transition:border-color .15s,background .15s}
-.legend-btn:hover{border-color:#d9b273}
-.legend-btn b{font-size:1.06rem;color:#6d4a22}
-.legend-btn .dot{display:inline-block;width:15px;height:15px;border-radius:50%;margin-right:8px;vertical-align:-2px;border:2px solid #fff;box-shadow:0 0 0 1.5px #d9c49a}
-.legend-btn span{display:block;margin-top:3px;font-size:.9rem;line-height:1.6;color:var(--muted);font-weight:700}
-.legend-btn.active{border-color:var(--orange);background:#fff3df;box-shadow:0 4px 12px rgba(90,55,10,.18)}
-.legend-all{align-self:center;border:2px dashed #b98d55;background:transparent;color:#7c5a2e;font-weight:900;
-  border-radius:999px;padding:6px 22px}
-.legend-all.active{background:var(--navy2);border:2px solid var(--navy2);color:#fff}
-.pie-note{margin:0;text-align:center;font-weight:900;color:#6d4a22;line-height:1.6}
+/* catalog ocean statistics (2021-2026): yearly bar chart + impact donut */
+.stats-wrap{background:rgba(255,255,255,.65);border:2px solid #e0c491;border-radius:16px;padding:16px 18px;margin-bottom:16px}
+.stats-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(210px,.85fr);gap:14px;align-items:stretch}
+.stats-card{background:#fffdf4;border:2px solid #e8d3a4;border-radius:14px;padding:12px 14px;text-align:center}
+.stats-card h4{margin:0 0 4px;color:#6d4a22;font-size:1.02rem;line-height:1.45}
+.stats-card .stats-sub{margin:0;color:var(--muted);font-weight:700;font-size:.86rem;line-height:1.5}
+.stats-chart{display:block;width:100%;height:auto}
+.chart-grid{stroke:#e3d3ae;stroke-width:1.4}
+.chart-axis{stroke:#b98d55;stroke-width:2.4;stroke-linecap:round}
+.chart-tick{fill:#7c5a2e;font-size:14px;font-weight:700;text-anchor:end}
+.chart-unit{fill:#7c5a2e;font-size:14px;font-weight:900}
+.chart-value{fill:#0a5d8c;font-size:15px;font-weight:900;text-anchor:middle}
+.chart-year{fill:#4a3a26;font-size:16px;font-weight:900;text-anchor:middle}
+.impact-donut{display:block;width:min(178px,62vw);height:auto;margin:2px auto 4px}
+.donut-track{fill:none;stroke:#f2cf9e;stroke-width:30}
+.donut-plastic{fill:none;stroke:#e0524d;stroke-width:30;stroke-linecap:butt;transform:rotate(-90deg);transform-origin:center}
+.donut-center{fill:#93302a;font-weight:900;text-anchor:middle}
+.donut-center-sub{fill:#7c5a2e;font-weight:900;text-anchor:middle}
+.impact-legend{display:flex;flex-direction:column;gap:5px;text-align:left;font-weight:900;color:#4a3a26;font-size:.92rem;line-height:1.45}
+.impact-legend .dot{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:7px;vertical-align:-2px;border:2px solid #fff;box-shadow:0 0 0 1.5px #d9c49a}
+.stats-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.stats-fact{background:#fff7e0;border:2px dashed #e0a83e;border-radius:13px;padding:10px 12px;text-align:center;line-height:1.55;color:#4a3a26;font-weight:700;font-size:.92rem}
+.stats-fact b{display:block;color:#a85a12;font-size:1.12rem}
+.stats-note{margin:12px 0 0;text-align:center;font-weight:700;color:#6d4a22;line-height:1.65;font-size:.92rem}
+.stats-source{margin:5px 0 0;text-align:center;color:var(--muted);font-size:.82rem;font-weight:700;line-height:1.55}
+.stats-source a{color:#0d84a8}
 .special-row{margin-top:14px;background:#fff7e0;border:2px dashed #e0a83e;border-radius:15px;padding:13px 17px}
 .special-row b{color:#a85a12}
 .special-row p{margin:0 0 10px;font-size:.94rem}
@@ -309,8 +312,9 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 .special-btn small{display:block;color:var(--muted);font-weight:700}
 .special-btn:hover{border-color:var(--orange);background:#fff3df}
 @media(max-width:760px){
-  .pie-wrap{padding:13px 12px;gap:13px}
-  .cat-pie{width:min(208px,78vw)}
+  .stats-wrap{padding:13px 11px}
+  .stats-grid{grid-template-columns:1fr}
+  .stats-facts{grid-template-columns:1fr}
   .special-btn{flex:1 1 100%}
 }
 </style>
@@ -373,10 +377,19 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 .quiz-visual svg{width:100%;height:auto;display:block}
 .quiz-visual .item-big{flex:0 0 auto;width:84px;height:84px}
 .quiz-visual .item-name{font-weight:900;font-size:1.35rem;color:#4a3a26;text-align:left}
-.quiz-visual.pie-visual{max-width:540px;flex-wrap:wrap;padding:12px 26px}
-.quiz-visual.pie-visual .cat-pie{width:min(232px,68vw)}
-@media(max-width:760px){.quiz-visual.pie-visual .cat-pie{width:min(196px,72vw)}
-  .quiz-visual.pie-visual .item-name{text-align:center}}
+.quiz-visual.stats-visual{max-width:760px;padding:12px 16px;display:block;text-align:left}
+.quiz-visual.stats-visual .stats-wrap{margin:0;padding:10px 12px}
+.quiz-visual.stats-visual .stats-facts,.quiz-visual.stats-visual .stats-source,.quiz-visual.stats-visual .stats-note{display:none}
+.quiz-visual.stats-visual .impact-donut{width:min(138px,48vw)}
+@media(max-width:760px){.quiz-visual.stats-visual{padding:8px}
+  .quiz-visual.stats-visual .stats-wrap{padding:8px}
+  .quiz-visual.stats-visual .stats-grid{grid-template-columns:minmax(0,1.4fr) minmax(102px,.6fr);gap:8px}
+  .quiz-visual.stats-visual .stats-card{padding:8px 7px}
+  .quiz-visual.stats-visual .stats-card h4{font-size:.82rem}
+  .quiz-visual.stats-visual .stats-card .stats-sub{font-size:.72rem}
+  .quiz-visual.stats-visual .impact-donut{width:min(94px,34vw)}
+  .quiz-visual.stats-visual .impact-legend{font-size:.72rem}
+  .quiz-visual.stats-visual .stats-note{font-size:.78rem;margin-top:8px}}
 .answers{flex:1 0 auto;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:18px;width:100%;max-width:980px;margin:0 auto}
 .answers.two{grid-template-columns:repeat(2,1fr);max-width:980px}
 .answer-btn{border:3px solid #e8b96a;border-radius:18px;padding:16px 18px;min-height:76px;color:#fff;font-weight:900;
@@ -774,10 +787,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
         <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6c-1.8-1.5-4.2-2.2-8-2.2v14.4c3.8 0 6.2.7 8 2.2 1.8-1.5 4.2-2.2 8-2.2V3.8c-3.8 0-6.2.7-8 2.2Z"/><path d="M12 6v14.4"/></svg>
         遊玩教學
       </button>
-      <a class="btn btn-sea" href="https://adl.edu.tw/mathgame/games/58/v3" target="_blank" rel="noopener">
-        前往因材網原作遊戲
-        <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9.5 9.5M19 14v6H5V5h6"/></svg>
-      </a>
     </div>
     <div class="title-note">國小四年級・環境教育 × 統計　｜　從上方自由任選 3 個部分開始玩，收集星星守護小龜！</div>
   </div>
@@ -935,16 +944,10 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
     <div class="ribbon red">分類圖鑑</div>
     <button class="wood-x" id="catClose" type="button" aria-label="關閉圖鑑">✕</button>
     <div class="parch-body">
+      <h3>近年海洋垃圾統計（2021–2026）</h3>
+      <div id="catalogStats"></div>
       <h3>13 種常見垃圾，該去哪裡？</h3>
-      <div class="pie-wrap">
-        <div id="catalogPie"></div>
-        <div class="pie-legend">
-          <button class="legend-btn" type="button" data-filter="r" id="legendR"></button>
-          <button class="legend-btn" type="button" data-filter="g" id="legendG"></button>
-          <button class="legend-all active" type="button" data-filter="all" id="legendAll">全部 13 種</button>
-          <p class="pie-note">點圓形圖的扇形或圖例，下方只列出那一類；再點垃圾卡，就能看正確分類和原因！</p>
-        </div>
-      </div>
+      <p style="text-align:center;font-weight:900;color:#6d4a22;margin:0 0 12px">點下方分類按鈕，只列出那一類；再點垃圾卡，就能看正確分類和原因！</p>
       <div class="cat-filters" role="group" aria-label="圖鑑篩選">
         <button class="filter-btn active" type="button" data-filter="all">全部（13）</button>
         <button class="filter-btn" type="button" data-filter="r">資源回收（7）</button>
@@ -1115,10 +1118,10 @@ function renderPartMenu(){
 /* ================= dialogue ================= */
 var DIALOGUES={
  1:[
-  "你好！我是小龜。你在因材網的遊戲裡學了統計，現在小龜生活的海洋卻漂滿了垃圾，海龜和魚群都在向我們求救！",
+  "你好！我是小龜。現在小龜生活的海洋卻漂滿了垃圾，海龜和魚群都在向我們求救！",
   "先認識「垃圾分類」：把不要的東西依照材質和能不能再利用分開放。能變成新東西的是「資源回收」，不能再利用的是「一般垃圾」。",
   "做好垃圾分類有四大好處：節約地球資源、減輕焚化爐負擔、減少環境與空氣污染、保護動物與海洋生態。",
-  "你知道嗎？海洋垃圾約有 80% 來自陸地與河川，其中 80%～85% 是難分解的塑膠。每年有超過 800 萬公噸塑膠流進海洋，就像每分鐘把一台垃圾車的塑膠倒進海裡！",
+  "你知道嗎？海洋垃圾約有 80% 來自陸地與河川，塑膠占海洋垃圾至少 85%。2021 到 2026 年，估計每年都有超過 1,100 萬公噸塑膠流進海洋，就像每分鐘把一台垃圾車的塑膠倒進海裡！",
   "海洋垃圾有三大危害：海龜把塑膠袋當水母誤食、廢漁網纏住魚群不能游泳、沉到海底的垃圾蓋住珊瑚礁，廢電池的毒素還會污染整片海洋。",
   "第 1 部分任務：回答 8 題垃圾分類與海洋數據問題，答對越多星星越多。忘記資訊時，點右邊的「提示」看知識回顧，再選答案！第一次玩會先看一次遊玩教學，認識玩法和基本參數！"
  ],
@@ -1126,7 +1129,7 @@ var DIALOGUES={
   "歡迎來到清潔特訓班！回收不是丟進籃子就好，要先做「倒、沖、壓」三步驟：①倒乾淨，把飲料和湯汁倒光；②沖一沖，簡單沖掉油污；③壓扁，壓縮體積好回收。",
   "判斷口訣：乾淨、能再製的是「資源回收」，像寶特瓶、鋁罐、乾淨紙箱、玻璃瓶、舊報紙；太髒、太小、不能再製的是「一般垃圾」，像用過的衛生紙、塑膠吸管、沾油的便當盒。",
   "特別注意：廢電池含有害物質，要「單獨回收」送到回收箱，絕對不能丟一般垃圾！沾滿油污洗不乾淨的東西，也只能當一般垃圾，才不會污染其他回收物。",
-  "第 2 部分任務：先排出「倒、沖、壓」的正確順序，再逐件判斷 13 種垃圾該去哪裡，最後看分類圖鑑的圓形圖，回答哪一類垃圾比較多。忘記時可以點「提示」看知識回顧，或點「查閱分類圖鑑」點扇形列出每一類，再選答案！"
+  "第 2 部分任務：先排出「倒、沖、壓」的正確順序，再逐件判斷 13 種垃圾該去哪裡，最後看分類圖鑑裡 2021–2026 年的海洋垃圾統計圖，回答每年多少塑膠流進海洋、塑膠占海洋垃圾多少。忘記時可以點「提示」看知識回顧，或點「查閱分類圖鑑」看統計圖，再選答案！"
  ],
  3:[
   "特訓完成，正式下海！共有 18 件垃圾沉入小龜生活的海域，分成 Lv.1 海面微風、Lv.2 暗流湧動、Lv.3 暴風警報，難度會一關比一關高。",
@@ -1165,7 +1168,7 @@ var TUT_PAGES=[
   '<p style="text-align:center">海洋大作戰共有 <b>3 個部分</b>，從畫面上方自由任選任何一部分開始玩，不必依序解鎖，每部分依表現得到 1～3 顆星。</p>'
   +'<div class="tut-cards">'
   +'<div class="tut-card"><div class="tc-num">1</div><b>小龜的海洋危機</b><p>回答 8 題垃圾分類與海洋數據問題，認識海洋垃圾的來源與三大危害。</p></div>'
-  +'<div class="tut-card"><div class="tc-num">2</div><b>清潔特訓班</b><p>排出「倒、沖、壓」順序，逐件判斷 13 種垃圾，再看圖鑑圓形圖回答哪一類比較多。</p></div>'
+  +'<div class="tut-card"><div class="tc-num">2</div><b>清潔特訓班</b><p>排出「倒、沖、壓」順序，逐件判斷 13 種垃圾，再看圖鑑的海洋垃圾統計圖回答數據問題。</p></div>'
   +'<div class="tut-card"><div class="tc-num">3</div><b>海底撈垃圾大作戰</b><p>撈起 18 件沉入海底的垃圾正確分類，守護 3 顆愛心，最後看淨灘結算與錯題複習。</p></div>'
   +'</div><p style="text-align:center">問答關卡答對一題得 <b>100 分</b>，答對率達 60% 過關、75% 兩顆星、90% 三顆星。</p>'},
  {title:"操作方式：撈起垃圾投入籃子",html:
@@ -1253,67 +1256,75 @@ $("tutClose").addEventListener("click",function(){
 
 /* ================= catalog ================= */
 function catLabel(cat){return cat==="r"?"資源回收":(cat==="g"?"一般垃圾":"廚餘回收");}
-function catalogCounts(){
-  var r=CATALOG_IDS.filter(function(id){return byId[id].cat==="r";}).length;
-  return {r:r,g:CATALOG_IDS.length-r,total:CATALOG_IDS.length};
+/* Ocean-waste statistics shown in the catalog and reused as the picture
+   for the final part-2 question. UNEP publishes an annual estimate, not an
+   exact weighed total for each year, so every year 2021-2026 uses the same
+   "more than 11 million tonnes a year" estimate and the chart says so. */
+var OCEAN_STATS={
+  years:[2021,2022,2023,2024,2025,2026],
+  annualWanTonnes:1100,          /* 每年超過 1,100 萬公噸塑膠流入海洋 */
+  plasticSharePct:85,            /* 塑膠占海洋垃圾至少 85% */
+  landSharePct:80                /* 海洋垃圾約 80% 來自陸地與河川 */
+};
+function oceanStatsTotal(){
+  return OCEAN_STATS.years.length*OCEAN_STATS.annualWanTonnes;
 }
-/* Pie chart (圓形圖) of the 13 catalog items: 資源回收 vs 一般垃圾.
-   In the catalog the slices are clickable and list that category below;
-   in the part-2 quiz the same chart is the picture for the answer choice. */
-function piePoint(cx,cy,r,deg){
-  var rad=(deg-90)*Math.PI/180;
-  return [cx+r*Math.cos(rad),cy+r*Math.sin(rad)];
+function fmtWan(n){return n.toLocaleString("en-US");}
+function oceanBarSVG(){
+  var W=560,H=302,left=66,right=540,top=46,bottom=250,max=1250;
+  var plotW=right-left,plotH=bottom-top,slot=plotW/OCEAN_STATS.years.length,barW=46;
+  var out='<svg class="stats-chart" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="長條圖：2021 到 2026 年，估計每年都有超過 '
+    +fmtWan(OCEAN_STATS.annualWanTonnes)+' 萬公噸塑膠流進海洋，合計超過 '+fmtWan(oceanStatsTotal())+' 萬公噸">';
+  out+='<text class="chart-unit" x="'+left+'" y="24">萬公噸／年</text>';
+  [0,500,1000].forEach(function(t){
+    var y=bottom-t/max*plotH;
+    out+='<line class="chart-grid" x1="'+left+'" y1="'+y.toFixed(1)+'" x2="'+right+'" y2="'+y.toFixed(1)+'"/>'
+      +'<text class="chart-tick" x="'+(left-9)+'" y="'+(y+5).toFixed(1)+'">'+fmtWan(t)+"</text>";
+  });
+  OCEAN_STATS.years.forEach(function(year,i){
+    var h=OCEAN_STATS.annualWanTonnes/max*plotH;
+    var x=left+slot*i+(slot-barW)/2,y=bottom-h;
+    out+='<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+barW+'" height="'+h.toFixed(1)
+      +'" rx="7" fill="#1293b8"><title>'+year+" 年：超過 "+fmtWan(OCEAN_STATS.annualWanTonnes)+" 萬公噸（估計）</title></rect>"
+      +'<text class="chart-value" x="'+(x+barW/2).toFixed(1)+'" y="'+(y-9).toFixed(1)+'">&gt;'+fmtWan(OCEAN_STATS.annualWanTonnes)+"</text>"
+      +'<text class="chart-year" x="'+(x+barW/2).toFixed(1)+'" y="'+(bottom+28)+'">'+year+"</text>";
+  });
+  out+='<line class="chart-axis" x1="'+left+'" y1="'+bottom+'" x2="'+right+'" y2="'+bottom+'"/></svg>';
+  return out;
 }
-function pieSlicePath(cx,cy,r,start,end){
-  var s=piePoint(cx,cy,r,start),e=piePoint(cx,cy,r,end);
-  return "M"+cx+" "+cy+" L"+s[0].toFixed(1)+" "+s[1].toFixed(1)
-    +" A"+r+" "+r+" 0 "+((end-start)>180?1:0)+" 1 "+e[0].toFixed(1)+" "+e[1].toFixed(1)+" Z";
+function oceanImpactSVG(){
+  var r=70,c=2*Math.PI*r,plastic=c*OCEAN_STATS.plasticSharePct/100;
+  return '<svg class="impact-donut" viewBox="0 0 200 200" role="img" aria-label="圓形圖：塑膠占海洋垃圾至少 '
+    +OCEAN_STATS.plasticSharePct+'%，其他垃圾最多 '+(100-OCEAN_STATS.plasticSharePct)+'%">'
+    +'<circle class="donut-track" cx="100" cy="100" r="'+r+'"/>'
+    +'<circle class="donut-plastic" cx="100" cy="100" r="'+r+'" stroke-dasharray="'+plastic.toFixed(1)+" "+c.toFixed(1)+'"/>'
+    +'<text class="donut-center" x="100" y="98" font-size="27">至少 '+OCEAN_STATS.plasticSharePct+'%</text>'
+    +'<text class="donut-center-sub" x="100" y="124" font-size="16">是塑膠</text></svg>';
 }
-function catalogPieSVG(interactive){
-  var c=catalogCounts(),cx=130,cy=130,r=118;
-  var rAngle=c.r/c.total*360;
-  var rPct=Math.round(c.r/c.total*100),gPct=100-rPct;
-  var rLab=piePoint(cx,cy,81,rAngle/2),gLab=piePoint(cx,cy,81,rAngle+(360-rAngle)/2);
-  function slice(cat,start,end,fill,label,count,pct){
-    var attrs=interactive
-      ?' class="pie-slice clickable" data-filter="'+cat+'" tabindex="0" role="button" aria-label="只列出'+label+count+'種"'
-      :' class="pie-slice"';
-    return "<path"+attrs+' fill="'+fill+'" d="'+pieSlicePath(cx,cy,r,start,end)+'"><title>'
-      +label+" "+count+" 種（約 "+pct+"%）</title></path>";
-  }
-  function text(x,y,size,content){
-    return '<text class="pie-label" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" font-size="'+size+'">'+content+"</text>";
-  }
-  return '<svg class="cat-pie" viewBox="0 0 260 260" role="img" aria-label="分類圖鑑圓形圖：資源回收 '
-    +c.r+" 種約 "+rPct+"%，一般垃圾 "+c.g+" 種約 "+gPct+"%，共 "+c.total+' 種">'
-    +slice("r",0,rAngle,"#12a594","資源回收",c.r,rPct)
-    +slice("g",rAngle,360,"#f08a2e","一般垃圾",c.g,gPct)
-    +text(rLab[0],rLab[1]-4,18,"資源回收")+text(rLab[0],rLab[1]+19,16,c.r+" 種・"+rPct+"%")
-    +text(gLab[0],gLab[1]-4,18,"一般垃圾")+text(gLab[0],gLab[1]+19,16,c.g+" 種・"+gPct+"%")
-    +'<circle class="pie-center" cx="'+cx+'" cy="'+cy+'" r="34"/>'
-    +'<text class="pie-center-label" x="'+cx+'" y="'+(cy-3)+'" font-size="15">共</text>'
-    +'<text class="pie-center-label" x="'+cx+'" y="'+(cy+20)+'" font-size="19">'+c.total+" 種</text>"
-    +"</svg>";
-}
-function shortNames(cat){
-  return CATALOG_IDS.filter(function(id){return byId[id].cat===cat;})
-    .map(function(id){return byId[id].name.split("（")[0];}).join("、");
+function oceanStatsHTML(){
+  var annual=fmtWan(OCEAN_STATS.annualWanTonnes),total=fmtWan(oceanStatsTotal());
+  var first=OCEAN_STATS.years[0],last=OCEAN_STATS.years[OCEAN_STATS.years.length-1];
+  return '<div class="stats-wrap"><div class="stats-grid">'
+    +'<div class="stats-card"><h4>每年流進海洋的塑膠（估計）</h4>'
+    +'<p class="stats-sub">'+first+"–"+last+" 年，每年都超過 "+annual+" 萬公噸</p>"+oceanBarSVG()+"</div>"
+    +'<div class="stats-card"><h4>塑膠對海洋垃圾的影響</h4>'
+    +'<p class="stats-sub">海洋垃圾裡，塑膠占了多少？</p>'+oceanImpactSVG()
+    +'<div class="impact-legend">'
+    +'<span><i class="dot" style="background:#e0524d"></i>塑膠：至少 '+OCEAN_STATS.plasticSharePct+"%</span>"
+    +'<span><i class="dot" style="background:#f2cf9e"></i>其他垃圾：最多 '+(100-OCEAN_STATS.plasticSharePct)+"%</span>"
+    +"</div></div></div>"
+    +'<div class="stats-facts">'
+    +'<div class="stats-fact"><b>每年 &gt;'+annual+" 萬公噸</b>塑膠流進海洋</div>"
+    +'<div class="stats-fact"><b>'+first+"–"+last+" 年合計 &gt;"+total+" 萬公噸</b>用每年估計相加</div>"
+    +'<div class="stats-fact"><b>約 '+OCEAN_STATS.landSharePct+"% 來自陸地</b>經河川流進大海</div>"
+    +"</div>"
+    +'<p class="stats-note">這是聯合國環境規劃署（UNEP）的每年估計值，不是每年逐一秤重的精確數字，所以 '+first+"–"+last+" 年都用同一個估計畫圖。塑膠很難分解，會被海龜誤食、纏住魚群，也會碎成塑膠微粒。</p>"
+    +'<p class="stats-source">資料來源：<a href="https://www.unep.org/interactives/pollution-to-solution/?lang=ZH" target="_blank" rel="noopener">聯合國環境規劃署（UNEP）《從污染到解決方案》</a>；查閱日期：2026 年 12 月 15 日。</p>'
+    +"</div>";
 }
 function renderCatalog(filter){
-  var c=catalogCounts();
-  var rPct=Math.round(c.r/c.total*100),gPct=100-rPct;
-  $("catalogPie").innerHTML=catalogPieSVG(true);
-  $("legendR").innerHTML='<b><i class="dot" style="background:#12a594"></i>資源回收 '+c.r+" 種（約 "+rPct+"%）</b><span>"+shortNames("r")+"</span>";
-  $("legendG").innerHTML='<b><i class="dot" style="background:#f08a2e"></i>一般垃圾 '+c.g+" 種（約 "+gPct+"%）</b><span>"+shortNames("g")+"</span>";
-  $("legendAll").textContent="全部 "+c.total+" 種";
-  Array.prototype.forEach.call(document.querySelectorAll(".pie-slice.clickable"),function(s){
-    s.classList.toggle("dim",filter!=="all"&&s.dataset.filter!==filter);
-    s.addEventListener("click",function(){renderCatalog(s.dataset.filter);sfx("click");});
-    s.addEventListener("keydown",function(e){
-      if(e.key==="Enter"||e.key===" "){e.preventDefault();renderCatalog(s.dataset.filter);sfx("click");}
-    });
-  });
-  Array.prototype.forEach.call(document.querySelectorAll(".legend-btn,.legend-all,.filter-btn"),function(b){
+  $("catalogStats").innerHTML=oceanStatsHTML();
+  Array.prototype.forEach.call(document.querySelectorAll(".filter-btn"),function(b){
     b.classList.toggle("active",b.dataset.filter===filter);
   });
   $("catalogGrid").innerHTML=CATALOG_IDS.filter(function(id){
@@ -1336,7 +1347,7 @@ function showCatItem(id){
   $("catDetail").innerHTML=icon(id)+"<div><h4>"+it.name+' <span class="chip '+it.cat+'">'+catLabel(it.cat)+"</span></h4>"
     +"<p><b>材質：</b>"+it.material+"｜<b>分類：</b>"+it.sub+"<br>"+it.reason+"</p></div>";
 }
-Array.prototype.forEach.call(document.querySelectorAll(".filter-btn,.legend-btn,.legend-all"),function(b){
+Array.prototype.forEach.call(document.querySelectorAll(".filter-btn"),function(b){
   b.addEventListener("click",function(){renderCatalog(b.dataset.filter);sfx("click");});
 });
 /* Items the 13-item guide was missing: 廢漁網 (part-3 danger item) and 廚餘. */
@@ -1394,11 +1405,11 @@ var QUIZ1=[
   options:["約 20%","約 50%","約 80%"],
   ans:2,explain:"海洋垃圾約 80% 來自陸地與河川：隨手丟的垃圾被風吹、被雨沖進排水溝和河川，最後流進大海。在陸地上做好分類，就是保護海洋的第一步！"},
  {q:"海洋垃圾中，難分解的塑膠大約占多少？",
-  options:["80%～85%","30%～35%","5%～10%"],
-  ans:0,explain:"海洋垃圾約 80%～85% 是塑膠。塑膠很難分解，一個塑膠袋在海裡可能漂流好幾百年，還會碎成塑膠微粒被魚蝦吃進肚子。"},
+  options:["至少 85%","30%～35%","5%～10%"],
+  ans:0,explain:"塑膠占海洋垃圾至少 85%。塑膠很難分解，一個塑膠袋在海裡可能漂流好幾百年，還會碎成塑膠微粒被魚蝦吃進肚子。"},
  {q:"每年流進海洋的塑膠，大約有多少？",
-  options:["超過 800 公噸","超過 800 萬公噸","超過 80 公噸"],
-  ans:1,explain:"每年有超過 800 萬公噸塑膠流入海洋，就像每分鐘把一台垃圾車的塑膠倒進海裡一樣！少用塑膠、做好分類，真的能幫海洋很大的忙。"},
+  options:["超過 1,100 公噸","超過 1,100 萬公噸","超過 110 公噸"],
+  ans:1,explain:"估計每年有超過 1,100 萬公噸塑膠流入海洋，就像每分鐘把一台垃圾車的塑膠倒進海裡一樣！少用塑膠、做好分類，真的能幫海洋很大的忙。"},
  {q:"海龜為什麼會把透明塑膠袋吃進肚子？",
   options:["塑膠袋看起來像牠愛吃的水母","塑膠袋有甜甜的味道","海龜喜歡收集塑膠袋"],
   ans:0,explain:"危害一「誤食塑膠」：海龜把透明塑膠袋當成水母誤食，魚吃下塑膠微粒塞住腸胃，吃不下真正的食物，最後餓死。"},
@@ -1423,10 +1434,10 @@ var QUIZ1_HINTS=[
   body:"數據卡：海洋垃圾約 <b>80%</b> 來自<b>陸地與河川</b>。隨手丟的垃圾被風吹、被雨沖進排水溝和河川，最後流進大海。",
   think:"想一想：選項裡哪個數字和數據卡相同？"},
  {title:"知識回顧：海洋垃圾大多是什麼",
-  body:"數據卡：海洋垃圾約 <b>80%～85%</b> 是難分解的<b>塑膠</b>。塑膠在海裡漂流很久，還會碎成塑膠微粒被魚蝦吃進肚子。",
+  body:"數據卡：<b>塑膠</b>占海洋垃圾<b>至少 85%</b>，而且很難分解。塑膠在海裡漂流很久，還會碎成塑膠微粒被魚蝦吃進肚子。",
   think:"想一想：選項裡哪個數字和數據卡相同？"},
  {title:"知識回顧：每年多少塑膠進海洋",
-  body:"數據卡：每年有超過 <b>800 萬公噸</b>塑膠流入海洋，就像每分鐘把一台垃圾車的塑膠倒進海裡一樣！",
+  body:"數據卡：估計每年有超過 <b>1,100 萬公噸</b>塑膠流入海洋，就像每分鐘把一台垃圾車的塑膠倒進海裡一樣！",
   think:"想一想：選項裡哪個數字和數據卡相同？注意「萬」這個字喔！"},
  {title:"知識回顧：危害一「誤食塑膠」",
   body:"海龜把透明塑膠袋當成牠愛吃的<b>水母</b>誤食；魚吃下塑膠微粒塞住腸胃，吃不下真正的食物，最後餓死。",
@@ -1482,17 +1493,16 @@ function startQuiz(level){
             ?"想一想：廢電池要單獨回收，在遊戲裡放左邊的資源回收籃喔！"
             :"口訣：乾淨、能再製 → 資源回收；太髒、太小、不能再製 → 一般垃圾。想想這件垃圾屬於哪一邊？"}});
     });
-    /* Final part-2 question: read the catalog pie chart and choose. */
-    var pc=catalogCounts();
+    /* Final part-2 question: read the catalog ocean-statistics chart. */
     questions.push({type:"choice",
-      q:"看分類圖鑑圓形圖："+pc.total+" 種垃圾中，哪一類比較多？",
-      options:["資源回收（"+pc.r+" 種）","一般垃圾（"+pc.g+" 種）","兩類一樣多"],
+      q:"看圖鑑的海洋垃圾統計圖（2021–2026）：每年約有多少塑膠流進海洋？塑膠占海洋垃圾至少多少？",
+      options:["每年超過 1,100 萬公噸；至少 85%","每年超過 110 公噸；至少 8%","每年超過 1,100 萬公噸；最多 15%"],
       ans:0,
-      explain:"圓形圖中資源回收的扇形比較大：資源回收有 "+pc.r+" 種（約 54%），一般垃圾有 "+pc.g+" 種（約 46%），"+pc.r+" 比 "+pc.g+" 多，所以資源回收比較多。",
-      visual:'<div class="quiz-visual pie-visual">'+catalogPieSVG(false)+'<div class="item-name">分類圖鑑<br>圓形圖</div></div>',
-      hint:{title:"知識回顧：怎麼看圓形圖",
-        body:"圓形圖把全部 <b>"+pc.total+" 種</b>垃圾分成兩塊：<b>資源回收 "+pc.r+" 種（約 54%）</b>、<b>一般垃圾 "+pc.g+" 種（約 46%）</b>。扇形越大，代表那一類越多；也可以直接比較圖上的數字。",
-        think:"想一想："+pc.r+" 和 "+pc.g+"，哪一個數字比較大？"}});
+      explain:"長條圖顯示 2021–2026 年估計每年都有超過 1,100 萬公噸塑膠流進海洋，合計超過 6,600 萬公噸；圓形圖顯示塑膠占海洋垃圾至少 85%，其他垃圾最多 15%。",
+      visual:'<div class="quiz-visual stats-visual">'+oceanStatsHTML()+"</div>",
+      hint:{title:"知識回顧：怎麼看海洋垃圾統計圖",
+        body:"先看<b>長條圖</b>：2021–2026 年每根長條都寫著 <b>&gt;1,100</b>，單位是<b>萬公噸／年</b>。再看<b>圓形圖</b>：紅色部分是塑膠，占海洋垃圾<b>至少 85%</b>。",
+        think:"想一想：哪個選項同時寫對長條圖的數字和圓形圖的百分比？"}});
   }
   Q={level:level,questions:questions,idx:0,score:0,correct:0,answered:false,orderPicked:[],orderMistake:false};
   showScene("quiz");
