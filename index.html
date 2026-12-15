@@ -83,12 +83,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 .title-spark.s3{bottom:20px;left:52px;animation-delay:1.25s;font-size:.95rem}
 .title-spark.s4{bottom:34px;right:58px;animation-delay:1.7s}
 @keyframes sparkTwinkle{0%,100%{opacity:.25;transform:scale(.7) rotate(0deg)}50%{opacity:1;transform:scale(1.2) rotate(24deg)}}
-.title-tag{position:relative;display:inline-block;background:linear-gradient(180deg,#ffb35c,#f08a2e);color:#fff;font-weight:900;
-  padding:7px 26px;border-radius:999px;font-size:clamp(.78rem,1.8vw,1rem);letter-spacing:.08em;
-  box-shadow:0 4px 0 #c96a17,0 8px 16px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.65)}
-.title-tag::before,.title-tag::after{content:"";position:absolute;top:50%;width:22px;height:16px;background:#c96a17;z-index:-1}
-.title-tag::before{left:-16px;transform:translateY(-50%);clip-path:polygon(0 0,100% 18%,100% 82%,0 100%,38% 50%)}
-.title-tag::after{right:-16px;transform:translateY(-50%);clip-path:polygon(100% 0,0 18%,0 82%,100% 100%,62% 50%)}
 /* Title glyphs are SVG text: paint-order puts the navy outline BEHIND the
    gradient fill, so strokes stay whole (background-clip:text + text-stroke
    painted the outline over the fill and broke the glyphs). */
@@ -156,7 +150,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
 @media(max-width:760px){
   .title-box{margin-top:0;padding:16px 10px 18px}
   .game-title-svg{width:100%}
-  .title-tag{padding:6px 18px}
   .game-subtitle{padding:7px 18px;letter-spacing:.1em;gap:8px}
   .game-subtitle svg{width:24px}
   .title-btns{margin-bottom:4%;gap:11px}
@@ -752,7 +745,6 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset
     <span class="title-spark s2" aria-hidden="true">✦</span>
     <span class="title-spark s3" aria-hidden="true">✦</span>
     <span class="title-spark s4" aria-hidden="true">✦</span>
-    <span class="title-tag">因材網數學遊戲《普萊菲之少女的鰭島》補充教材</span>
     <h1 class="game-title" aria-label="海洋大作戰">
       <svg class="game-title-svg" viewBox="0 0 544 148" aria-hidden="true">
         <defs>
